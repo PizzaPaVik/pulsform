@@ -999,11 +999,12 @@ function settingsSheet(){
   openSheet(`<h2>Inställningar</h2>
   <div class="fg">
     <label class="fd w">Namn<input id="s_name" value="${esc(s.name)}" placeholder="Förnamn" autocomplete="given-name"></label>
+    <label class="fd">Längd, cm<input id="s_height" inputmode="numeric" value="${s.height}"></label>
     <label class="fd">Kroppsvikt, kg<input id="s_weight" inputmode="decimal" value="${s.weight}"></label>
-    <label class="fd">Vila, sek<input id="s_rest" inputmode="numeric" value="${s.rest}"></label>
     <label class="fd">Kalorier<input id="s_kcal" inputmode="numeric" value="${s.kcal}"></label>
     <label class="fd">Protein, g<input id="s_protein" inputmode="numeric" value="${s.protein}"></label>
-    <label class="fd w">Vatten, ml<input id="s_water" inputmode="numeric" value="${s.water}"></label>
+    <label class="fd">Vatten, ml<input id="s_water" inputmode="numeric" value="${s.water}"></label>
+    <label class="fd">Vila, sek<input id="s_rest" inputmode="numeric" value="${s.rest}"></label>
   </div>
   <button class="chip" style="margin-top:12px" data-act="calcGoals">Räkna ut mål från vikten</button>
   <button class="btn l full" style="margin-top:16px" data-act="saveSettings">Spara</button>
@@ -1063,7 +1064,7 @@ document.addEventListener('click',e=>{
     case'saveBody':{const r={date:$('#m_date').value||today()};let any=false;['weight','waist','chest','arm','thigh'].forEach(k=>{const v=num($('#m_'+k).value);if(v!=null){r[k]=v;any=true}});if(!any){toast('Fyll i minst ett värde');break}
       const ex=S.body.find(x=>x.date===r.date);if(ex)Object.assign(ex,r);else S.body.push(r);if(r.weight)S.settings.weight=r.weight;save();closeSheet();render({anim:true});toast('Sparat');break}
     case'calcGoals':{const w=num($('#s_weight').value)||S.settings.weight;$('#s_protein').value=Math.round(w*1.8);$('#s_water').value=Math.round(w*35/250)*250+500;$('#s_kcal').value=Math.round(w*33/50)*50+300;vibe();break}
-    case'saveSettings':{const st=S.settings;st.name=$('#s_name').value.trim();['weight','rest','kcal','protein','water'].forEach(k=>{const v=num($('#s_'+k).value);if(v!=null&&v>0)st[k]=v});save();closeSheet();render({anim:true});toast('Sparat');break}
+    case'saveSettings':{const st=S.settings;st.name=$('#s_name').value.trim();['height','weight','rest','kcal','protein','water'].forEach(k=>{const v=num($('#s_'+k).value);if(v!=null&&v>0)st[k]=v});save();closeSheet();render({anim:true});toast('Sparat');break}
     case'export':{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='pulsform-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
     case'resetAll':if(b.dataset.confirm){S=structuredClone(DEF);save();closeSheet();render({anim:true});toast('All data raderad')}else{b.dataset.confirm=1;b.textContent='Tryck igen för att radera allt'}break;
     case'editProg':editState=null;progSheet();break;
