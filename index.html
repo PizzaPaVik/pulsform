@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pulsform</title>
 <meta name="description" content="Pulsform – träningsschema, passlogg, kropp, mål och kost.">
 <meta name="theme-color" content="#09090A" media="(prefers-color-scheme: dark)">
@@ -22,10 +22,10 @@
 :root{
   --bg:#09090A;--card:#121315;--card2:#1A1B1E;--card3:#222327;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
   --ink:#F5F5F4;--mute:#8E9096;--dim:#55575D;--onink:#111;
-  --or:#FC5200;--or-t:#FF8A3D;--lime:#C8F169;--lime-t:#C8F169;--ice:#8FD3FF;--ice-t:#8FD3FF;--red:#FF5A5A;
+  --or:#C8F169;--or-t:#C8F169;--lime:#C8F169;--lime-t:#C8F169;--ice:#3A3D43;--ice-t:#F5F5F4;--onacc:#121212;--red:#FF5A5A;
   --fig0:#1C1E22;--fig1:#121316;--figs:rgba(255,255,255,.14);--track:#1E2023;--grid:#1C1D20;--axis:#55575D;
   --glass:rgba(22,23,26,.72);--glass2:rgba(30,31,34,.92);--hdrbg:rgba(9,9,10,.84);--node:radial-gradient(circle at 35% 30%,#2A2C30,#141518);
-  --b1:#4A5A33;--b2:#252B1D;--b3:#121410;--shadow:rgba(0,0,0,.5);--amb:#F5B83D;--amb-t:#F5B83D;
+  --b1:#4A5A33;--b2:#252B1D;--b3:#121410;--shadow:rgba(0,0,0,.5);--amb:#C8F169;--amb-t:#C8F169;--fbody:#5E6168;--ffar:#3A3C41;--fmus:#C8F169;--fq:#2C2E33;
   --r:24px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1);
   --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
   color-scheme:dark;
@@ -33,14 +33,15 @@
 @media (prefers-color-scheme:light){:root{
   --bg:#F3F3F1;--card:#FFFFFF;--card2:#F1F1EE;--card3:#E6E6E2;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);
   --ink:#141518;--mute:#62656C;--dim:#A6A8AD;--onink:#fff;
-  --or:#F04E00;--or-t:#C2410C;--lime:#B9E85A;--lime-t:#4D7A0C;--ice:#5DB6EE;--ice-t:#1271AD;--red:#D93636;
+  --or:#B9E85A;--or-t:#4D7A0C;--lime:#B9E85A;--lime-t:#4D7A0C;--ice:#CFCFCA;--ice-t:#141518;--onacc:#121212;--red:#D93636;
   --fig0:#E2E2DE;--fig1:#F7F7F4;--figs:rgba(0,0,0,.16);--track:#E8E8E4;--grid:#ECECE8;--axis:#9A9CA2;
   --glass:rgba(255,255,255,.8);--glass2:rgba(255,255,255,.94);--hdrbg:rgba(243,243,241,.88);--node:radial-gradient(circle at 35% 30%,#FFFFFF,#ECECE8);
-  --b1:#F2FBDD;--b2:#DCEFB0;--b3:#C6E08A;--shadow:rgba(0,0,0,.12);--amb:#E0A526;--amb-t:#8F5F00;
+  --b1:#F2FBDD;--b2:#DCEFB0;--b3:#C6E08A;--shadow:rgba(0,0,0,.12);--amb:#B9E85A;--amb-t:#4D7A0C;--fbody:#B4B6B2;--ffar:#D9DAD6;--fmus:#6FA51C;--fq:#DDDDD8;
   color-scheme:light;
 }}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:16px/1.45 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;min-height:100dvh;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -63,7 +64,7 @@ main{max-width:560px;margin:0 auto;padding:calc(16px + var(--st)) clamp(16px,4.5
 .unit{font-size:14px;color:var(--mute);margin-left:4px;letter-spacing:0}
 .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lime{color:var(--lime-t)}.or{color:var(--or-t)}.ice{color:var(--ice-t)}.mute{color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--or);color:#fff;font-weight:500;transition:transform .18s var(--ease),filter .2s;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--or);color:var(--onacc);font-weight:500;transition:transform .18s var(--ease),filter .2s;text-align:center}
 .btn:active{transform:scale(.96);filter:brightness(1.08)}
 .btn.g{background:var(--card3);color:var(--ink)}
 .btn.l{background:var(--lime);color:#121212}
@@ -113,7 +114,7 @@ main{max-width:560px;margin:0 auto;padding:calc(16px + var(--st)) clamp(16px,4.5
 .node.due .nv{color:var(--or-t)}
 .node.ok .nc{border-color:var(--lime-t);color:var(--lime-t)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,241,105,.35),0 0 24px rgba(200,241,105,.25)}50%{box-shadow:0 0 0 10px rgba(200,241,105,0),0 0 36px rgba(200,241,105,.4)}}
-@keyframes pulseo{0%,100%{box-shadow:0 0 0 0 rgba(252,82,0,.35)}50%{box-shadow:0 0 0 9px rgba(252,82,0,0)}}
+@keyframes pulseo{0%,100%{box-shadow:0 0 0 0 rgba(200,241,105,.35)}50%{box-shadow:0 0 0 9px rgba(200,241,105,0)}}
 .score{display:grid;grid-template-columns:auto 1px minmax(0,1fr);gap:18px;align-items:center;padding:20px 22px}
 .score .num{font-size:clamp(52px,14vw,64px);color:var(--lime-t)}
 .score i{align-self:stretch;background:var(--line2)}
@@ -148,7 +149,7 @@ main{max-width:560px;margin:0 auto;padding:calc(16px + var(--st)) clamp(16px,4.5
 .wr:first-child{border-top:0}
 button.wr:active{opacity:.6}
 .wd{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--card2);color:var(--mute)}
-.wr.now .wd{background:var(--or);color:#fff}
+.wr.now .wd{background:var(--or);color:var(--onacc)}
 .wr.done .wd{background:color-mix(in srgb,var(--or) 16%,transparent);color:var(--or-t)}
 .wr.rest .wd{background:none;border:1px dashed var(--line2)}
 .wr.rest b{color:var(--mute)}
@@ -168,27 +169,35 @@ button.wr:active{opacity:.6}
 .secth{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 10px}
 .secth h2{font-size:20px;font-weight:500;letter-spacing:-.01em}
 .exc{display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
-.exh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
-.exh h3{font-size:clamp(19px,5.2vw,21px);font-weight:500;line-height:1.22;letter-spacing:-.01em}
-.xmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-top:6px}
+.exh h3{font-size:clamp(19px,5.2vw,22px);font-weight:500;line-height:1.2;letter-spacing:-.015em}
+.xmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute);margin-top:4px}
 .xmeta b{color:var(--ink);font-weight:500}
-.xt{font-size:12px;padding:5px 10px;border-radius:99px;white-space:nowrap;font-weight:500}
-.xt.mine{background:color-mix(in srgb,var(--lime) 26%,transparent);color:var(--lime-t)}
-.xt.new{background:color-mix(in srgb,var(--or) 15%,transparent);color:var(--or-t)}
-.stars{display:flex;gap:2px;color:var(--or);font-size:16px;line-height:1}
-.stars i{font-style:normal;color:var(--line2)}
-.why{font-size:15px;line-height:1.45;color:var(--mute)}
+.exv{margin:2px 0 4px;position:relative;border-radius:18px;background:var(--card2);overflow:hidden}
+.exv figcaption{position:absolute;left:12px;top:10px;right:12px;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mute);line-height:1.3}
+.exv figcaption::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--fmus)}
+.exfig{display:block;width:100%;height:clamp(190px,58vw,250px)}
+.exfig path,.exfig circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.exfig .fg{stroke:var(--line2);stroke-width:1.5}
+.exfig .fe{stroke:var(--fq);stroke-width:4}
+.exfig .fq{fill:var(--fq);stroke:none}
+.exfig .fb{stroke:var(--fbody);stroke-width:7}
+.exfig .ffar .fb{stroke:var(--ffar)}
+.exfig .ft{stroke:var(--fbody);stroke-width:13}
+.exfig .fs{stroke:var(--fbody);stroke-width:8}
+.exfig .fn{stroke:var(--fbody);stroke-width:5}
+.exfig .fh{fill:var(--fbody);stroke:none}
+.exfig .fm{stroke:var(--fmus);stroke-width:6}
+.exfig .fmg{stroke:var(--fmus);stroke-width:13;stroke-opacity:.2}
+.exfig .fx{stroke:var(--mute);stroke-width:2.4}
+.exfig .fd{stroke-dasharray:3 4}
+.tipbox{border-left:3px solid var(--or);background:color-mix(in srgb,var(--or) 9%,transparent);padding:10px 12px;border-radius:0 12px 12px 0;font-size:15px;line-height:1.45}
+.tipbox b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--or-t);margin-bottom:3px}
 details.how{border:1px solid var(--line);border-radius:16px;background:var(--card2)}
 details.how summary{min-height:48px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:500;font-size:15px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none}
 details.how summary::-webkit-details-marker{display:none}
 details.how summary svg{width:18px;height:18px;transition:transform .25s var(--ease);color:var(--mute)}
 details.how[open] summary svg{transform:rotate(90deg)}
 .howb{padding:0 14px 14px;display:grid;gap:12px}
-.howb ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}
-.howb li::marker{color:var(--or-t);font-weight:600}
-.tipbox{border-left:3px solid var(--or);background:color-mix(in srgb,var(--or) 9%,transparent);padding:10px 12px;border-radius:0 12px 12px 0;font-size:15px;line-height:1.45}
-.tipbox b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--or-t);margin-bottom:3px}
-.vid{justify-self:start}
 .sets{display:flex;flex-direction:column;gap:8px}
 .sh,.srow{display:grid;grid-template-columns:22px minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:8px;align-items:center}
 .sh{font-size:11px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;text-align:center}
@@ -199,7 +208,7 @@ details.how[open] summary svg{transform:rotate(90deg)}
 .srow.done input{border-color:color-mix(in srgb,var(--or) 45%,transparent);background:color-mix(in srgb,var(--or) 8%,transparent)}
 .ck{width:52px;height:48px;border-radius:12px;border:1.5px solid var(--line2);display:grid;place-items:center;color:var(--dim);transition:background .2s,transform .25s var(--spring),color .2s,border-color .2s}
 .ck svg{width:22px;height:22px}
-.srow.done .ck{background:var(--or);border-color:var(--or);color:#fff;transform:scale(1.04)}
+.srow.done .ck{background:var(--or);border-color:var(--or);color:var(--onacc);transform:scale(1.04)}
 .pfoot{margin-top:18px;display:grid;gap:10px}
 .fin{display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--lime) 18%,transparent)}
 .fin svg{color:var(--lime-t);width:26px;height:26px;flex:none}
@@ -525,21 +534,21 @@ function fig(ox,parts,lv,extra,id){
   const on=m=>lv[m]||0;
   const el=([m,cx,cy,rx,ry])=>`<ellipse cx="${cx+ox}" cy="${cy}" rx="${rx}" ry="${ry}"`;
   const base=parts.map(p=>el(p)+` ${F0}/>`).join('')+extra.base;
-  const act=parts.filter(p=>on(p[0])).map(p=>el(p)+` fill="#FC5200" fill-opacity="${(0.4+0.6*Math.min(1,on(p[0]))).toFixed(2)}"/>`).join('')+extra.act;
+  const act=parts.filter(p=>on(p[0])).map(p=>el(p)+` style="fill:var(--lime)" fill-opacity="${(0.4+0.6*Math.min(1,on(p[0]))).toFixed(2)}"/>`).join('')+extra.act;
   return`<g transform="translate(${ox} 0)"><ellipse cx="50" cy="16" rx="10" ry="12" style="fill:var(--fig1);stroke:var(--figs)"/><path d="${BODY}" style="fill:var(--fig1);stroke:var(--figs)" stroke-width="1"/></g>
   <g clip-path="url(#c${id}_${ox})">${base}<g filter="url(#f${id})" opacity=".9">${act}</g>${act}</g>`;
 }
 function muscleSVG(lv,w=200){
   const id=++svgN;const o=104;
   const op=v=>(0.4+0.6*Math.min(1,v)).toFixed(2);
-  const absF=lv.abs?`<rect x="43" y="68" width="14" height="36" rx="5" fill="#FC5200" fill-opacity="${op(lv.abs)}"/>`:'';
-  const lbB=lv.lowerback?`<rect x="${o+44}" y="88" width="12" height="18" rx="5" fill="#FC5200" fill-opacity="${op(lv.lowerback)}"/>`:'';
+  const absF=lv.abs?`<rect x="43" y="68" width="14" height="36" rx="5" style="fill:var(--lime)" fill-opacity="${op(lv.abs)}"/>`:'';
+  const lbB=lv.lowerback?`<rect x="${o+44}" y="88" width="12" height="18" rx="5" style="fill:var(--lime)" fill-opacity="${op(lv.lowerback)}"/>`:'';
   return`<svg class="muscle" viewBox="0 0 ${o+100} 214" width="${w}" role="img" aria-label="Muskelkarta fram och bak"><defs><clipPath id="c${id}_0"><path d="${BODY}"/></clipPath><clipPath id="c${id}_${o}"><path d="${BODY}" transform="translate(${o} 0)"/></clipPath><filter id="f${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
   ${fig(0,MF,lv,{base:`<rect x="43" y="68" width="14" height="36" rx="5" ${F0}/>`,act:absF},id)}${fig(o,MB,lv,{base:`<rect x="${o+44}" y="88" width="12" height="18" rx="5" ${F0}/>`,act:lbB},id)}</svg>`;
 }
 function heroBody(lv){
   const id=++svgN;
-  const act=MF.filter(p=>lv[p[0]]).map(([m,cx,cy,rx,ry])=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#FC5200"/>`).join('')+(lv.abs?'<rect x="43" y="68" width="14" height="36" rx="5" fill="#FC5200"/>':'');
+  const act=MF.filter(p=>lv[p[0]]).map(([m,cx,cy,rx,ry])=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="fill:var(--lime)"/>`).join('')+(lv.abs?'<rect x="43" y="68" width="14" height="36" rx="5" style="fill:var(--lime)"/>':'');
   return`<svg viewBox="0 0 100 214" role="img" aria-label="Din kropp"><defs>
   <radialGradient id="hb${id}" cx="50%" cy="38%" r="65%"><stop offset="0" style="stop-color:var(--b1)"/><stop offset=".55" style="stop-color:var(--b2)"/><stop offset="1" style="stop-color:var(--b3)"/></radialGradient>
   <filter id="hg${id}" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
@@ -552,6 +561,197 @@ function heroBody(lv){
   <path d="M50 40V120M36 66q14 6 28 0M40 84h20M42 96h16" stroke="rgba(140,190,60,.28)" stroke-width=".6" fill="none"/></g>
   <circle cx="50" cy="60" r="1.4" fill="#9CCB3C" class="gl"/></svg>`;
 }
+const {exFig,MSV}=(()=>{
+/* ================= Övningsfigurer: animerad skiss + muskler ================= */
+const FL={T:44,U:25,F:23,H:31,S:30,P:9,N:7,R:8};
+const dv=a=>{const r=a*Math.PI/180;return[Math.sin(r),Math.cos(r)]};
+const ad=(p,l,a)=>{const d=dv(a);return[p[0]+l*d[0],p[1]+l*d[1]]};
+const lp=(a,b,t)=>a+(b-a)*t;
+const MSV={chest:'Bröst',shoulders:'Axlar',triceps:'Triceps',biceps:'Biceps',forearms:'Underarmar',abs:'Mage',obliques:'Sneda magmuskler',quads:'Framsida lår',glutes:'Rumpa',hamstrings:'Baksida lår',lowerback:'Ländrygg',calves:'Vader',lats:'Breda ryggen',traps:'Övre rygg'};
+/* Statisk utrustning */
+const SG={
+ bench:'<path class="fq" d="M44 123h80v5H44z"/><path class="fe" d="M56 128v36M112 128v36"/>',
+ incl:'<path class="fq" d="M113 127L66 100l-3 5 47 27zM112 127h28v5h-28z"/><path class="fe" d="M122 132v32M92 118l10 46"/>',
+ icurl:'<path class="fq" d="M111 120L72 81l-4 4 39 39zM110 120h28v5h-28z"/><path class="fe" d="M122 125v39M90 104l12 60"/>',
+ dips:'<path class="fe" d="M84 77h36M114 77v87"/>',
+ bar:y=>`<path class="fe" d="M74 ${y}h52"/>`,
+ bss:'<path class="fq" d="M38 137h42v5H38z"/><path class="fe" d="M45 142v22M73 142v22"/>',
+ nordic:'<circle class="fq" cx="48" cy="149" r="5"/><path class="fq" d="M58 160h36v3H58z"/>',
+ lpress:'<path class="fq" d="M66 132L34 100l-4 4 32 32z"/><path class="fe" d="M60 136h40M92 136l-8 28M106 108l48-48"/>',
+ calf:'<path class="fq" d="M96 161h28v3H96z"/>',
+ row:'<path class="fq" d="M48 147h46v4H48z"/><path class="fe" d="M140 120v32"/>',
+ pulld:'<path class="fq" d="M64 133h40v4H64zM108 115h20v5h-20z"/><path class="fe" d="M84 137v27M118 120v8"/>',
+ csrow:'<path class="fq" d="M84 113L122 86l3 4-38 27z"/><path class="fe" d="M100 104v60M88 164h28"/>',
+ seat:'<path class="fq" d="M76 133h30v4H76z"/><path class="fe" d="M91 137v27"/>'
+};
+/* Poser: A = start, B = slut. Vinklar i grader: 0 = ned, 90 = framåt, 180 = upp, -90 = bakåt. */
+const STAND={r:'a',o:[96,160],L1:6,L2:-2,M1:-12,M2:-6};
+const S2=(o,x)=>({...STAND,...x,o:[o,160]});
+const EXF={
+ bench:{st:'bench',eq:['bb'],A:{r:'p',o:[112,116],T:-90,L1:62,A1:180,A2:180},B:{A1:60,A2:189}},
+ flat:{st:'bench',eq:['db'],A:{r:'p',o:[112,116],T:-90,L1:62,A1:180,A2:180},B:{A1:60,A2:189}},
+ incl:{st:'incl',eq:['db'],A:{r:'p',o:[118,120],T:-120,L1:72,A1:180,A2:180},B:{A1:70,A2:223}},
+ icurl:{st:'icurl',eq:['db'],A:{r:'p',o:[116,114.5],T:-135,L1:60},B:{A2:168}},
+ dips:{st:'dips',noG:1,A:{r:'w',o:[100,74],T:160,L1:20,L2:-60,F:-30},B:{T:145,A1:-120,A2:20,L1:40,L2:-80,F:-50}},
+ fly:{eq:['cab:28,150'],A:S2(98,{T:176,A1:-20,A2:-14}),B:{A1:125,A2:132}},
+ clat:{front:1,one:1,eq:['cab:30,160'],A:{r:'p',o:[100,99],A1:10,A2:12},B:{A1:86,A2:90}},
+ lat:{front:1,eq:['db'],A:{r:'p',o:[100,99],A1:12,A2:14},B:{A1:86,A2:90}},
+ spress:{front:1,eq:['db'],A:{r:'p',o:[100,99],A1:96,A2:176},B:{A1:162,A2:172}},
+ side:{front:1,kb1:1,A:{r:'p',o:[100,99],T:180},B:{T:163}},
+ over:{eq:['cab:26,150'],A:S2(96,{T:172,A1:166,A2:-12}),B:{A2:172}},
+ crunch:{eq:['cab:176,6'],A:{r:'k',o:[110,158],L2:-90,F:-170,T:170,ar:1,A1:120,A2:-97},B:{T:122}},
+ hang:{st:'bar8',noG:1,A:{r:'w',o:[100,8],T:180,A1:180,A2:180,L1:8,L2:8},B:{L1:88,L2:92}},
+ goblet:{eq:['kb'],A:{r:'a',o:[95,160],T:175,L1:3,L2:-3,ar:1,A1:15,A2:165},B:{T:148,L1:80,L2:-30}},
+ rdl:{eq:['db'],A:{r:'a',o:[92,160],T:178,L1:4,L2:0},B:{T:100,L1:28,L2:2}},
+ bss:{st:'bss',eq:['db'],A:{r:'a',o:[118,160],T:172,L1:10,L2:-5,M1:-25,M2:-80,F2:-100},B:{T:160,L1:65,L2:-25,M1:-10,M2:-124}},
+ nordic:{st:'nordic',A:{r:'k',o:[78,158],L2:-90,F:-160,L1:0,T:180,ar:1,A1:20,A2:70},B:{L1:-60,T:120}},
+ lpress:{st:'lpress',eq:['sled'],A:{r:'p',o:[70,128],T:-135,L1:135,L2:135,F:-135,A1:-20,A2:30},B:{L1:183,L2:85,F:-150}},
+ calf:{st:'calf',A:{r:'t',o:[108,158],F:112,L1:0,L2:0,T:180,A1:4,A2:4},B:{F:30}},
+ plank:{A:{r:'e',o:[130,160],T:100.4,A1:0,A2:90,L1:-79.6,L2:-79.6,F:15},B:{T:101.6,L1:-78.6,L2:-78.6}},
+ pullup:{st:'bar34',noG:1,A:{r:'w',o:[100,34],T:180,A1:180,A2:180,L1:35,L2:-70},B:{A1:20,A2:170}},
+ row:{st:'row',eq:['cab:192,112'],A:{r:'p',o:[72,140],L1:100,L2:75,F:170,T:150,A1:90,A2:90},B:{T:186,A1:-40,A2:80}},
+ pulld:{st:'pulld',eq:['cab:90,0'],A:{r:'p',o:[86,128],L1:90,L2:-6,T:190,A1:175,A2:175},B:{A1:-5,A2:159}},
+ csrow:{st:'csrow',eq:['db'],A:{r:'p',o:[76,104],T:125,L1:-30,L2:10,F:100},B:{A1:-140,A2:0}},
+ face:{eq:['cab:192,46'],A:S2(82,{T:185,A1:100,A2:100}),B:{A1:130,A2:-100}},
+ bayes:{eq:['cab:28,152'],A:{...STAND,o:[100,160],L1:-6,L2:2,M1:14,M2:4,T:175,A1:-25,A2:-25},B:{A2:150}},
+ hrope:{eq:['cab:178,156'],A:S2(90,{T:180,A1:5,A2:12}),B:{A2:150}},
+ push:{eq:['cab:160,4'],A:S2(90,{T:173,A1:8,A2:150}),B:{A2:5}},
+ pallof:{eq:['cabd:24,92'],A:S2(96,{T:180,A1:20,A2:150}),B:{A1:88,A2:90}},
+ wheel:{eq:['whl'],A:{r:'k',o:[70,158],L2:-90,F:-160,L1:10,T:115,A1:10,A2:10},B:{L1:-60,T:100,A1:60,A2:60}}
+};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const nrm=v=>{const l=Math.hypot(v[0],v[1])||1;return[v[0]/l,v[1]/l]};
+/* Räkna ut ledpunkter för en pose */
+function joints(q,front){
+  let T=q.T??180,A1=q.A1??0,A2=q.A2??0,B1=q.B1,B2=q.B2;
+  if(q.ar){A1+=T-180;A2+=T-180;if(B1!=null){B1+=T-180;B2+=T-180}}
+  const L1=q.L1??0,L2=q.L2??0,F=q.F??(L2+90);
+  const o=q.o,r=q.r||'p';let hip;
+  if(front){hip=o}
+  else if(r==='p')hip=o;
+  else if(r==='a')hip=ad(ad(o,-FL.S,L2),-FL.H,L1);
+  else if(r==='t')hip=ad(ad(ad(o,-FL.P,F),-FL.S,L2),-FL.H,L1);
+  else if(r==='k')hip=ad(o,-FL.H,L1);
+  else if(r==='w')hip=ad(ad(ad(o,-FL.F,A2),-FL.U,A1),-FL.T,T);
+  else if(r==='e')hip=ad(ad(o,-FL.U,A1),-FL.T,T);
+  const sh=ad(hip,FL.T,T),nk=ad(sh,FL.N,T),hd=ad(sh,FL.N+FL.R,T);
+  if(front){
+    const v=nrm(sub(sh,hip)),pp=[-v[1],v[0]];
+    const shR=[sh[0]+11*pp[0],sh[1]+11*pp[1]],shL=[sh[0]-11*pp[0],sh[1]-11*pp[1]];
+    const hR=[hip[0]+7,hip[1]],hL=[hip[0]-7,hip[1]];
+    const eR=ad(shR,FL.U,A1),wR=ad(eR,FL.F,A2);
+    const la1=q.one?-4:-A1,la2=q.one?-6:-A2;
+    const eL=ad(shL,FL.U,la1),wL=ad(eL,FL.F,la2);
+    const kR=ad(hR,FL.H,3),aR=ad(kR,FL.S,0),tR=ad(aR,5,70),kL=ad(hL,FL.H,-3),aL=ad(kL,FL.S,0),tL=ad(aL,5,-70);
+    return{front:1,hip,sh,nk,hd,shR,shL,hR,hL,eR,wR,eL,wL,kR,aR,tR,kL,aL,tL};
+  }
+  const el=ad(sh,FL.U,A1),wr=ad(el,FL.F,A2),kn=ad(hip,FL.H,L1),an=ad(kn,FL.S,L2),to=ad(an,FL.P,F);
+  const J={hip,sh,nk,hd,el,wr,kn,an,to};
+  if(q.M1!=null){J.kn2=ad(hip,FL.H,q.M1);J.an2=ad(J.kn2,FL.S,q.M2);J.to2=ad(J.an2,FL.P,q.F2??(q.M2+90))}
+  if(B1!=null){J.el2=ad(sh,FL.U,B1);J.wr2=ad(J.el2,FL.F,B2)}
+  return J;
+}
+const P=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+const pl=(...ps)=>'M'+ps.map(P).join('L');
+const circ=(c,r)=>`M${(c[0]-r).toFixed(1)} ${c[1].toFixed(1)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+/* Del av ett ben/segment, förskjuten åt sidan */
+function seg(a,b,t0,t1,off,n){
+  const p0=[lp(a[0],b[0],t0)+off*n[0],lp(a[1],b[1],t0)+off*n[1]],p1=[lp(a[0],b[0],t1)+off*n[0],lp(a[1],b[1],t1)+off*n[1]];
+  return pl(p0,p1);
+}
+/* Kroppens delar (samma ordning i varje bildruta) */
+function bodyPaths(J){
+  if(J.front)return{
+    far:[],
+    body:[pl(J.hR,J.kR,J.aR,J.tR),pl(J.hL,J.kL,J.aL,J.tL),pl([J.hip[0]-6,J.hip[1]],[J.hip[0]+6,J.hip[1]]),pl(J.hip,J.sh),pl(J.shL,J.shR),pl(J.sh,J.nk),pl(J.shR,J.eR,J.wR),pl(J.shL,J.eL,J.wL)],
+    head:circ(J.hd,FL.R)};
+  const far=[];
+  if(J.kn2)far.push(pl(J.hip,J.kn2,J.an2,J.to2));
+  if(J.el2)far.push(pl(J.sh,J.el2,J.wr2));
+  return{far,body:[pl(J.hip,J.kn,J.an,J.to),pl(J.hip,J.sh),pl(J.sh,J.nk),pl(J.sh,J.el,J.wr)],head:circ(J.hd,FL.R)};
+}
+function musclePaths(J,ms,one){
+  const out=[];
+  if(J.front){
+    const v=nrm(sub(J.sh,J.hip)),pp=[-v[1],v[0]];
+    const tor=(t0,t1,off)=>seg(J.sh,J.hip,t0,t1,off,pp);
+    for(const m of ms){
+      if(m==='shoulders'){out.push(seg(J.shR,J.eR,0,.3,0,pp));if(!one)out.push(seg(J.shL,J.eL,0,.3,0,pp))}
+      if(m==='triceps'||m==='biceps'){out.push(seg(J.shR,J.eR,.3,1,0,pp),seg(J.shL,J.eL,.3,1,0,pp))}
+      if(m==='forearms'){out.push(seg(J.eR,J.wR,0,.85,0,pp),seg(J.eL,J.wL,0,.85,0,pp))}
+      if(m==='chest'){out.push(tor(.08,.36,4.5),tor(.08,.36,-4.5))}
+      if(m==='abs'){out.push(tor(.45,.95,0))}
+      if(m==='obliques'){out.push(tor(.42,.92,5.5),tor(.42,.92,-5.5))}
+      if(m==='quads'){out.push(seg(J.hR,J.kR,.1,.92,0,pp),seg(J.hL,J.kL,.1,.92,0,pp))}
+      if(m==='calves'){out.push(seg(J.kR,J.aR,.1,.8,0,pp),seg(J.kL,J.aL,.1,.8,0,pp))}
+    }
+    return out;
+  }
+  const v=nrm(sub(J.sh,J.hip)),nf=[-v[1],v[0]],z=[0,0];
+  const tor=(t0,t1,off)=>seg(J.sh,J.hip,t0,t1,off,nf);
+  for(const m of ms){
+    if(m==='chest')out.push(tor(.1,.42,3.2));
+    if(m==='abs')out.push(tor(.48,.92,3.2));
+    if(m==='obliques')out.push(tor(.42,.9,0));
+    if(m==='lats')out.push(tor(.14,.6,-3.2));
+    if(m==='traps')out.push(pl([J.nk[0]-2*nf[0],J.nk[1]-2*nf[1]],[J.sh[0]-3*nf[0],J.sh[1]-3*nf[1]],[lp(J.sh[0],J.hip[0],.22)-3.2*nf[0],lp(J.sh[1],J.hip[1],.22)-3.2*nf[1]]));
+    if(m==='lowerback')out.push(tor(.62,.95,-3.2));
+    if(m==='glutes')out.push(seg(J.hip,J.sh,-.04,.1,-4,nf));
+    if(m==='shoulders')out.push(seg(J.sh,J.el,0,.3,0,z));
+    if(m==='triceps'||m==='biceps'){out.push(seg(J.sh,J.el,.3,1,0,z));if(J.el2)out.push(seg(J.sh,J.el2,.3,1,0,z))}
+    if(m==='forearms')out.push(seg(J.el,J.wr,0,.85,0,z));
+    if(m==='quads'||m==='hamstrings'){out.push(seg(J.hip,J.kn,.12,.92,0,z));if(J.kn2)out.push(seg(J.hip,J.kn2,.12,.92,0,z))}
+    if(m==='calves'){out.push(seg(J.kn,J.an,.08,.75,0,z));if(J.kn2)out.push(seg(J.kn2,J.an2,.08,.75,0,z))}
+  }
+  return out;
+}
+function eqPaths(J,eq,def){
+  const out=[];const hands=J.front?(def.one||def.kb1?[J.wR]:[J.wR,J.wL]):[J.wr].concat(J.wr2?[J.wr2]:[]);
+  if(def.kb1)out.push(circ([J.wR[0],J.wR[1]+7],6));
+  for(const e of eq||[]){
+    if(e==='bb')out.push(circ(J.wr,11));
+    if(e==='db')hands.forEach(h=>out.push(circ(h,5)));
+    if(e==='kb')out.push(circ([J.wr[0]+3,J.wr[1]+5],6.5));
+    if(e==='whl')out.push(circ([J.wr[0],J.wr[1]-.5],7));
+    if(e==='sled'){const d=[.707,-.707],c=[J.an[0]+5*d[0],J.an[1]+5*d[1]];out.push(pl([c[0]-13*.707,c[1]-13*.707],[c[0]+13*.707,c[1]+13*.707]))}
+    if(e.startsWith('cab')){const [x,y]=e.slice(e.indexOf(':')+1).split(',').map(Number);out.push(pl([x,y],hands[0]))}
+  }
+  return out;
+}
+function staticSVG(def){
+  let s='';
+  if(!def.noG)s+='<path class="fg" d="M8 164.5h184"/>';
+  const st=def.st;
+  if(st==='bar8')s+=SG.bar(6);else if(st==='bar34')s+=SG.bar(32);else if(st)s+=SG[st]||'';
+  for(const e of def.eq||[])if(e.startsWith('cab')){const [x,y]=e.slice(e.indexOf(':')+1).split(',').map(Number);s+=`<circle class="fq" cx="${x}" cy="${y}" r="3.5"/>`}
+  return s;
+}
+const EZ=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function phase(u){if(u<.12)return 0;if(u<.46)return EZ((u-.12)/.34);if(u<.58)return 1;if(u<.92)return 1-EZ((u-.58)/.34);return 0}
+function mixPose(A,B,s){const q={...A};for(const k in B){if(typeof B[k]==='number')q[k]=lp(A[k]??(k==='T'?180:k==='F'?((A.L2??0)+90):0),B[k],s)}return q}
+const FIGC={};
+const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function exFig(id,ms){
+  const key=id+'|'+ms.join(',');if(FIGC[key])return FIGC[key];
+  const def=EXF[id];if(!def)return'';
+  const A=def.A,B={...A,...def.B};
+  if(A.F==null&&B.F==null){A.F=(A.L2??0)+90;B.F=(B.L2??0)+90}
+  if(A.F==null)A.F=(A.L2??0)+90;if(B.F==null)B.F=A.F;
+  const N=RM?1:25,fr=[];
+  for(let i=0;i<N;i++){const s=RM?1:phase(i/(N-1));const J=joints(mixPose(A,B,s),def.front);const b=bodyPaths(J);fr.push({far:b.far,body:b.body,head:b.head,mus:musclePaths(J,ms,def.one),eq:eqPaths(J,def.eq,def)})}
+  const dur='3s',kt=Array.from({length:N},(_,i)=>(i/(N-1)).toFixed(3)).join(';');
+  const anim=get=>{const vals=fr.map(get);return N>1&&vals.some(v=>v!==vals[0])?`<animate attributeName="d" dur="${dur}" repeatCount="indefinite" keyTimes="${kt}" values="${vals.join(';')}"/>`:''};
+  const grp=(k,cls)=>fr[0][k].map((d,i)=>`<path class="${cls}" d="${d}">${anim(f=>f[k][i])}</path>`).join('');
+  const head=`<path class="fh" d="${fr[0].head}">${anim(f=>f.head)}</path>`;
+  const bodyEls=fr[0].body.map((d,i)=>`<path class="${(def.front?(i===3?'ft':i===4?'fs':i===5?'fn':'fb'):(i===1?'ft':i===2?'fn':'fb'))}" d="${d}">${anim(f=>f.body[i])}</path>`).join('');
+  const mus=fr[0].mus.map((d,i)=>`<path class="fmg" d="${d}">${anim(f=>f.mus[i])}</path>`).join('')+fr[0].mus.map((d,i)=>`<path class="fm" d="${d}">${anim(f=>f.mus[i])}</path>`).join('');
+  const eqs=grp('eq','fx'+(def.eq&&def.eq.some(e=>e.startsWith('cabd'))?' fd':''));
+  const svg=`<svg class="exfig" viewBox="0 0 200 170" role="img" aria-label="Rörelsen, med ${ms.map(m=>MSV[m]||m).join(', ').toLowerCase()} markerat">${staticSVG(def)}<g class="ffar">${grp('far','fb')}</g>${eqs.includes('cab')?'':''}${bodyEls}${head}<g class="fmus">${mus}</g>${eqs}</svg>`;
+  return FIGC[key]=svg;
+}
+
+return{exFig,MSV}})();
+
 const musclesOf=day=>{const lv={};(day?day.ex:[]).forEach(e=>e.muscles.forEach(m=>lv[m]=1));return lv};
 
 /* ================= Träningslogik ================= */
@@ -982,7 +1182,7 @@ function vWeek(){
 
 /* ---- Träning: passvy ---- */
 function exCard(o,idx,s,i){
-  const info=exInfo(o.id),mine=!!o.minOvning,b=Math.max(0,Math.min(5,info.betyg||0));
+  const info=exInfo(o.id),ms=NM[o.id]||[];
   const cur=s&&s.ex[idx]&&s.ex[idx].id===o.id?s.ex[idx].sets:blankSets(o.set);
   const prev=lastFor(o.id,s&&s.id);
   const rows=Array.from({length:o.set},(_,si)=>{
@@ -995,14 +1195,8 @@ function exCard(o,idx,s,i){
       <button class="ck" data-act="tick" data-e="${idx}" data-s="${si}" aria-pressed="${t.done}" aria-label="Set ${si+1} klart">${I.check}</button>
     </div>`}).join('');
   return`<article class="card exc r" style="--i:${Math.min(i+2,8)}" id="ex-${idx}">
-    <div class="exh"><div><h3>${esc(info.namn)}</h3><div class="xmeta"><span><b>${o.set} × ${esc(o.reps)}</b></span><span>Vila ${esc(o.vila)}</span></div></div><span class="xt ${mine?'mine':'new'}">${mine?'Din övning':'Ny'}</span></div>
-    <div class="stars" role="img" aria-label="Betyg ${b} av 5">${'★'.repeat(b)}<i>${'★'.repeat(5-b)}</i></div>
-    ${info.varfor?`<p class="why">${esc(info.varfor)}</p>`:''}
-    <details class="how" ${mine?'':'open'}><summary>Så gör du ${I.chev}</summary><div class="howb">
-      ${info.steg&&info.steg.length?`<ol>${info.steg.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
-      ${info.tankPa?`<p class="tipbox"><b>Tänk på</b>${esc(info.tankPa)}</p>`:''}
-      <a class="btn g sm vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(info.videoSok||info.namn)}" target="_blank" rel="noopener">${I.play} Se video</a>
-    </div></details>
+    <div class="exh"><h3>${esc(info.namn)}</h3><p class="xmeta"><b>${o.set} × ${esc(o.reps)}</b><span>Vila ${esc(o.vila)}</span></p></div>
+    <figure class="exv">${exFig(o.id,ms)}${ms.length?`<figcaption>${ms.map(m=>MSV[m]||m).join(' · ')}</figcaption>`:''}</figure>
     <div class="sets">
       <div class="sh"><span>#</span><span>Förra</span><span>Kg</span><span>Reps</span><span></span></div>
       ${rows}
@@ -1066,7 +1260,7 @@ function restLoop(){
     const left=Math.ceil((restEnd-Date.now())/1000),here=view==='pass'&&openDay;
     if(left>0&&here){
       const C=2*Math.PI*14,p=left/restTotal;
-      r.innerHTML=`<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" style="stroke:var(--track)" stroke-width="3"/><circle cx="17" cy="17" r="14" fill="none" stroke="#FC5200" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 17 17)"/></svg><b>${Math.floor(left/60)}:${pad(left%60)}</b><button data-act="rest30">+30 s</button><button data-act="restSkip">Hoppa</button>`;
+      r.innerHTML=`<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" style="stroke:var(--track)" stroke-width="3"/><circle cx="17" cy="17" r="14" fill="none" style="stroke:var(--or)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 17 17)"/></svg><b>${Math.floor(left/60)}:${pad(left%60)}</b><button data-act="rest30">+30 s</button><button data-act="restSkip">Hoppa</button>`;
       r.classList.add('on');
     }else{
       const was=r.classList.contains('on');r.classList.remove('on');
@@ -1337,6 +1531,9 @@ const navEnd=e=>{
 };
 navEl.addEventListener('pointerup',navEnd);navEl.addEventListener('pointercancel',navEnd);
 
+/* Ingen nyp-zoom (iOS) */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+
 /* Svep mellan flikar */
 let sw=null;
 app.addEventListener('touchstart',e=>{
@@ -1349,7 +1546,7 @@ app.addEventListener('touchmove',e=>{
   if(!sw.lock&&(Math.abs(dx)>10||Math.abs(dy)>10))sw.lock=Math.abs(dx)>Math.abs(dy)*1.3?'x':'y';
   if(sw.lock!=='x')return;
   const sub=openDay||openSess,i=NAVV.indexOf(view);let d=dx;
-  if(sub?dx<0:(i<0?dx<0:((i===0&&dx>0)||(i===NAVV.length-1&&dx<0))))d=dx*.25;
+  if(sub?dx<0:(i<0?dx<0:((i===0&&dx>0)||(i===NAVV.length-1&&dx<0)))){sw.dx=0;app.style.transform='';app.style.opacity='';return}
   sw.dx=dx;app.style.transform=`translateX(${d*.6}px)`;app.style.opacity=String(1-Math.min(.5,Math.abs(d)/700));
 },{passive:true});
 app.addEventListener('touchend',()=>{
