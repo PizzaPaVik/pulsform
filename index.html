@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pulsform</title>
-<meta name="description" content="Pulsform – träningsschema, passlogg, kropp och kost.">
+<meta name="description" content="Pulsform – träningsschema, passlogg, kropp, mål och kost.">
 <meta name="theme-color" content="#09090A" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F3F3F1" media="(prefers-color-scheme: light)">
 <meta name="color-scheme" content="dark light">
@@ -25,7 +25,7 @@
   --or:#FC5200;--or-t:#FF8A3D;--lime:#C8F169;--lime-t:#C8F169;--ice:#8FD3FF;--ice-t:#8FD3FF;--red:#FF5A5A;
   --fig0:#1C1E22;--fig1:#121316;--figs:rgba(255,255,255,.14);--track:#1E2023;--grid:#1C1D20;--axis:#55575D;
   --glass:rgba(22,23,26,.72);--glass2:rgba(30,31,34,.92);--hdrbg:rgba(9,9,10,.84);--node:radial-gradient(circle at 35% 30%,#2A2C30,#141518);
-  --b1:#4A5A33;--b2:#252B1D;--b3:#121410;--shadow:rgba(0,0,0,.5);
+  --b1:#4A5A33;--b2:#252B1D;--b3:#121410;--shadow:rgba(0,0,0,.5);--amb:#F5B83D;--amb-t:#F5B83D;
   --r:24px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1);
   --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
   color-scheme:dark;
@@ -36,7 +36,7 @@
   --or:#F04E00;--or-t:#C2410C;--lime:#B9E85A;--lime-t:#4D7A0C;--ice:#5DB6EE;--ice-t:#1271AD;--red:#D93636;
   --fig0:#E2E2DE;--fig1:#F7F7F4;--figs:rgba(0,0,0,.16);--track:#E8E8E4;--grid:#ECECE8;--axis:#9A9CA2;
   --glass:rgba(255,255,255,.8);--glass2:rgba(255,255,255,.94);--hdrbg:rgba(243,243,241,.88);--node:radial-gradient(circle at 35% 30%,#FFFFFF,#ECECE8);
-  --b1:#F2FBDD;--b2:#DCEFB0;--b3:#C6E08A;--shadow:rgba(0,0,0,.12);
+  --b1:#F2FBDD;--b2:#DCEFB0;--b3:#C6E08A;--shadow:rgba(0,0,0,.12);--amb:#E0A526;--amb-t:#8F5F00;
   color-scheme:light;
 }}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -276,6 +276,59 @@ details.how[open] summary svg{transform:rotate(90deg)}
 .lg{display:flex;gap:14px;font-size:12px;color:var(--mute)}
 .lg span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:6px}
 
+/* Mål */
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat3 div{background:var(--card2);border-radius:16px;padding:12px 10px}
+.stat3 b{display:block;font-size:clamp(16px,4.6vw,19px);font-weight:500;margin-top:3px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat3 span{font-size:12px;color:var(--mute)}
+.por{display:flex;flex-direction:column}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pr:first-child{border-top:0;padding-top:6px}
+.pr b{display:block;font-weight:500}
+.pr .s{font-size:13px;color:var(--mute)}
+.ics{display:flex;gap:1px;color:var(--c)}
+.ics svg{width:30px;height:30px;flex:none}
+.ics svg.opt{opacity:.35}
+.howb ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px;line-height:1.4}
+.howb ul li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.howb ul b{display:block;font-weight:500}
+.adv{border-radius:16px;padding:14px;display:grid;gap:10px}
+.adv.under{background:color-mix(in srgb,var(--ice) 16%,transparent)}
+.adv.in,.adv.first{background:color-mix(in srgb,var(--lime) 24%,transparent)}
+.adv.over{background:color-mix(in srgb,var(--or) 13%,transparent)}
+.adv h3{font-size:18px;font-weight:500;line-height:1.25}
+.adv p{font-size:14px;color:var(--mute)}
+.wdots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wdots div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mute)}
+.wdots i{width:100%;height:40px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:11.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wdots i.on{background:var(--card3);border-color:transparent}
+.wdots i.td{border-style:dashed;border-color:var(--ice-t)}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.inrow .btn{min-height:50px}
+.ab{display:grid;gap:7px;padding:12px 0;border-top:1px solid var(--line)}
+.ab:first-child{border-top:0;padding-top:4px}
+.ab b{font-weight:500}
+.mini{font-size:12.5px;color:var(--mute)}
+.tips{grid-auto-columns:min(78%,300px)}
+.tipc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}
+.tipc .ins-i{width:40px;height:40px}
+.tipc b{font-weight:500;font-size:16px}
+.tipc p{font-size:14px;color:var(--mute);line-height:1.45}
+.pics2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pics2 figure,.slot,.ig{margin:0;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--card2)}
+.pics2 img,.slot img,.ig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pics2 figcaption,.slot span{position:absolute;left:8px;bottom:8px;font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.slot{border:1.5px dashed var(--line2);cursor:pointer;display:grid;place-items:center;color:var(--mute)}
+.slot svg{width:26px;height:26px}
+.igs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ig{border:0;padding:0;display:block;width:100%}
+.ig.add{display:grid;place-items:center;border:1.5px dashed var(--line2);color:var(--mute);cursor:pointer}
+.abr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px;border-radius:18px;background:var(--card2);margin-top:10px}
+.abr .fd input,.abr .fd select{background:var(--card)}
+.abr .btn{grid-column:1/-1}
+.wchips{flex-wrap:wrap;margin:0!important;padding:0!important;overflow:visible}
+
 /* Nav */
 nav{position:fixed;left:50%;bottom:calc(16px + var(--sb));z-index:10;transform:translateX(-50%);display:flex;padding:6px;border-radius:99px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--line2);box-shadow:0 12px 40px var(--shadow);transition:transform .45s var(--spring),opacity .3s;touch-action:none;user-select:none;-webkit-user-select:none}
 nav .ind{position:absolute;top:6px;left:0;width:60px;height:calc(100% - 12px);border-radius:99px;background:var(--ink);transition:transform .5s var(--spring),opacity .25s,scale .25s var(--spring)}
@@ -353,8 +406,8 @@ nav.drag .tip{opacity:1}
 {
 /* ================= Data ================= */
 const KEY='pulsform.v1';
-const DEF={ver:2,settings:{name:'',weight:75,height:180,kcal:2800,protein:150,water:3000,crDose:5,crTime:'09:00'},sessions:[],body:[],food:{},creatine:{}};
-const norm=o=>({...structuredClone(DEF),...(o||{}),settings:{...DEF.settings,...((o&&o.settings)||{})}});
+const DEF={ver:2,settings:{name:'',weight:75,height:180,age:null,days:4,water:3000,crDose:5,crTime:'09:00'},sessions:[],body:[],food:{},creatine:{},goal:null,plan:{snacks:1,carbs:2,log:[]},checkins:[],photos:[]};
+const norm=o=>{const n={...structuredClone(DEF),...(o||{}),settings:{...DEF.settings,...((o&&o.settings)||{})}};n.plan={...DEF.plan,...(n.plan||{})};if(!n.plan.log)n.plan.log=[];return n};
 let S;
 {
   let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -412,7 +465,7 @@ const DLC=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
 const MN=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
 const e1rm=(kg,r)=>kg*(1+r/30);
 const uid=()=>Math.random().toString(36).slice(2,9);
-const food=d=>S.food[d]||(S.food[d]={water:0,protein:0,kcal:0});
+const food=d=>S.food[d]||(S.food[d]={water:0});
 const fmtDur=ms=>{const m=Math.max(0,Math.round(ms/60000));return m>=60?Math.floor(m/60)+'h '+pad(m%60)+'m':m+' min'};
 const fdate=d=>pd(d).getDate()+' '+MN[pd(d).getMonth()];
 const vibe=(n=8)=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
@@ -445,7 +498,19 @@ const I={
  bell:sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/>'),
  cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
  play:sv('<path d="M8 5.5v13l11-6.5z"/>',1.8),
- cloud:sv('<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18z"/>')
+ cloud:sv('<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18z"/>'),
+ edit:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'),
+ target:sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>'),
+ moonz:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M15 4h3l-3 3h3"/>'),
+ bowl:sv('<path d="M3 11h18a9 7 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/>'),
+ clock:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')
+};
+/* Handmetoden: ikoner för portioner */
+const HAND={
+ protein:sv('<path d="M7.5 21v-6.5L5 11a1.5 1.5 0 0 1 2.4-1.8L9 11V4.8a1.4 1.4 0 0 1 2.8 0V10V3.6a1.4 1.4 0 0 1 2.8 0V10V4.8a1.4 1.4 0 0 1 2.8 0V11V7.4a1.4 1.4 0 0 1 2.8 0V14a7 7 0 0 1-7 7z" fill="currentColor" fill-opacity=".18"/>',1.5),
+ carbs:sv('<path d="M2.5 11.5h19c0 4.7-4.3 8.5-9.5 8.5s-9.5-3.8-9.5-8.5z" fill="currentColor" fill-opacity=".18"/><path d="M6.5 11.5c.4-2.4 2.6-4 5.5-4s5.1 1.6 5.5 4"/><path d="M21.5 11.5 23 9"/>',1.5),
+ fat:sv('<path d="M8 11h2.5l2-6.2a1.7 1.7 0 0 1 3.3.6V9.5h3.6a1.9 1.9 0 0 1 1.9 2.2l-1.2 6.6A2.1 2.1 0 0 1 18 20H8z" fill="currentColor" fill-opacity=".18"/><rect x="3" y="10.5" width="5" height="9.5" rx="1.2"/>',1.5),
+ veg:sv('<path d="M5.5 10a2.5 2.5 0 0 1 2.5-2.5h8.5A3.5 3.5 0 0 1 20 11v3.5A6.5 6.5 0 0 1 13.5 21h-2A6 6 0 0 1 5.5 15z" fill="currentColor" fill-opacity=".18"/><path d="M9.5 7.5v4M13 7.5v4M16.5 7.5v4M5.5 13.5h5"/>',1.5)
 };
 
 /* ================= Kroppssilhuett ================= */
@@ -523,7 +588,7 @@ function weekMuscles(ws){
 function weekScore(ws){
   const pass=Math.min(1,weekSessions(ws).length/Math.max(1,PROGRAM.length));
   const start=pd(ws);let hit=0,days=0;
-  for(let i=0;i<7;i++){const d=ds(addDays(start,i));if(d>today())break;days++;const f=S.food[d];if(f)hit+=Math.min(1,f.protein/S.settings.protein)*0.5+Math.min(1,f.water/S.settings.water)*0.5}
+  for(let i=0;i<7;i++){const d=ds(addDays(start,i));if(d>today())break;days++;const f=S.food[d];if(f)hit+=Math.min(1,(f.water||0)/S.settings.water)}
   return Math.round(pass*60+(days?hit/days:0)*40);
 }
 function recovery(){
@@ -568,6 +633,88 @@ function scheduleCr(){
   if(ms<=0)fire();else if(ms<864e5)crTimer=setTimeout(fire,ms);
 }
 
+/* ================= Mål: räknare, handportioner, avstämning ================= */
+const KEYS=['pullup','bench','incl','goblet','rdl'];
+const ANG=[['front','Framifrån'],['side','Från sidan'],['back','Bakifrån']];
+const LOOKS=['Större bröst','Bredare axlar','Synlig mage','Större armar'];
+const WEEK=7*864e5;
+const nextJune=()=>{const d=new Date(),y=d.getFullYear();return(today()<y+'-06-01'?y:y+1)+'-06-01'};
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f2=v=>fN(v,2);
+const sgn=v=>(v>0?'+':v<0?'−':'±')+f2(Math.abs(v));
+const weekVals=ws=>{const e=ds(addDays(pd(ws),7));return S.body.filter(b=>b.weight&&b.date>=ws&&b.date<e).sort((a,b)=>a.date<b.date?-1:1)};
+const weekAvg=ws=>mean(weekVals(ws).map(b=>b.weight));
+const curWeight=()=>{const w=[...S.body].filter(b=>b.weight).sort((a,b)=>a.date<b.date?-1:1).pop();return w?w.weight:(S.goal&&S.goal.startWeight)||S.settings.weight};
+const weeksLeft=()=>Math.max(0,Math.ceil((pd(S.goal.date)-pd(today()))/WEEK));
+const rateKg=w=>[w*0.0025,w*0.005];
+const isTrainDay=(d=new Date())=>!!dayByDow(dow(d))||S.sessions.some(s=>s.date===ds(d)&&sessSets(s)>0);
+const snacksFor=train=>S.plan.snacks+(train?1:0);
+const mealsFor=train=>3+snacksFor(train);
+const PORT=()=>[
+  {k:'protein',lab:'Protein',c:'or-t',u:['handflata','handflator'],n:2,opt:0},
+  {k:'carbs',lab:'Kolhydrater',c:'ice-t',u:['kupad hand','kupade händer'],n:S.plan.carbs,opt:0},
+  {k:'fat',lab:'Fett',c:'amb-t',u:['tumme','tummar'],n:1,opt:1},
+  {k:'veg',lab:'Grönsaker',c:'lime-t',u:['knytnäve','knytnävar'],n:1,opt:0}];
+const PEX={protein:'Ungefär en kycklingfilé, en laxbit, 3 ägg eller 2 dl kvarg.',carbs:'Ungefär 1,5 dl kokt ris eller pasta, 1–2 potatisar, en frukt eller en stor brödskiva.',fat:'Ungefär en matsked olja, smör eller jordnötssmör, eller en liten näve nötter.',veg:'Ungefär en näve broccoli, sallad, morötter eller paprika.'};
+const icons=(k,n,opt,c)=>`<span class="ics" style="--c:var(--${c})">${HAND[k].repeat(n)}${HAND[k].replace('<svg','<svg class="opt"').repeat(opt)}</span>`;
+const amount=(p,mul=1)=>{const a=p.n*mul,b=(p.n+p.opt)*mul;return(p.opt?`${a}–${b}`:a)+' '+(b===1?p.u[0]:p.u[1])};
+
+function checkinInfo(){
+  const ws=weekStart(new Date()),vals=weekVals(ws),avg=mean(vals.map(b=>b.weight)),done=S.checkins.find(c=>c.week===ws);
+  let prev=null,n=1,from='förra veckan';
+  for(let k=1;k<=8;k++){const a=weekAvg(ds(addDays(pd(ws),-7*k)));if(a!=null){prev=a;n=k;from=k===1?'förra veckan':`för ${k} veckor sedan`;break}}
+  if(prev==null&&S.goal&&S.goal.startWeight&&S.goal.startDate<ws){prev=S.goal.startWeight;n=Math.max(1,Math.round((pd(ws)-pd(S.goal.startDate))/WEEK));from='startvikten'}
+  if(avg==null)return{ws,vals,done};
+  if(prev==null)return{ws,vals,avg,done,status:'first'};
+  const ch=avg-prev,[lo,hi]=rateKg(prev).map(v=>v*n);
+  return{ws,vals,avg,prev,n,from,ch,lo,hi,done,status:ch<lo?'under':ch>hi?'over':'in'};
+}
+const ACT={snack:'Lägg till 1 extra mellanmål per dag',carbs:'+1 kupad hand kolhydrater per måltid',less:'Ta bort 1 mellanmål',keep:'Fortsätt som nu'};
+function applyCheckin(act){
+  const c=checkinInfo();if(c.avg==null)return;
+  const before={snacks:S.plan.snacks,carbs:S.plan.carbs};
+  if(act==='snack')S.plan.snacks++;
+  if(act==='carbs')S.plan.carbs++;
+  if(act==='less')S.plan.snacks=Math.max(0,S.plan.snacks-1);
+  S.checkins=S.checkins.filter(x=>x.week!==c.ws);
+  S.checkins.push({week:c.ws,date:today(),avg:c.avg,prev:c.prev??null,ch:c.ch??null,lo:c.lo??null,hi:c.hi??null,status:c.status,act,before});
+  if(act!=='keep')S.plan.log.push({date:today(),week:c.ws,text:ACT[act],snacks:S.plan.snacks,carbs:S.plan.carbs});
+  save();
+}
+function undoCheckin(){
+  const ws=weekStart(new Date()),c=S.checkins.find(x=>x.week===ws);if(!c)return;
+  S.plan.snacks=c.before.snacks;S.plan.carbs=c.before.carbs;
+  S.plan.log=S.plan.log.filter(l=>l.week!==ws);S.checkins=S.checkins.filter(x=>x.week!==ws);save();
+}
+
+/* Styrka mot "kunna göra"-mål, från passloggen */
+function bestSince(id,from,to,metric){
+  let b=null;
+  S.sessions.forEach(s=>{if(s.date<from||(to&&s.date>=to))return;s.ex.filter(e=>e.id===id).forEach(e=>e.sets.filter(t=>t.done).forEach(t=>{const v=metric(t);if(v>0&&(b==null||v>b))b=v}))});
+  return b;
+}
+const isReps=id=>id==='pullup';
+function abilityCur(a){
+  if(!a.ex)return a.cur??a.start;
+  const b=bestSince(a.ex,(S.goal&&S.goal.startDate)||'0000',null,t=>isReps(a.ex)?(t.reps||0):(t.kg||0));
+  return Math.max(a.start||0,b||0);
+}
+function abPct(a){
+  const c=abilityCur(a);if(a.target==null||c==null)return 0;
+  const s=a.start??0;if(a.target<=s)return c>=a.target?100:0;
+  return Math.max(0,Math.min(100,Math.round((c-s)/(a.target-s)*100)));
+}
+const abFmt=(a,v)=>v==null?'–':isReps(a.ex)?`${fN(v)} st`:a.ex?`${f1(v)} kg`:f1(v);
+function stalls(){
+  const ws=weekStart(new Date()),W=k=>ds(addDays(pd(ws),-7*k));
+  const wNow=weekAvg(W(0))??weekAvg(W(1)),wOld=weekAvg(W(3));
+  if(wNow==null||wOld==null||wNow<=wOld)return[];
+  const m=id=>t=>isReps(id)?(t.reps||0):(t.kg?e1rm(t.kg,t.reps||1):0);
+  return KEYS.filter(id=>{const old=bestSince(id,W(3),W(2),m(id));if(old==null)return false;const rec=bestSince(id,W(2),null,m(id));return rec!=null&&rec<=old});
+}
+const lastPhotoDate=()=>S.photos.filter(p=>p.kind!=='inspo').map(p=>p.date).sort().pop()||null;
+const photoDue=()=>{const d=lastPhotoDate();return!!S.goal&&(!d||(pd(today())-pd(d))/864e5>=28)};
+
 /* ================= Synk (Supabase, gratisnivå) ================= */
 const SB_DEFAULT={url:'',key:''}; // Fyll i här för att slippa skriva in dem på varje enhet.
 const sbCfg=()=>{try{const c=JSON.parse(localStorage.getItem('pulsform.supa'));if(c&&c.url&&c.key)return c}catch(e){}return SB_DEFAULT.url&&SB_DEFAULT.key?SB_DEFAULT:null};
@@ -600,8 +747,8 @@ async function pull(){
     const rows=await sfetch(`/rest/v1/app_state?select=data&user_id=eq.${a.user.id}`);
     const rd=rows&&rows[0]&&rows[0].data;
     if(rd&&(rd._ts||0)>(S._ts||0)){S=norm(rd);saveLocal();finalizeOld();const typing=document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName);if(!typing)render()}
-    else if(!rd||(rd._ts||0)<(S._ts||0)){syncing=false;await push();return}
-    syncState='ok';lastSync=Date.now();
+    else if(!rd||(rd._ts||0)<(S._ts||0)){syncing=false;await push();uploadPending();return}
+    syncState='ok';lastSync=Date.now();uploadPending();
   }catch(e){syncState=e.message}
   syncing=false;syncUI();
 }
@@ -631,20 +778,61 @@ async function sbAuth(kind){
 }
 
 /* ================= Bilder (IndexedDB) ================= */
-let photos=[];const urls={};
+// Bilderna ligger lokalt i IndexedDB. Med synk laddas de upp till en privat Supabase-bucket (bara din mapp, RLS).
+// I appdatan (S.photos) sparas bara id, datum, vinkel och typ.
+const urls={},loading=new Set();
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('pulsform',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const tx=async(mode,fn)=>{const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('photos',mode);const r=fn(t.objectStore('photos'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})};
-const photoURL=p=>urls[p.id]||(urls[p.id]=URL.createObjectURL(p.blob));
-async function loadPhotos(){try{photos=(await tx('readonly',s=>s.getAll()))||[];if(view==='kropp')render()}catch(e){photos=[]}}
-async function addPhoto(file){
+const objPath=id=>`progress/${AUTH().user.id}/${id}.jpg`;
+async function sraw(path,opt={}){
+  const c=sbCfg(),t=await token();if(!c||!t)throw new Error('Inte inloggad');
+  const r=await fetch(c.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',headers:{apikey:c.key,Authorization:'Bearer '+t,...(opt.headers||{})},body:opt.body});
+  if(!r.ok)throw new Error('Fel '+r.status);return r;
+}
+const img=(p,alt='')=>`<img data-pid="${p.id}" src="${urls[p.id]||BLANK}" alt="${esc(alt)}">`;
+function hydrate(root=document){root.querySelectorAll('img[data-pid]').forEach(i=>{if(!urls[i.dataset.pid])loadBlob(i.dataset.pid)})}
+async function loadBlob(id){
+  if(urls[id]||loading.has(id))return;loading.add(id);
+  try{
+    let rec=await tx('readonly',s=>s.get(id));
+    if(!rec&&AUTH()&&sbCfg()){const p=S.photos.find(x=>x.id===id);if(p&&p.up){const r=await sraw('/storage/v1/object/authenticated/'+objPath(id));const blob=await r.blob();rec={id,date:p.date,blob,m:1};await tx('readwrite',s=>s.put(rec))}}
+    if(rec){urls[id]=URL.createObjectURL(rec.blob);document.querySelectorAll(`img[data-pid="${id}"]`).forEach(i=>i.src=urls[id])}
+  }catch(e){}
+  loading.delete(id);
+}
+async function loadPhotos(){
+  try{
+    const recs=(await tx('readonly',s=>s.getAll()))||[];let ch=false;
+    recs.forEach(r=>{urls[r.id]=urls[r.id]||URL.createObjectURL(r.blob);if(!r.m&&!S.photos.some(p=>p.id===r.id)){S.photos.push({id:r.id,date:r.date,angle:'front',kind:'prog',up:false});ch=true}});
+    if(ch)save();hydrate();uploadPending();
+  }catch(e){}
+}
+async function uploadPending(){
+  if(!AUTH()||!sbCfg())return;let ch=false;
+  for(const p of S.photos.filter(x=>!x.up)){
+    try{const rec=await tx('readonly',s=>s.get(p.id));if(!rec)continue;await sraw('/storage/v1/object/'+objPath(p.id),{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'true'},body:rec.blob});p.up=true;ch=true}catch(e){break}
+  }
+  if(ch)save();
+}
+async function addPhoto(file,meta={}){
   try{
     const bmp=await createImageBitmap(file);const sc=Math.min(1,1100/Math.max(bmp.width,bmp.height));
     const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
     const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.84));
-    const p={id:uid(),date:today(),blob};await tx('readwrite',s=>s.put(p));photos.push(p);render();toast('Bild sparad');
+    const p={id:uid(),date:meta.date||today(),angle:meta.angle||'',kind:meta.kind||'prog',up:false};
+    if(p.kind==='start')for(const o of S.photos.filter(x=>x.kind==='start'&&x.angle===p.angle))await delPhoto(o.id,true);
+    await tx('readwrite',s=>s.put({id:p.id,date:p.date,blob,m:1}));urls[p.id]=URL.createObjectURL(blob);
+    S.photos.push(p);save();uploadPending();return p;
   }catch(e){toast('Bilden gick inte att spara')}
 }
-async function delPhoto(id){try{await tx('readwrite',s=>s.delete(id));photos=photos.filter(p=>p.id!==id);if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}closeSheet();render()}catch(e){toast('Kunde inte ta bort')}}
+async function delPhoto(id,quiet){
+  const p=S.photos.find(x=>x.id===id);
+  try{await tx('readwrite',s=>s.delete(id))}catch(e){}
+  if(p&&p.up&&AUTH())sraw('/storage/v1/object/'+objPath(id),{method:'DELETE'}).catch(()=>{});
+  S.photos=S.photos.filter(x=>x.id!==id);if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id]}
+  save();if(!quiet){closeSheet();render()}
+}
 
 /* ================= Grafer ================= */
 function ring(p,color,size=100,stroke=8){
@@ -655,19 +843,27 @@ function lineChart(id,pts,color,opts={}){
   const svg=document.getElementById(id);if(!svg)return;
   const draw=()=>{
     const W=svg.clientWidth||320,H=180,pl=4,pr=40,pt=14,pb=24;
-    if(pts.length===0){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<text x="${W/2}" y="${H/2}" style="fill:var(--axis)" font-size="13" text-anchor="middle">${esc(opts.empty||'Ingen data än')}</text>`;return}
-    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y).concat((opts.avg||[]).map(p=>p.y));
+    const dots=opts.dots||[];
+    if(pts.length===0&&dots.length===0){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<text x="${W/2}" y="${H/2}" style="fill:var(--axis)" font-size="13" text-anchor="middle">${esc(opts.empty||'Ingen data än')}</text>`;return}
+    const xs=[...pts,...dots].map(p=>p.x).concat(opts.xr||[]);
     let x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1){x0-=864e5;x1+=864e5}
+    const bs=[];if(opts.band)for(let i=0;i<=30;i++){const x=x0+(x1-x0)*i/30,b=opts.band(x);if(b)bs.push({x,lo:b[0],hi:b[1]})}
+    const ys=[...pts,...dots].map(p=>p.y).concat((opts.avg||[]).map(p=>p.y),bs.flatMap(b=>[b.lo,b.hi]));
     let y0=Math.min(...ys),y1=Math.max(...ys);const py=(y1-y0)*0.2||1;y0-=py;y1+=py;
     const X=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr),Y=y=>pt+(1-(y-y0)/(y1-y0))*(H-pt-pb);
     const gid='g'+id;
     let g=`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:.28"/><stop offset="1" style="stop-color:${color};stop-opacity:0"/></linearGradient></defs>`;
     for(let i=0;i<3;i++){const v=y0+(y1-y0)*(i+0.5)/3;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${W-pr+8}" y="${Y(v)+4}" style="fill:var(--axis)" font-size="11">${f1(v)}</text>`}
     const line=p=>p.map((q,i)=>(i?'L':'M')+X(q.x).toFixed(1)+' '+Y(q.y).toFixed(1)).join(' ');
-    if(pts.length>1)g+=`<path d="${line(pts)} L${X(pts[pts.length-1].x)} ${H-pb} L${X(pts[0].x)} ${H-pb}Z" fill="url(#${gid})"/>`;
+    if(bs.length>1)g+=`<path d="M${bs.map(b=>X(b.x).toFixed(1)+' '+Y(b.hi).toFixed(1)).join('L')}L${[...bs].reverse().map(b=>X(b.x).toFixed(1)+' '+Y(b.lo).toFixed(1)).join('L')}Z" style="fill:var(--lime)" fill-opacity=".28"/>`;
+    dots.forEach(p=>g+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="2.6" style="fill:var(--mute)" fill-opacity=".7"/>`);
+    if(pts.length>1&&!opts.band)g+=`<path d="${line(pts)} L${X(pts[pts.length-1].x)} ${H-pb} L${X(pts[0].x)} ${H-pb}Z" fill="url(#${gid})"/>`;
     if(opts.avg&&opts.avg.length>1)g+=`<path d="${line(opts.avg)}" fill="none" style="stroke:var(--mute)" stroke-width="1.6" stroke-dasharray="3 4"/>`;
-    g+=`<path class="ln" pathLength="1" d="${line(pts)}" fill="none" style="stroke:${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const lp=pts[pts.length-1];g+=`<circle cx="${X(lp.x)}" cy="${Y(lp.y)}" r="9" style="fill:${color}" fill-opacity=".18"/><circle cx="${X(lp.x)}" cy="${Y(lp.y)}" r="4" style="fill:${color}"/>`;
+    if(pts.length){
+      g+=`<path class="ln" pathLength="1" d="${line(pts)}" fill="none" style="stroke:${color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+      pts.forEach((p,i)=>{if(i<pts.length-1)g+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3" style="fill:${color}"/>`});
+      const lp=pts[pts.length-1];g+=`<circle cx="${X(lp.x)}" cy="${Y(lp.y)}" r="9" style="fill:${color}" fill-opacity=".18"/><circle cx="${X(lp.x)}" cy="${Y(lp.y)}" r="4" style="fill:${color}"/>`;
+    }
     const fd=t=>{const d=new Date(t);return d.getDate()+' '+MN[d.getMonth()]};
     g+=`<text x="${pl}" y="${H-4}" style="fill:var(--axis)" font-size="11">${fd(x0)}</text><text x="${W-pr}" y="${H-4}" style="fill:var(--axis)" font-size="11" text-anchor="end">${fd(x1)}</text>`;
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
@@ -682,9 +878,9 @@ function countUp(){
 }
 
 /* ================= Vyer ================= */
-const VIEWS=['idag','pass','progress','kropp','kost'];
-const NAVV=['idag','pass','kropp','kost'],ORD=['idag','pass','kropp','kost','progress'];
-let view=(location.hash||'#idag').slice(1);if(!VIEWS.includes(view))view='idag';
+const VIEWS=['idag','pass','progress','kropp','mal'];
+const NAVV=['idag','pass','kropp','mal'],ORD=['idag','pass','kropp','mal','progress'];
+let view=(location.hash||'#idag').slice(1);if(view==='kost')view='mal';if(!VIEWS.includes(view))view='idag';
 let prevView='idag',openDay=null,openSess=null,progEx=null;
 
 function vIdag(){
@@ -701,12 +897,16 @@ function vIdag(){
   const sub=`Återhämtning ${rec} %. ${doneW} av ${tot} pass klara.`;
   const lv=musclesOf(todayDay||next);
   const sc=weekScore(ws),prev=weekScore(ds(addDays(pd(ws),-7)));
-  const pw=Math.round(f.water/st.water*100),pp=Math.round(f.protein/st.protein*100);
+  const pw=Math.round(f.water/st.water*100);
+  const ci=S.goal?checkinInfo():null,wiToday=ci&&ci.vals.some(b=>b.date===td);
   let ins;
   if(inProg)ins={h:`${todayDay.name} pågår.`,p:`${sessSets(tS)} av ${totalSets(todayDay)} set klara.`,a:'Fortsätt passet',s:'Där du slutade',do:'openDay',id:todayDay.id};
+  else if(ci&&!ci.done&&!wiToday&&ci.vals.length<3&&hr<13)ins={h:'Väg dig i morse.',p:`${ci.vals.length} av 3 morgnar den här veckan. Snittet styr hur mycket du ska äta.`,a:'Logga vikten',s:'Veckoavstämning',do:'nav',id:'',v:'mal'};
   else if(todayDay&&!doneToday)ins={h:`Idag: ${todayDay.name}.`,p:todayDay.desc+'.',a:'Öppna passet',s:`${todayDay.ex.length} övningar · ${totalSets(todayDay)} set`,do:'openDay',id:todayDay.id};
+  else if(ci&&!ci.done&&ci.vals.length>=3)ins={h:'Dags för veckoavstämning.',p:'Du har vägt dig tre morgnar. Se om du ska ändra portionerna.',a:'Stäm av',s:'Mål',do:'nav',id:'',v:'mal'};
   else if(crDue())ins={h:'Dags för kreatin.',p:crStreak()?`${crStreak()} ${plural(crStreak(),'dag','dagar')} i rad. Fortsätt varje dag.`:'Ta det varje dag, samma tid. Det spelar ingen roll om du tränar eller vilar.',a:`Ta ${gS(st.crDose)} g`,s:'Kreatin',do:'crTake',id:''};
-  else if(doneToday&&pp<80)ins={h:'Fyll på med protein.',p:`Du ligger på ${f0(f.protein)} av ${st.protein} g.`,a:'Lägg till 25 g',s:'Protein',do:'protein',id:'25'};
+  else if(photoDue()&&lastPhotoDate())ins={h:'Dags för nya bilder.',p:'Fyra veckor sedan sist. Ta samma vinklar som förra gången.',a:'Ta bilder',s:'Framifrån, sidan och bakifrån',do:'photoSet',id:'prog'};
+  else if(!S.goal&&!todayDay)ins={h:'Sätt ditt sommarmål.',p:'Se ungefär hur mycket du ska äta och följ upp vikten varje vecka.',a:'Kom igång',s:'Mål',do:'nav',id:'',v:'mal'};
   else if(pw<60&&hr>=12)ins={h:'Drick lite mer vatten.',p:`${fN(f.water/1000,1)} av ${fN(st.water/1000,1)} liter hittills idag.`,a:'Lägg till 500 ml',s:'Vatten',do:'water',id:'500'};
   else if(next)ins={h:`Nästa pass: ${next.name}.`,p:`På ${DL[next.dow]}. ${next.desc}.`,a:'Se passet',s:`${next.ex.length} övningar`,do:'openDay',id:next.id};
   else ins={h:'Schemat laddas.',p:'',a:'Träning',s:'',do:'nav',id:''};
@@ -724,7 +924,7 @@ function vIdag(){
         ${[0,3,6].map(b=>`<ellipse rx=".9" ry=".85" fill="#9CCB3C"><animateMotion dur="14s" begin="-${b*1.6}s" repeatCount="indefinite"><mpath href="#orb"/></animateMotion></ellipse>`).join('')}
       </svg>
       <div class="ob">${heroBody(lv)}</div>
-      ${node(0,'13%','24%',I.drop,'Vatten',fN(f.water/1000,1)+' L','kost')}
+      ${node(0,'13%','24%',I.drop,'Vatten',fN(f.water/1000,1)+' L','mal')}
       <button class="node hero" style="--y:20%;--i:1" data-act="nav" data-v="progress" aria-label="Återhämtning ${rec} procent"><span class="nc">${I.pulse}</span><span class="nl">Återhämtning</span><b class="nv">${rec} %</b><span class="nd">${rec>=80?'Redo för tunga lyft':rec>=55?'Lättare pass går bra':'Vila gör dig starkare'}</span></button>
       ${node(2,'13%','64%',I.dumb,'Pass',doneW+'/'+tot,'pass')}
       <button class="node ${crTaken(td)?'ok':crDue()?'due':''}" style="--x:87%;--y:64%;--i:3" data-act="crSheet" aria-label="Kreatin"><span class="nc">${crTaken(td)?I.check:I.pill}</span><span class="nl">Kreatin</span><b class="nv">${crTaken(td)?'Tagen':crDue()?'Dags':'Kl '+esc(st.crTime)}</b></button>
@@ -735,7 +935,7 @@ function vIdag(){
     <div class="card score r" style="--i:4">${cnt(sc,0,'num')}<i></i><div><h3>Veckoscore</h3><p>${sc>prev?`<span class="lime">+${sc-prev}</span> mot förra veckan`:sc===prev?'Samma som förra veckan':`${sc-prev} mot förra veckan`}</p></div></div>
     <div class="card ins r" style="--i:5">
       <div class="ins-h"><span class="ins-i">${I.spark}</span><div><p class="cap">Pulsform noterade</p><h3>${esc(ins.h)}</h3>${ins.p?`<p>${esc(ins.p)}</p>`:''}</div></div>
-      <button class="act" data-act="${ins.do}" data-id="${esc(ins.id)}" data-n="${esc(ins.id)}" data-v="pass"><span class="ai">${I.arrow}</span><span><b>${esc(ins.a)}</b><span>${esc(ins.s)}</span></span><span class="lime">${I.chev}</span></button>
+      <button class="act" data-act="${ins.do}" data-id="${esc(ins.id)}" data-n="${esc(ins.id)}" data-kind="${esc(ins.id)}" data-v="${ins.v||'pass'}"><span class="ai">${I.arrow}</span><span><b>${esc(ins.a)}</b><span>${esc(ins.s)}</span></span><span class="lime">${I.chev}</span></button>
     </div>
    </section>
   </div>`;
@@ -930,6 +1130,24 @@ function afterProgress(){
 }
 
 /* ---- Kropp ---- */
+let photoAng='front';
+function photosCard(i){
+  const all=S.photos.filter(p=>p.kind!=='inspo').sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const list=all.filter(p=>p.angle===photoAng||(!p.angle&&photoAng==='front'));
+  const start=list.find(p=>p.kind==='start')||list[0],last=list[list.length-1];
+  const hasStart=S.photos.some(p=>p.kind==='start');
+  const due=photoDue()&&lastPhotoDate();
+  return`<div class="card r" style="--i:${i}">
+    <div class="between"><span class="lab">Progressbilder</span><button class="btn g sm" data-act="photoSet" data-kind="${hasStart?'prog':'start'}">${I.cam} ${hasStart?'Nya bilder':'Startbilder'}</button></div>
+    ${due?`<p class="tipbox" style="margin-top:12px"><b>Påminnelse</b>Fyra veckor sedan sist. Ta nya bilder med samma vinklar.</p>`:''}
+    <div class="chips wchips" style="margin-top:12px">${ANG.map(([a,l])=>`<button class="chip ${a===photoAng?'on':''}" data-act="ang" data-v="${a}">${l}</button>`).join('')}</div>
+    ${start&&last&&start!==last?`<div class="pics2"><figure>${img(start,'Startbild')}<figcaption>Start · ${fdate(start.date)}</figcaption></figure><figure>${img(last,'Senaste bilden')}<figcaption>Senast · ${fdate(last.date)}</figcaption></figure></div>`
+      :start?`<div class="pics2"><figure>${img(start,'Startbild')}<figcaption>Start · ${fdate(start.date)}</figcaption></figure><figure style="display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:12px">Nästa bild hamnar här</figure></div>`
+      :`<button class="empty" style="width:100%" data-act="photoSet" data-kind="${hasStart?'prog':'start'}"><span class="ib">${I.cam}</span>Ta bilder framifrån, från sidan och bakifrån</button>`}
+    ${list.length>2?`<div class="hs thumbs">${[...list].reverse().map(p=>`<button data-act="photo" data-id="${p.id}" aria-label="Visa bild ${fdate(p.date)}">${img(p)}<span>${fdate(p.date)}</span></button>`).join('')}</div>`:''}
+    <p class="note">Bilderna är privata. ${AUTH()?'De sparas i din egen låsta mapp i Supabase.':'De sparas bara på den här enheten tills du loggar in för synk.'}</p>
+  </div>`;
+}
 function vKropp(){
   const b=[...S.body].sort((a,c)=>a.date<c.date?-1:1);
   const ws=b.filter(x=>x.weight);const last=ws[ws.length-1],first=ws[0];
@@ -937,7 +1155,6 @@ function vKropp(){
   const firstM=k=>{const r=b.find(x=>x[k]);return r?r[k]:null};
   const diff=(a,c)=>a==null||c==null||a===c?'':((a-c)>0?'+':'')+f1(a-c);
   const cl=(k,l)=>`<div><span>${l}</span><b>${lastM(k)?f1(lastM(k)):'–'}</b><em>${diff(lastM(k),firstM(k))}</em></div>`;
-  const ph=[...photos].sort((a,c)=>a.date<c.date?-1:1);
   const wd=last&&first?diff(last.weight,first.weight):'';
   return`<header class="hdr r"><h1 class="ttl">Kropp</h1><button class="ib" data-act="measure" aria-label="Ny mätning">${I.plus}</button></header>
   <div class="cols">
@@ -945,51 +1162,125 @@ function vKropp(){
     <div style="text-align:center"><span class="lab">Vikt</span><p class="num" style="margin-top:4px">${last?cnt(last.weight,1):'–'}<span class="unit">kg</span></p>${wd?`<span class="lime" style="font-size:13px">${wd} kg sedan start</span>`:''}</div>
     <div class="bodyv"><div class="call">${cl('chest','Bröst')}${cl('arm','Arm')}</div>${muscleSVG(weekMuscles(weekStart(new Date())),200)}<div class="call r">${cl('waist','Midja')}${cl('thigh','Lår')}</div></div>
    </div>
-   <div class="card r" style="--i:2">
-    <div class="between"><span class="lab">Progressbilder</span><label class="ib" style="cursor:pointer" aria-label="Lägg till bild">${I.cam}<input id="photoIn" type="file" accept="image/*" hidden></label></div>
-    ${ph.length>=2?`<div class="cmp" id="cmp"><img src="${photoURL(ph[ph.length-1])}" alt="Senaste bilden"><img class="top" src="${photoURL(ph[0])}" alt="Första bilden"><div class="hd">${I.lr}</div><span class="tg" style="left:12px">${fdate(ph[0].date)}</span><span class="tg" style="right:12px">${fdate(ph[ph.length-1].date)}</span></div>`:''}
-    ${ph.length?`<div class="hs thumbs">${[...ph].reverse().map(p=>`<button data-act="photo" data-id="${p.id}" aria-label="Visa bild ${fdate(p.date)}"><img src="${photoURL(p)}" alt="" loading="lazy"><span>${fdate(p.date)}</span></button>`).join('')}</div>`
-      :`<label class="empty" style="cursor:pointer"><span class="ib">${I.cam}<input type="file" accept="image/*" hidden data-photo></span>Lägg till din första bild</label>`}
-   </div>
-   <div class="card span r" style="--i:3"><span class="lab">Viktkurva</span><svg id="wChart" class="chart"></svg></div>
+   ${photosCard(2)}
+   <div class="card span r" style="--i:3"><div class="between"><span class="lab">Viktkurva</span>${S.goal?`<span class="lg"><span style="--c:var(--lime)">Målband</span><span style="--c:var(--ice-t)">Veckosnitt</span></span>`:''}</div><svg id="wChart" class="chart"></svg></div>
   </div>`;
 }
-function afterKropp(){
-  const ws=[...S.body].filter(x=>x.weight).sort((a,c)=>a.date<c.date?-1:1).map(x=>({x:pd(x.date).getTime(),y:x.weight}));
-  const avg=ws.map(p=>{const w=ws.filter(q=>q.x<=p.x&&q.x>p.x-7*864e5);return{x:p.x,y:w.reduce((a,q)=>a+q.y,0)/w.length}});
-  lineChart('wChart',ws,'var(--lime-t)',{avg});
-  const c=$('#cmp');if(!c)return;
-  let drag=false;const set=x=>{const r=c.getBoundingClientRect();c.style.setProperty('--p',Math.max(2,Math.min(98,(x-r.left)/r.width*100))+'%')};
-  c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);set(e.clientX)});
-  c.addEventListener('pointermove',e=>{if(drag)set(e.clientX)});
-  c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false);
+function weightChart(id){
+  const all=[...S.body].filter(x=>x.weight).sort((a,c)=>a.date<c.date?-1:1).map(x=>({x:pd(x.date).getTime(),y:x.weight}));
+  const g=S.goal;
+  if(!g){const avg=all.map(p=>{const w=all.filter(q=>q.x<=p.x&&q.x>p.x-7*864e5);return{x:p.x,y:w.reduce((a,q)=>a+q.y,0)/w.length}});lineChart(id,all,'var(--lime-t)',{avg});return}
+  const s0=pd(g.startDate).getTime(),w0=g.startWeight,from=s0-21*864e5;
+  const pts=all.filter(p=>p.x>=from),wk={};
+  pts.forEach(p=>{const k=weekStart(new Date(p.x));(wk[k]=wk[k]||[]).push(p.y)});
+  const av=Object.keys(wk).sort().map(k=>({x:pd(k).getTime()+3*864e5,y:mean(wk[k])}));
+  const end=Math.max(Date.now()+10*864e5,...pts.map(p=>p.x));
+  lineChart(id,av,'var(--ice-t)',{dots:pts,xr:[Math.min(s0,...pts.map(p=>p.x)),end],empty:'Väg dig så syns kurvan här',
+    band:x=>x<s0?null:[w0*(1+0.0025*(x-s0)/WEEK),w0*(1+0.005*(x-s0)/WEEK)]});
 }
+function afterKropp(){weightChart('wChart')}
 
-/* ---- Kost ---- */
-function vKost(){
-  const td=today(),f=food(td),st=S.settings;
-  const rg=(v,goal,color,lab,unit,d=0,div=1)=>`<div class="rgw"><div class="rgb">${ring(v/goal,color)}<div><b>${cnt(v/div,d)}</b><small>av ${fN(goal/div,d)}</small></div></div><span>${lab}${unit?', '+unit:''}</span></div>`;
-  const days=[];for(let i=6;i>=0;i--)days.push(ds(addDays(new Date(),-i)));
-  return`<header class="hdr r"><h1 class="ttl">Kost</h1><button class="ib" data-act="foodSheet" aria-label="Lägg till">${I.plus}</button></header>
-  <div class="cols">
-   <div class="card r" style="--i:1">
-    <div class="rings">${rg(f.kcal,st.kcal,'var(--or)','Kalorier','')}${rg(f.protein,st.protein,'var(--lime)','Protein','g')}${rg(f.water,st.water,'var(--ice)','Vatten','L',1,1000)}</div>
-    <div class="chips" style="margin-top:18px"><button class="chip" data-act="water" data-n="250">+250 ml</button><button class="chip" data-act="water" data-n="500">+500 ml</button><button class="chip" data-act="protein" data-n="25">+25 g protein</button><button class="chip" data-act="kcal" data-n="500">+500 kcal</button></div>
-   </div>
-   <div class="card crc r" style="--i:2">
-    <div class="crh"><div><span class="lab">Kreatin</span><p class="num" style="margin-top:6px">${cnt(crStreak())}<span class="unit">${plural(crStreak(),'dag','dagar')} i rad</span></p></div><button class="ib" data-act="crSheet" aria-label="Kreatininställningar">${I.bell}</button></div>
+/* ---- Mål ---- */
+let ciForce=false;
+function waterCard(i){
+  const f=food(today()),st=S.settings;
+  return`<div class="card r" style="--i:${i}"><div class="crh"><div><span class="lab">Vatten idag</span><p class="num ice" style="margin-top:6px">${fN(f.water/1000,1)}<span class="unit">av ${fN(st.water/1000,1)} L</span></p></div><div class="rgb" style="width:76px">${ring(f.water/st.water,'var(--ice)')}</div></div>
+    <div class="chips wchips" style="margin-top:14px"><button class="chip" data-act="water" data-n="250">+250 ml</button><button class="chip" data-act="water" data-n="500">+500 ml</button><button class="chip" data-act="waterReset">Nollställ</button></div></div>`;
+}
+function crCard(i){
+  const td=today(),st=S.settings;
+  return`<div class="card crc r" style="--i:${i}">
+    <div class="crh"><div><span class="lab">Kreatin</span><p class="num" style="margin-top:6px;color:var(--lime-t)">${cnt(crStreak())}<span class="unit">${plural(crStreak(),'dag','dagar')} i rad</span></p></div><button class="ib" data-act="crSheet" aria-label="Kreatininställningar">${I.bell}</button></div>
     ${crDots(7)}
-    <button class="btn ${crTaken(td)?'g':'l'} full" data-act="crTake">${crTaken(td)?I.check+' Tagen idag':'Ta '+gS(st.crDose)+' g'}</button>
-   </div>
-   <div class="card r" style="--i:3"><div class="between"><span class="lab">7 dagar</span><div class="lg"><span style="--c:var(--lime)">Protein</span><span style="--c:var(--ice)">Vatten</span></div></div>
-    <div class="wbars">${days.map((d,i)=>{const x=S.food[d]||{protein:0,water:0};const p=Math.min(100,x.protein/st.protein*100),w=Math.min(100,x.water/st.water*100);return`<div><i style="height:${p}%;background:var(--lime);--i:${i}"></i><i style="height:${w}%;background:var(--ice);--i:${i}"></i></div>`}).join('')}</div>
-    <div class="blabs" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">${days.map(d=>`<span>${DN[dow(pd(d))]}</span>`).join('')}</div>
-   </div>
+    <button class="btn ${crTaken(td)?'g':'l'} full" data-act="crTake">${crTaken(td)?I.check+' Tagen idag':'Ta '+gS(st.crDose)+' g'}</button></div>`;
+}
+const TIPS=[
+  [I.spark,'Protein i varje måltid','Ha med en handflata eller två protein varje gång du äter, även i mellanmålen.'],
+  [I.bowl,'Enkla mellanmål','Mjölk, nötter, jordnötssmör, havregrynsgröt, smoothies och mackor. Lätta att få i sig även när du inte är så hungrig.'],
+  [I.moonz,'Sov 7–9 timmar','Sömnen är när kroppen hämtar sig efter passen. Försök lägga dig ungefär samma tid varje kväll.'],
+  [I.clock,'Ät efter passet','Ät något inom ett par timmar efter träningen, till exempel en riktig måltid eller en macka och ett glas mjölk.']];
+const tipsHTML=i=>`<div class="span r" style="--i:${i}"><div class="sec" style="margin-top:6px"><h2>Tips</h2></div><div class="hs tips">${TIPS.map(([ic,h,p])=>`<div class="tipc"><span class="ins-i">${ic}</span><b>${h}</b><p>${p}</p></div>`).join('')}</div></div>`;
+
+function portionsCard(i){
+  const train=isTrainDay(),meals=mealsFor(train),sn=snacksFor(train);
+  return`<div class="card r" style="--i:${i}">
+    <div class="between"><span class="lab">Idag · ${train?'träningsdag':'vilodag'}</span><span class="lab">${meals} måltider</span></div>
+    <p class="meta" style="margin-bottom:8px">${3} huvudmål och ${sn} ${plural(sn,'mellanmål','mellanmål')}. Varje måltid:</p>
+    <div class="por">${PORT().map(p=>`<div class="pr"><div><b>${p.lab}</b><span class="s">${amount(p)} · ca ${amount(p,meals)} per dag</span></div>${icons(p.k,p.n,p.opt,p.c)}</div>`).join('')}</div>
+    <details class="how" style="margin-top:12px"><summary>Hur mycket är en portion? ${I.chev}</summary><div class="howb"><ul>
+      ${PORT().map(p=>`<li>${icons(p.k,1,0,p.c)}<span><b>1 ${p.u[0]} ${p.lab.toLowerCase()}</b>${PEX[p.k]}</span></li>`).join('')}
+    </ul><p class="mini">Ät tills du är mätt. Vikten varje vecka visar om det är lagom.</p></div></details>
+    ${S.plan.log.length?`<p class="mini" style="margin-top:12px">Senaste ändring ${fdate(S.plan.log[S.plan.log.length-1].date)}: ${esc(S.plan.log[S.plan.log.length-1].text)}.</p>`:''}
   </div>`;
 }
+function checkinCard(i){
+  const c=checkinInfo(),wsD=pd(c.ws),td=today(),tw=c.vals.find(v=>v.date===td);
+  const dots=DN.map((n,k)=>{const d=ds(addDays(wsD,k)),b=c.vals.filter(v=>v.date===d).pop();return`<div><i class="${b?'on':''} ${d===td&&!b?'td':''}">${b?f1(b.weight):''}</i>${n}</div>`}).join('');
+  const info=c.prev!=null?`Snitt ${f2(c.avg)} kg, ${sgn(c.ch)} kg mot ${c.from}. Målet var +${f2(c.lo)}–${f2(c.hi)} kg.`:'';
+  const adv=(cls,h,p,btns)=>`<div class="adv ${cls}" style="margin-top:14px"><h3>${h}</h3><p>${p}</p><div class="stack" style="gap:8px">${btns}</div></div>`;
+  let res='';
+  if(c.done){
+    const d=c.done;
+    res=adv(d.status,`Avstämt ${fdate(d.date)}`,`${d.prev!=null?`Snitt ${f2(d.avg)} kg, ${sgn(d.ch)} kg. `:`Snitt ${f2(d.avg)} kg. `}Beslut: ${esc(ACT[d.act])}.`,`<button class="btn g sm" data-act="ciUndo">Ångra</button>`);
+  }else if(c.avg!=null&&(c.vals.length>=3||ciForce)){
+    if(c.status==='first')res=adv('first','Första veckan är sparad.',`Snitt ${f2(c.avg)} kg. Nästa vecka jämför appen med den här.`,`<button class="btn l full" data-act="ci" data-v="keep">Spara avstämning</button>`);
+    else if(c.status==='under')res=adv('under','Du går upp långsammare än målet.',info+' Välj en ändring:',`<button class="btn l full" data-act="ci" data-v="snack">Lägg till 1 extra mellanmål per dag</button><button class="btn g full" data-act="ci" data-v="carbs">+1 kupad hand kolhydrater per måltid</button>`);
+    else if(c.status==='in')res=adv('in','Perfekt, fortsätt så här.',info,`<button class="btn l full" data-act="ci" data-v="keep">Spara avstämning</button>`);
+    else res=adv('over','Du går upp snabbare än målet.',info,S.plan.snacks>0?`<button class="btn full" data-act="ci" data-v="less">Ta bort 1 mellanmål</button>`:`<p class="mini">Du har redan inga extra mellanmål på vilodagar.</p><button class="btn g full" data-act="ci" data-v="keep">Spara avstämning</button>`);
+  }else res=`<p class="meta" style="margin-top:12px">${c.vals.length} av 3 morgnar. Väg dig på morgonen innan frukost, gärna samma dagar varje vecka.</p>${c.vals.length?`<button class="btn g sm" style="margin-top:10px" data-act="ciNow">Stäm av med ${c.vals.length} ${plural(c.vals.length,'vägning','vägningar')}</button>`:''}`;
+  return`<div class="card r" style="--i:${i}">
+    <div class="between"><span class="lab">Veckoavstämning · v.${isoWeek(wsD)}</span>${c.avg!=null?`<span class="lab">Snitt ${f2(c.avg)} kg</span>`:''}</div>
+    <div class="wdots" style="margin-top:12px">${dots}</div>
+    ${c.done?'':`<div class="inrow" style="margin-top:12px"><label class="fd">Morgonvikt idag, kg<input id="wi_kg" inputmode="decimal" value="${tw?String(tw.weight).replace('.',','):''}" placeholder="${f1(curWeight())}"></label><button class="btn l" data-act="wiSave">${tw?'Ändra':'Spara'}</button></div>`}
+    ${res}
+  </div>`;
+}
+function abilitiesCard(i){
+  const g=S.goal,st=stalls();
+  if(!g.abilities.length&&!st.length)return'';
+  return`<div class="card r" style="--i:${i}"><div class="between"><span class="lab">Det här vill jag kunna</span><button class="ib" data-act="goalSheet" aria-label="Ändra mål">${I.edit}</button></div>
+    <div class="list" style="margin-top:8px">${g.abilities.map((a,k)=>{const c=abilityCur(a),p=abPct(a);return`<div class="ab"><div class="between"><b>${esc(a.label||'Mål')}</b><span class="lime" style="font-variant-numeric:tabular-nums">${p} %</span></div><div class="pbar"><i style="width:${p}%;background:var(--lime-t)"></i></div><div class="between"><span class="mini">Start ${abFmt(a,a.start)} · nu ${abFmt(a,c)} · mål ${abFmt(a,a.target)}</span>${a.ex?`<span class="mini">Från passen</span>`:`<button class="chip" data-act="abCur" data-i="${k}">Uppdatera</button>`}</div></div>`}).join('')}</div>
+    ${st.length?`<p class="tipbox" style="margin-top:12px"><b>Förslag</b>Vikten ökar men ${st.map(id=>exInfo(id).namn).join(', ')} har stått still i 3 veckor. Öka vikten lite eller lägg till ett set i ${st.length>1?'de övningarna':'den övningen'}.</p>`:''}
+  </div>`;
+}
+function lookCard(i){
+  const g=S.goal,ins=S.photos.filter(p=>p.kind==='inspo');
+  return`<div class="card r" style="--i:${i}"><div class="between"><span class="lab">Målbild</span><button class="ib" data-act="goalSheet" aria-label="Ändra mål">${I.edit}</button></div>
+    ${g.looks.length?`<div class="chips wchips" style="margin-top:12px">${g.looks.map(l=>`<span class="chip on" style="display:inline-flex;align-items:center">${esc(l)}</span>`).join('')}</div>`:''}
+    <div class="igs">${ins.map(p=>`<button class="ig" data-act="photo" data-id="${p.id}" aria-label="Visa inspirationsbild">${img(p,'Inspiration')}</button>`).join('')}<label class="ig add" aria-label="Lägg till inspirationsbild">${I.plus}<input type="file" accept="image/*" multiple hidden data-up="inspo"></label></div>
+  </div>`;
+}
+function vMal(){
+  const g=S.goal;
+  const head=`<header class="hdr r"><h1 class="ttl">Mål</h1>${g?`<button class="ib" data-act="profileSheet" aria-label="Startprofil">${I.body}</button>`:''}</header>`;
+  if(!g)return head+`<div class="cols">
+    <div class="card today r stack" style="--i:1;gap:14px"><span class="tag">Sommarmål</span><h2>Från idag till sommaren</h2><p class="desc">Fyll i hur du ser ut och presterar i dag och vad du vill nå. Appen visar ungefär hur mycket du ska äta, utan att du behöver räkna något, och följer upp vikten varje vecka.</p><button class="btn full big" data-act="profileSheet">Fyll i startprofil</button></div>
+    ${waterCard(2)}${crCard(3)}${tipsHTML(4)}</div>`;
+  const w=curWeight(),wl=weeksLeft(),[lo,hi]=rateKg(w);
+  const gd=pd(g.date);
+  return head+`<div class="cols">
+   <section class="stack">
+    <article class="card today r" style="--i:1">
+      <div><span class="tag">Mål ${gd.getDate()} ${MN[gd.getMonth()]} ${gd.getFullYear()}</span><h2>${wl} ${plural(wl,'vecka','veckor')} kvar</h2><p class="desc">Sikta på att gå upp ${f2(lo)}–${f2(hi)} kg i veckan.</p></div>
+      <div class="stat3" style="grid-template-columns:1fr 1.4fr"><div><span>Nu</span><b>${f1(w)} kg</b></div><div><span>Målvikt ${gd.getDate()} ${MN[gd.getMonth()]}</span><b>ca ${fN(w+lo*wl,1)}–${fN(w+hi*wl,1)} kg</b></div></div>
+    </article>
+    ${portionsCard(2)}
+    ${checkinCard(3)}
+   </section>
+   <section class="stack">
+    <div class="card r" style="--i:4"><div class="between"><span class="lab">Vikt mot målbandet</span><span class="lg"><span style="--c:var(--lime)">Mål</span><span style="--c:var(--ice-t)">Snitt</span></span></div><svg id="gChart" class="chart"></svg></div>
+    ${abilitiesCard(5)}
+    ${photoDue()?`<button class="card act r" style="--i:6" data-act="photoSet" data-kind="${S.photos.some(p=>p.kind==='start')?'prog':'start'}"><span class="ai">${I.cam}</span><span><b>${lastPhotoDate()?'Dags för nya bilder':'Lägg till startbilder'}</b><span>Framifrån, från sidan och bakifrån</span></span><span class="lime">${I.chev}</span></button>`:''}
+    ${lookCard(7)}
+   </section>
+   ${tipsHTML(8)}
+   ${waterCard(9)}${crCard(10)}
+  </div>`;
+}
+function afterMal(){if(S.goal)weightChart('gChart')}
 
 /* ================= Render & navigering ================= */
-const VFN={idag:vIdag,pass:vPass,progress:vProgress,kropp:vKropp,kost:vKost};
+const VFN={idag:vIdag,pass:vPass,progress:vProgress,kropp:vKropp,mal:vMal};
 function render(o={}){
   app.innerHTML=VFN[view]();
   app.classList.toggle('enter',!!o.anim);
@@ -998,6 +1289,8 @@ function render(o={}){
   syncNav();
   if(view==='progress')afterProgress();
   if(view==='kropp')afterKropp();
+  if(view==='mal')afterMal();
+  hydrate(app);
   restLoop();
 }
 function go(v,dir=0){
@@ -1007,7 +1300,7 @@ function go(v,dir=0){
   scrollTo(0,0);render({anim:true,dir});
 }
 function openDayView(id){view='pass';openDay=id;openSess=null;history.replaceState(null,'','#pass');scrollTo(0,0);render({anim:true,dir:1})}
-const NAV=[['idag','Idag',I.home],['pass','Träning',I.dumb],['kropp','Kropp',I.body],['kost','Kost',I.drop]];
+const NAV=[['idag','Idag',I.home],['pass','Träning',I.dumb],['kropp','Kropp',I.body],['mal','Mål',I.target]];
 const navEl=$('#nav');
 navEl.innerHTML='<span class="ind"></span><span class="tip"></span>'+NAV.map(([k,l,ic])=>`<button data-act="nav" data-v="${k}" aria-label="${l}">${ic}</button>`).join('');
 const vertNav=()=>matchMedia('(min-width:1100px)').matches;
@@ -1088,9 +1381,93 @@ function closeSheet(){
   setTimeout(()=>{if(ov.isConnected)$('#sheet').innerHTML=''},240);
 }
 function photoSheet(id){
-  const p=photos.find(x=>x.id===id);if(!p)return;
-  openSheet(`<h2>${fdate(p.date)} ${pd(p.date).getFullYear()}</h2><img src="${photoURL(p)}" alt="Progressbild" style="width:100%;border-radius:18px;margin-top:12px;display:block">
-  <button class="btn g full" style="margin-top:12px;color:var(--red)" data-act="delPhoto" data-id="${p.id}">Ta bort</button>`);
+  const p=S.photos.find(x=>x.id===id);if(!p)return;
+  const what=p.kind==='inspo'?'Inspiration':(ANG.find(a=>a[0]===p.angle)||[,'Bild'])[1]+(p.kind==='start'?' · start':'');
+  openSheet(`<h2>${what}</h2><p class="lab">${fdate(p.date)} ${pd(p.date).getFullYear()}</p><div style="position:relative;margin-top:12px;border-radius:18px;overflow:hidden;background:var(--card2);min-height:200px">${img(p,what).replace('<img','<img style="width:100%;display:block"')}</div>
+  <button class="btn g full" style="margin-top:12px;color:var(--red)" data-act="delPhoto" data-id="${p.id}">Ta bort bilden</button>`,()=>hydrate($('#sheet')));
+}
+/* Startprofil */
+function profileSheet(){
+  const g=S.goal||{},s=S.settings,st=g.start||{};
+  const v=x=>x==null?'':String(x).replace('.',',');
+  openSheet(`<h2>Startprofil</h2><p class="note">Hur du ser ut och presterar i dag. Du kan ändra allt senare.</p>
+  <div class="fg">
+    <label class="fd">Längd, cm<input id="p_height" inputmode="numeric" value="${v(s.height)}"></label>
+    <label class="fd">Vikt i dag, kg<input id="p_weight" inputmode="decimal" value="${v(g.startWeight)}" placeholder="${f1(curWeight())}"></label>
+    <label class="fd">Ålder<input id="p_age" inputmode="numeric" value="${v(s.age)}"></label>
+    <label class="fd">Startdatum<input id="p_date" type="date" value="${g.startDate||today()}"></label>
+    <div class="fd w">Träningsdagar i veckan<div class="chips wchips">${[3,4].map(n=>`<button class="chip ${(s.days||4)===n?'on':''}" data-act="pDays" data-n="${n}">${n} dagar</button>`).join('')}</div></div>
+  </div>
+  <div class="sec"><h2>Startvärden</h2></div>
+  <p class="note" style="margin-top:-4px">Det du klarar i dag. Lämna tomt om du inte vet.</p>
+  <div class="fg">
+    <label class="fd w">Pull-ups, max antal<input id="p_pullup" inputmode="numeric" value="${v(st.pullup&&st.pullup.reps)}"></label>
+    ${['bench','incl','goblet','rdl'].map(id=>`<div class="fd w" style="color:var(--ink);font-size:14px;margin-top:4px">${esc(exInfo(id).namn)}</div><label class="fd">Vikt, kg<input id="p_${id}_kg" inputmode="decimal" value="${v(st[id]&&st[id].kg)}"></label><label class="fd">Reps<input id="p_${id}_r" inputmode="numeric" value="${v(st[id]&&st[id].reps)}"></label>`).join('')}
+  </div>
+  <div class="sec"><h2>Startbilder</h2><span class="lab">${S.photos.filter(p=>p.kind==='start').length} av 3</span></div>
+  <button class="btn g full" data-act="profPhotos">${I.cam} Framifrån, från sidan och bakifrån</button>
+  <button class="btn l full big" style="margin-top:16px" data-act="saveProfile">${S.goal?'Spara':'Spara och gå vidare'}</button>`);
+}
+function readProfile(){
+  const w=num($('#p_weight').value)??(S.goal&&S.goal.startWeight);
+  if(!w||w<30||w>250){toast('Fyll i din vikt i dag');return false}
+  const s=S.settings,h=num($('#p_height').value),age=num($('#p_age').value),days=+($('#sheet .chip.on[data-act=pDays]')||{dataset:{n:4}}).dataset.n;
+  if(h)s.height=h;s.age=age;s.days=days;s.weight=w;
+  const first=!S.goal;
+  const g=S.goal||(S.goal={date:nextJune(),looks:[],abilities:[],start:{}});
+  g.startWeight=w;g.startDate=$('#p_date').value||today();
+  g.start={pullup:{reps:num($('#p_pullup').value)}};
+  ['bench','incl','goblet','rdl'].forEach(id=>g.start[id]={kg:num($(`#p_${id}_kg`).value),reps:num($(`#p_${id}_r`).value)});
+  if(first&&g.start.pullup.reps!=null)g.abilities.push({label:'10 pull-ups',ex:'pullup',start:g.start.pullup.reps,target:10});
+  g.abilities.forEach(a=>{if(a.ex&&a.start==null)a.start=startVal(a.ex)});
+  if(!S.body.some(b=>b.date===g.startDate&&b.weight)){const e=S.body.find(b=>b.date===g.startDate);if(e)e.weight=w;else S.body.push({date:g.startDate,weight:w})}
+  save();return first?'first':true;
+}
+const startVal=ex=>{const st=(S.goal&&S.goal.start)||{};return ex==='pullup'?(st.pullup&&st.pullup.reps):(st[ex]&&st[ex].kg)??null};
+/* Bilder med samma vinklar */
+function photoSetSheet(kind,next){
+  const date=($('#ph_date')&&$('#ph_date').value)||(kind==='start'?(S.goal&&S.goal.startDate)||today():today());
+  openSheet(`<h2>${kind==='start'?'Startbilder':'Nya progressbilder'}</h2>
+  <p class="note">Samma vinklar varje gång: framifrån, från sidan och bakifrån. Samma ljus, avstånd och tid på dagen gör det lättare att jämföra.</p>
+  <div class="fg"><label class="fd w">Datum<input id="ph_date" type="date" value="${date}"></label></div>
+  <div class="slots">${ANG.map(([a,l])=>{const p=S.photos.filter(x=>x.kind===kind&&x.angle===a&&(kind==='start'||x.date===date)).pop();return`<label class="slot">${p?img(p,l):I.cam}<span>${l}</span><input type="file" accept="image/*" hidden data-up="${kind}" data-ang="${a}"></label>`}).join('')}</div>
+  <p class="note">Bilderna är privata. ${AUTH()?'De laddas upp till din egen låsta mapp i Supabase.':'De sparas på den här enheten. Logga in för synk så sparas de även i din privata mapp i Supabase.'}</p>
+  <button class="btn l full big" style="margin-top:14px" data-act="photoDone" data-next="${next||''}">${next==='goal'?'Nästa: mål':'Klar'}</button>`,()=>hydrate($('#sheet')));
+}
+/* Mål */
+let gDraft=null;
+const EXOPT=[['pullup','Pull-ups (antal)'],['bench','Bänkpress (kg)'],['incl','Lutande hantelpress (kg)'],['goblet','Goblet squat (kg)'],['rdl','Raka marklyft (kg)'],['','Annat (fyller i själv)']];
+function readGoalDraft(){
+  if(!gDraft||!$('#g_date'))return;
+  gDraft.date=$('#g_date').value||gDraft.date;
+  gDraft.abilities=[...document.querySelectorAll('#sheet .abr')].map(r=>{const q=k=>r.querySelector(`[data-g="${k}"]`);return{label:q('label').value.trim(),ex:q('ex').value,start:num(q('start').value),target:num(q('target').value),cur:q('cur')?num(q('cur').value):null}});
+}
+function goalSheet(keep){
+  if(!keep||!gDraft)gDraft=structuredClone({date:S.goal.date,looks:S.goal.looks,abilities:S.goal.abilities});
+  const d=gDraft,v=x=>x==null?'':String(x).replace('.',',');
+  const ins=S.photos.filter(p=>p.kind==='inspo');
+  openSheet(`<h2>Mål</h2>
+  <div class="fg"><label class="fd w">Måldatum<input id="g_date" type="date" value="${d.date}"></label></div>
+  <div class="sec"><h2>Så vill jag se ut</h2></div>
+  <div class="chips wchips">${[...new Set([...LOOKS,...d.looks])].map(l=>`<button class="chip ${d.looks.includes(l)?'on':''}" data-act="gLook" data-v="${esc(l)}">${esc(l)}</button>`).join('')}</div>
+  <div class="inrow" style="margin-top:10px"><label class="fd">Eget mål<input id="g_look" placeholder="T.ex. bredare rygg"></label><button class="btn g" data-act="gLookAdd">Lägg till</button></div>
+  <div class="sec"><h2>Målbild</h2><span class="lab">Inspiration</span></div>
+  <div class="igs" style="margin-top:0">${ins.map(p=>`<div class="ig">${img(p,'Inspiration')}</div>`).join('')}<label class="ig add" aria-label="Lägg till inspirationsbild">${I.plus}<input type="file" accept="image/*" multiple hidden data-up="inspo"></label></div>
+  <div class="sec"><h2>Det här vill jag kunna</h2></div>
+  <div id="abs">${d.abilities.map((a,i)=>`<div class="abr">
+    <label class="fd w">Mål<input data-g="label" value="${esc(a.label)}" placeholder="T.ex. 10 pull-ups eller bänka 60 kg"></label>
+    <label class="fd w">Mäts i<select data-g="ex" data-act-change="gEx">${EXOPT.map(([k,l])=>`<option value="${k}" ${a.ex===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label class="fd">Start<input data-g="start" inputmode="decimal" value="${v(a.start)}"></label>
+    <label class="fd">Mål<input data-g="target" inputmode="decimal" value="${v(a.target)}"></label>
+    ${a.ex?'':`<label class="fd w">Nu<input data-g="cur" inputmode="decimal" value="${v(a.cur)}"></label>`}
+    <button class="btn g sm" data-act="gAbDel" data-i="${i}">Ta bort</button></div>`).join('')}</div>
+  <button class="btn g full" style="margin-top:10px" data-act="gAbAdd">${I.plus} Lägg till ett mål</button>
+  <button class="btn l full big" style="margin-top:16px" data-act="saveGoal">Spara</button>`,()=>hydrate($('#sheet')));
+}
+function abCurSheet(i){
+  const a=S.goal.abilities[i];if(!a)return;
+  openSheet(`<h2>${esc(a.label||'Mål')}</h2><div class="fg"><label class="fd w">Där du är nu<input id="ab_cur" inputmode="decimal" value="${a.cur!=null?String(a.cur).replace('.',','):''}" placeholder="Start ${a.start??'–'}, mål ${a.target??'–'}"></label></div>
+  <button class="btn l full big" style="margin-top:16px" data-act="abCurSave" data-i="${i}">Spara</button>`);
 }
 function measureSheet(){
   const b=[...S.body].sort((a,c)=>a.date<c.date?-1:1);const lastM=k=>{const r=[...b].reverse().find(x=>x[k]);return r?f1(r[k]):''};
@@ -1099,14 +1476,6 @@ function measureSheet(){
   ${[['chest','Bröst'],['waist','Midja'],['arm','Arm'],['thigh','Lår']].map(([k,l])=>`<label class="fd">${l}, cm<input id="m_${k}" inputmode="decimal" placeholder="${lastM(k)}"></label>`).join('')}
   <label class="fd w">Datum<input id="m_date" type="date" value="${today()}"></label></div>
   <button class="btn l full" style="margin-top:16px" data-act="saveBody">Spara</button>`);
-}
-function foodSheet(){
-  openSheet(`<h2>Lägg till</h2><div class="fg">
-  <label class="fd">Kalorier<input id="k_kcal" inputmode="numeric" placeholder="650"></label>
-  <label class="fd">Protein, g<input id="k_protein" inputmode="numeric" placeholder="40"></label>
-  <label class="fd w">Vatten, ml<input id="k_water" inputmode="numeric" placeholder="330"></label></div>
-  <button class="btn l full" style="margin-top:16px" data-act="addFood">Lägg till</button>
-  <button class="btn g full" style="margin-top:8px" data-act="resetFood">Nollställ idag</button>`);
 }
 function crSheet(){
   const st=S.settings,tk=crTaken(today()),tot=Object.keys(S.creatine||{}).length,cs=crStreak();
@@ -1136,12 +1505,11 @@ function settingsSheet(){
     <label class="fd w">Namn<input id="s_name" value="${esc(s.name)}" placeholder="Förnamn" autocomplete="given-name"></label>
     <label class="fd">Längd, cm<input id="s_height" inputmode="numeric" value="${s.height}"></label>
     <label class="fd">Kroppsvikt, kg<input id="s_weight" inputmode="decimal" value="${s.weight}"></label>
-    <label class="fd">Kalorier<input id="s_kcal" inputmode="numeric" value="${s.kcal}"></label>
-    <label class="fd">Protein, g<input id="s_protein" inputmode="numeric" value="${s.protein}"></label>
     <label class="fd w">Vatten, ml<input id="s_water" inputmode="numeric" value="${s.water}"></label>
   </div>
-  <button class="chip" style="margin-top:12px" data-act="calcGoals">Räkna ut mål från vikten</button>
   <button class="btn l full" style="margin-top:16px" data-act="saveSettings">Spara</button>
+  <div class="sec"><h2>Sommarmål</h2></div>
+  <div class="btns"><button class="btn g sm" data-act="profileSheet">Startprofil</button>${S.goal?`<button class="btn g sm" data-act="goalSheet">Mål</button>`:''}</div>
   <div class="sec"><h2>Synk mellan enheter</h2></div>${sync}
   <div class="sec"><h2>Data</h2></div>
   <div class="btns"><button class="btn g sm" data-act="export">Spara backup</button><label class="btn g sm" style="cursor:pointer">Läs in<input id="importFile" type="file" accept="application/json" hidden></label></div>
@@ -1169,8 +1537,27 @@ document.addEventListener('click',e=>{
     case'restSkip':restEnd=0;restLoop();break;
     case'photo':photoSheet(b.dataset.id);break;
     case'measure':measureSheet();break;
-    case'foodSheet':foodSheet();break;
     case'crSheet':crSheet();break;
+    case'profileSheet':profileSheet();break;
+    case'goalSheet':goalSheet();break;
+    case'pDays':b.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));vibe(5);break;
+    case'saveProfile':{const r=readProfile();if(!r)break;if(r==='first'){photoSetSheet('start','goal')}else{closeSheet();toast('Sparat')}render();break}
+    case'profPhotos':{const r=readProfile();if(r)photoSetSheet('start',r==='first'?'goal':'profile');break}
+    case'photoSet':photoSetSheet(b.dataset.kind||'prog');break;
+    case'photoDone':if(b.dataset.next==='goal')goalSheet();else if(b.dataset.next==='profile')profileSheet();else{closeSheet();render()}break;
+    case'ang':photoAng=b.dataset.v;render();break;
+    case'gLook':{const l=b.dataset.v,i=gDraft.looks.indexOf(l);if(i<0)gDraft.looks.push(l);else gDraft.looks.splice(i,1);b.classList.toggle('on',i<0);vibe(5);break}
+    case'gLookAdd':{const l=$('#g_look').value.trim();if(!l)break;readGoalDraft();if(!gDraft.looks.includes(l))gDraft.looks.push(l);goalSheet(true);break}
+    case'gAbAdd':readGoalDraft();gDraft.abilities.push({label:'',ex:'bench',start:startVal('bench'),target:null});goalSheet(true);break;
+    case'gAbDel':readGoalDraft();gDraft.abilities.splice(+b.dataset.i,1);goalSheet(true);break;
+    case'saveGoal':{readGoalDraft();if(!gDraft.date||gDraft.date<=today()){toast('Välj ett datum framåt i tiden');break}S.goal.date=gDraft.date;S.goal.looks=gDraft.looks;S.goal.abilities=gDraft.abilities.filter(a=>a.label||a.target!=null);gDraft=null;save();closeSheet();render({anim:true});toast('Mål sparat');break}
+    case'abCur':abCurSheet(+b.dataset.i);break;
+    case'abCurSave':{const a=S.goal.abilities[+b.dataset.i];a.cur=num($('#ab_cur').value);save();closeSheet();render();break}
+    case'wiSave':{const v=num($('#wi_kg').value);if(!v||v<30||v>250){toast('Skriv vikten i kg');break}const td=today(),e=S.body.find(x=>x.date===td);if(e)e.weight=v;else S.body.push({date:td,weight:v});S.settings.weight=v;save();vibe(10);render();toast('Morgonvikt sparad');break}
+    case'ciNow':ciForce=true;render();break;
+    case'ci':applyCheckin(b.dataset.v);ciForce=false;vibe([15,40,15]);render();toast(b.dataset.v==='keep'?'Avstämning sparad':'Portionerna är uppdaterade');break;
+    case'ciUndo':undoCheckin();render();toast('Ångrat');break;
+    case'waterReset':food(today()).water=0;save();render();break;
     case'crTake':crToggle();if($('#sheet .ov:not(.out)'))crSheet();render();break;
     case'crCal':crICS();break;
     case'crNotif':if(Notification.permission==='granted'){toast('Notiser är redan på');break}Notification.requestPermission().then(r=>{toast(r==='granted'?'Notiser på':'Notiser blockerade');scheduleCr();crSheet()});break;
@@ -1178,14 +1565,9 @@ document.addEventListener('click',e=>{
     case'delPhoto':if(b.dataset.confirm)delPhoto(b.dataset.id);else{b.dataset.confirm=1;b.textContent='Tryck igen för att ta bort'}break;
     case'closeBg':closeSheet();break;
     case'water':food(today()).water+=+b.dataset.n;save();vibe();render();toast('+'+b.dataset.n+' ml vatten');break;
-    case'protein':food(today()).protein+=+b.dataset.n;save();vibe();render();toast('+'+b.dataset.n+' g protein');break;
-    case'kcal':food(today()).kcal+=+b.dataset.n;save();vibe();render();toast('+'+b.dataset.n+' kcal');break;
-    case'addFood':{const k=num($('#k_kcal').value),p=num($('#k_protein').value),w=num($('#k_water').value);if(k==null&&p==null&&w==null){toast('Fyll i något först');break}const f=food(today());f.kcal+=k||0;f.protein+=p||0;f.water+=w||0;save();closeSheet();render();toast('Tillagt');break}
-    case'resetFood':S.food[today()]={water:0,protein:0,kcal:0};save();closeSheet();render();break;
     case'saveBody':{const r={date:$('#m_date').value||today()};let any=false;['weight','waist','chest','arm','thigh'].forEach(k=>{const v=num($('#m_'+k).value);if(v!=null){r[k]=v;any=true}});if(!any){toast('Fyll i minst ett värde');break}
       const ex=S.body.find(x=>x.date===r.date);if(ex)Object.assign(ex,r);else S.body.push(r);if(r.weight)S.settings.weight=r.weight;save();closeSheet();render({anim:true});toast('Sparat');break}
-    case'calcGoals':{const w=num($('#s_weight').value)||S.settings.weight;$('#s_protein').value=Math.round(w*1.8);$('#s_water').value=Math.round(w*35/250)*250+500;$('#s_kcal').value=Math.round(w*33/50)*50+300;vibe();break}
-    case'saveSettings':{const st=S.settings;st.name=$('#s_name').value.trim();['height','weight','kcal','protein','water'].forEach(k=>{const v=num($('#s_'+k).value);if(v!=null&&v>0)st[k]=v});save();closeSheet();render({anim:true});toast('Sparat');break}
+    case'saveSettings':{const st=S.settings;st.name=$('#s_name').value.trim();['height','weight','water'].forEach(k=>{const v=num($('#s_'+k).value);if(v!=null&&v>0)st[k]=v});save();closeSheet();render({anim:true});toast('Sparat');break}
     case'sbCfg':{const url=$('#sb_url').value.trim(),key=$('#sb_key').value.trim();if(!/^https:\/\/.+/.test(url)||key.length<20){toast('Kontrollera adress och nyckel');break}localStorage.setItem('pulsform.supa',JSON.stringify({url,key}));settingsSheet();break}
     case'sbForget':localStorage.removeItem('pulsform.supa');settingsSheet();break;
     case'sbIn':sbAuth('in');break;
@@ -1209,12 +1591,16 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='cr_dose'){const v=num(t.value);if(v>0){S.settings.crDose=v;save();render();crSheet()}}
   if(t.id==='cr_time'&&t.value){S.settings.crTime=t.value;localStorage.removeItem('pulsform.crNotified');save();scheduleCr();render()}
-  if((t.id==='photoIn'||t.dataset.photo!==undefined)&&t.files&&t.files[0])addPhoto(t.files[0]);
+  if(t.dataset.up&&t.files&&t.files.length){const kind=t.dataset.up,ang=t.dataset.ang||'',date=($('#ph_date')&&$('#ph_date').value)||today(),files=[...t.files];
+    if(kind==='inspo'&&$('#g_date'))readGoalDraft();
+    (async()=>{for(const f of files)await addPhoto(f,{kind,angle:ang,date});toast(files.length>1?files.length+' bilder sparade':'Bild sparad');
+      if(kind==='inspo'&&$('#g_date'))goalSheet(true);else if(kind!=='inspo'&&$('#ph_date')){const nx=$('#sheet [data-act=photoDone]');photoSetSheet(kind,nx&&nx.dataset.next)}render()})()}
+  if(t.dataset.actChange==='gEx'){readGoalDraft();const r=t.closest('.abr'),i=[...document.querySelectorAll('#sheet .abr')].indexOf(r),a=gDraft.abilities[i];if(a&&a.ex&&a.start==null)a.start=startVal(a.ex);goalSheet(true)}
   if(t.id==='importFile'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.settings||!d.sessions)throw 0;S=norm(d);save();closeSheet();render({anim:true});toast('Backup inläst')}catch(err){toast('Filen gick inte att läsa')}};r.readAsText(t.files[0])}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)&&v!==view)go(v)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pushT){clearTimeout(pushT);push()}return}finalizeOld();scheduleCr();pull();if(view==='idag'||view==='kost'||(view==='pass'&&!openDay))render()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pushT){clearTimeout(pushT);push()}return}finalizeOld();scheduleCr();pull();if(view==='idag'||view==='mal'||(view==='pass'&&!openDay))render()});
 addEventListener('online',()=>{queuePush();pull()});
 
 finalizeOld();

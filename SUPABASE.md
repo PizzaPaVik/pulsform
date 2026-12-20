@@ -8,11 +8,12 @@ Supabase gratisnivå räcker gott. Inget kort behövs.
 1. Gå till supabase.com och skapa ett konto.
 2. Klicka **New project**. Välj en region nära dig (till exempel Stockholm eller Frankfurt) och skriv ett databaslösenord som du sparar.
 
-## 2. Skapa tabellen
+## 2. Skapa tabellen och bildlagringen
 1. Öppna **SQL Editor** i projektet.
 2. Klistra in allt från `supabase/migrations/0001_app_state.sql` och klicka **Run**.
+3. Gör samma sak med `supabase/migrations/0002_progress_photos.sql`.
 
-Det skapar tabellen `app_state` med radsäkerhet. Varje konto kan bara se sin egen data.
+Det skapar tabellen `app_state` och den privata bucketen `progress` för progressbilder. Radsäkerheten gör att varje konto bara kommer åt sin egen data och sin egen bildmapp. Bucketen är aldrig publik.
 
 ## 3. Inloggning
 Gå till **Authentication → Sign In / Providers → Email**. Du har två val:
@@ -32,4 +33,4 @@ Nyckeln är offentlig och får finnas i appen. Det är radsäkerheten i steg 2 s
 - Appen hämtar senaste versionen när den öppnas och när du går tillbaka till den.
 - Ändringar skickas upp någon sekund efter att du bockat av eller skrivit något.
 - Den nyaste versionen vinner. Logga inte samma pass på två enheter samtidigt.
-- Progressbilder synkas inte. De stannar på enheten där de togs.
+- Progressbilder och inspirationsbilder laddas upp till den privata bucketen och visas på den andra enheten när du är inloggad.
