@@ -1,0 +1,701 @@
+{
+ "vilodagar": [
+  "Ons",
+  "Fre",
+  "Sön"
+ ],
+ "pass": [
+  {
+   "dag": "Mån",
+   "typ": "Push",
+   "beskrivning": "Bröst, axlar och triceps",
+   "ovningar": [
+    {
+     "id": "incl",
+     "set": 4,
+     "reps": "6–10",
+     "vila": "2–3 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "bench",
+     "set": 3,
+     "reps": "6–8",
+     "vila": "2–3 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "dips",
+     "set": 3,
+     "reps": "8–12",
+     "vila": "2 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "fly",
+     "set": 3,
+     "reps": "12–15",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "clat",
+     "set": 3,
+     "reps": "12–15 per sida",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "over",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "crunch",
+     "set": 3,
+     "reps": "10–15",
+     "vila": "60 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "side",
+     "set": 3,
+     "reps": "12–15 per sida",
+     "vila": "45 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "hang",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "60 s",
+     "sektion": "mage_bal",
+     "minOvning": false
+    }
+   ]
+  },
+  {
+   "dag": "Tis",
+   "typ": "Ben",
+   "beskrivning": "Framsida och baksida lår, rumpa och vader",
+   "ovningar": [
+    {
+     "id": "goblet",
+     "set": 3,
+     "reps": "8–10",
+     "vila": "2 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "rdl",
+     "set": 3,
+     "reps": "8–10",
+     "vila": "2 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "bss",
+     "set": 3,
+     "reps": "8–10 per ben",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "nordic",
+     "set": 3,
+     "reps": "4–6",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "lpress",
+     "set": 2,
+     "reps": "10–12",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "calf",
+     "set": 3,
+     "reps": "10–15",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "crunch",
+     "set": 3,
+     "reps": "10–15",
+     "vila": "60 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "side",
+     "set": 3,
+     "reps": "12–15 per sida",
+     "vila": "45 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "plank",
+     "set": 3,
+     "reps": "30–60 s",
+     "vila": "45 s",
+     "sektion": "mage_bal",
+     "minOvning": false
+    }
+   ]
+  },
+  {
+   "dag": "Tor",
+   "typ": "Pull",
+   "beskrivning": "Rygg, bakre axlar och biceps",
+   "ovningar": [
+    {
+     "id": "pullup",
+     "set": 4,
+     "reps": "max (lämna 1–2)",
+     "vila": "2 min",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "row",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "pulld",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "face",
+     "set": 3,
+     "reps": "12–15",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "bayes",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "hrope",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "crunch",
+     "set": 3,
+     "reps": "10–15",
+     "vila": "60 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "side",
+     "set": 3,
+     "reps": "12–15 per sida",
+     "vila": "45 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "pallof",
+     "set": 3,
+     "reps": "10 per sida",
+     "vila": "45 s",
+     "sektion": "mage_bal",
+     "minOvning": false
+    }
+   ]
+  },
+  {
+   "dag": "Lör",
+   "typ": "Överkropp",
+   "beskrivning": "Allt från midjan och upp, en gång till",
+   "ovningar": [
+    {
+     "id": "flat",
+     "set": 3,
+     "reps": "8–10",
+     "vila": "2 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "csrow",
+     "set": 3,
+     "reps": "8–12",
+     "vila": "2 min",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "spress",
+     "set": 3,
+     "reps": "8–10",
+     "vila": "90 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "lat",
+     "set": 3,
+     "reps": "15–20",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "icurl",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": false
+    },
+    {
+     "id": "push",
+     "set": 3,
+     "reps": "10–12",
+     "vila": "60 s",
+     "sektion": "huvuddel",
+     "minOvning": true
+    },
+    {
+     "id": "crunch",
+     "set": 3,
+     "reps": "10–15",
+     "vila": "60 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "side",
+     "set": 3,
+     "reps": "12–15 per sida",
+     "vila": "45 s",
+     "sektion": "mage_bal",
+     "minOvning": true
+    },
+    {
+     "id": "wheel",
+     "set": 3,
+     "reps": "8–12",
+     "vila": "60 s",
+     "sektion": "mage_bal",
+     "minOvning": false
+    }
+   ]
+  }
+ ],
+ "ovningar": {
+  "bench": {
+   "namn": "Bänkpress",
+   "betyg": 5,
+   "varfor": "Den övning där du kan öka vikten mest över tid. Grundstenen för ett starkt bröst.",
+   "steg": [
+    "Lägg dig på bänken så att ögonen är precis under stången. Fötterna står platt i golvet.",
+    "Ta tag i stången lite bredare än axlarna och lyft av den.",
+    "Sänk stången långsamt ner till mitten av bröstet, som om du lägger ner något som kan gå sönder.",
+    "Tryck upp den rakt mot taket igen."
+   ],
+   "tankPa": "Kläm ihop skulderbladen som om du håller en penna mellan dem. Då skyddar du axlarna.",
+   "videoSok": "bench press proper form beginner"
+  },
+  "incl": {
+   "namn": "Lutande hantelpress",
+   "betyg": 5,
+   "varfor": "Experternas favorit för övre bröstet, som oftast ligger efter. Djup rörelse och bra sträckning.",
+   "steg": [
+    "Ställ bänken lite snett, som en rutschkana som inte är så brant (cirka 30°).",
+    "Ligg ner med en hantel i varje hand vid bröstet.",
+    "Tryck upp båda hantlarna tills de nästan nuddar varandra ovanför bröstet.",
+    "Sänk dem långsamt och djupt tillbaka."
+   ],
+   "tankPa": "Armbågarna pekar lite inåt mot kroppen, inte rakt ut åt sidorna.",
+   "videoSok": "incline dumbbell press form"
+  },
+  "dips": {
+   "namn": "Dips med framåtlutning",
+   "betyg": 5,
+   "varfor": "En av de bästa övningarna för nedre bröstet. Stor sträckning, och du kan lägga på vikt med bälte.",
+   "steg": [
+    "Ta tag i dipsstängerna och lyft upp dig med raka armar.",
+    "Luta överkroppen lite framåt, som om du ska titta ner på dina tår.",
+    "Sänk dig långsamt tills du känner en sträckning i bröstet.",
+    "Tryck dig upp igen."
+   ],
+   "tankPa": "Klarar du inte 8 reps? Använd en assisterad dipsmaskin eller ett gummiband under knäna.",
+   "videoSok": "chest dips forward lean form"
+  },
+  "fly": {
+   "namn": "Kabelflyes lågt till högt",
+   "betyg": 4,
+   "varfor": "Din övning. Kabeln drar hela vägen, även när bröstet är som mest sträckt. Lågt till högt tränar övre bröstet.",
+   "steg": [
+    "Sätt båda handtagen i lägsta läget och ställ dig mitt emellan med ett steg framåt.",
+    "Låt armarna hänga lite bakom kroppen så att du känner en sträckning i bröstet.",
+    "Dra uppåt och ihop, så att händerna möts framför ansiktet.",
+    "Låt armarna gå tillbaka långsamt."
+   ],
+   "tankPa": "Lätt böjda armbågar hela tiden. Tänk att du kramar ett stort träd uppåt.",
+   "videoSok": "low to high cable fly form"
+  },
+  "clat": {
+   "namn": "Sidolyft i kabel",
+   "betyg": 5,
+   "varfor": "Kabeln ger motstånd redan från starten, till skillnad från hantlar. Det ger bredare axlar.",
+   "steg": [
+    "Ställ kabeln i lägsta läget. Stå med sidan mot maskinen och ta handtaget med den bortre handen.",
+    "Lyft armen ut åt sidan, som en flygplansvinge, till axelhöjd.",
+    "Sänk långsamt. Gör alla reps och byt sida."
+   ],
+   "tankPa": "Ta lätt vikt och lyft med armbågen, inte med handen.",
+   "videoSok": "cable lateral raise form"
+  },
+  "over": {
+   "namn": "Triceps overhead med rep",
+   "betyg": 5,
+   "varfor": "Sträcker den långa delen av triceps. Forskning visar att den bygger mer triceps än pushdowns.",
+   "steg": [
+    "Vänd ryggen mot kabeln och håll repet bakom huvudet.",
+    "Luta dig lite framåt så att armbågarna pekar framåt.",
+    "Sträck armarna fram och upp.",
+    "Böj tillbaka långsamt så långt det går."
+   ],
+   "tankPa": "Bara underarmarna rör sig. Armbågarna står still.",
+   "videoSok": "overhead cable rope tricep extension form"
+  },
+  "crunch": {
+   "namn": "Weighted cable crunches",
+   "betyg": 5,
+   "varfor": "Din övning. Du kan öka vikten precis som i andra övningar, så magmusklerna växer.",
+   "steg": [
+    "Ställ dig på knä framför kabeln och håll repet bakom huvudet.",
+    "Rulla ihop dig som en räka och dra armbågarna ner mot knäna.",
+    "Rulla långsamt upp igen."
+   ],
+   "tankPa": "Höfterna står still. Bara magen jobbar, inte armarna.",
+   "videoSok": "kneeling cable crunch form"
+  },
+  "side": {
+   "namn": "Kettlebell sidoböj",
+   "betyg": 4,
+   "varfor": "Din övning. Tränar de sneda magmusklerna på sidan av midjan.",
+   "steg": [
+    "Stå rakt med kettlebellen i ena handen.",
+    "Luta dig långsamt ner åt sidan där vikten är, som ett träd som böjer sig i vinden.",
+    "Dra dig upp igen med musklerna på andra sidan av midjan.",
+    "Gör alla reps och byt sedan hand."
+   ],
+   "tankPa": "Rör dig bara åt sidan, inte framåt och utan att vrida dig.",
+   "videoSok": "kettlebell side bend form"
+  },
+  "hang": {
+   "namn": "Hängande benlyft",
+   "betyg": 5,
+   "varfor": "En av de tuffaste magövningarna. Tränar hela magen och särskilt den nedre delen.",
+   "steg": [
+    "Häng i en stång med raka armar.",
+    "Lyft knäna upp mot bröstet och rulla in bäckenet lite.",
+    "Sänk benen långsamt."
+   ],
+   "tankPa": "Om du börjar gunga, stanna och vänta tills du hänger still. Börja sen igen.",
+   "videoSok": "hanging knee raise form"
+  },
+  "goblet": {
+   "namn": "Goblet squat",
+   "betyg": 4,
+   "varfor": "Det bästa sättet att lära sig knäböj. Bygger lår och rumpa medan du lär dig tekniken.",
+   "steg": [
+    "Håll en hantel eller kettlebell framför bröstet med båda händerna, som en stor glass.",
+    "Ställ fötterna lite bredare än höfterna med tårna lite utåt.",
+    "Sätt dig ner som på en låg stol, mellan hälarna, så djupt du kan.",
+    "Res dig genom att trycka i hela foten."
+   ],
+   "tankPa": "Håll bröstet uppe. Knäna pekar åt samma håll som tårna.",
+   "videoSok": "goblet squat form beginner"
+  },
+  "rdl": {
+   "namn": "Raka marklyft med hantlar",
+   "betyg": 5,
+   "varfor": "Bästa övningen för baksida lår och rumpa. Stor sträckning i musklerna.",
+   "steg": [
+    "Stå med en hantel i varje hand framför låren.",
+    "Skjut rumpan bakåt, som när du stänger en bildörr med rumpan.",
+    "Låt hantlarna glida längs benen ner till mitten av smalbenen.",
+    "Res dig upp genom att skjuta fram höfterna."
+   ],
+   "tankPa": "Rak rygg hela tiden, knäna bara lite böjda.",
+   "videoSok": "dumbbell romanian deadlift form"
+  },
+  "bss": {
+   "namn": "Bulgarian split squats",
+   "betyg": 5,
+   "varfor": "Älskas av både forskare och träningsprofiler. Ett ben i taget ger stor effekt med lätt vikt.",
+   "steg": [
+    "Ställ dig med ryggen mot en bänk och lägg ena foten bakåt på bänken.",
+    "Håll en hantel i varje hand.",
+    "Sänk dig rakt ner tills det bakre knäet nästan nuddar golvet.",
+    "Tryck upp dig med det främre benet. Gör alla reps och byt ben."
+   ],
+   "tankPa": "Lutar du dig lite framåt jobbar rumpan mer. Står du rakt jobbar framsidan av låret mer.",
+   "videoSok": "bulgarian split squat form"
+  },
+  "nordic": {
+   "namn": "Nordic hamstring curl",
+   "betyg": 5,
+   "varfor": "Den övning som skyddar bäst mot skador i baksida lår.",
+   "steg": [
+    "Ställ dig på knä på en mjuk matta. Haka fast hälarna under dynan på latsdragsmaskinen, eller be en kompis hålla dem.",
+    "Håll kroppen rak från knäna till huvudet, som en planka som står på knä.",
+    "Fall framåt så långsamt du kan. Det är baksidan av låren som bromsar.",
+    "När du inte orkar bromsa mer tar du emot dig med händerna. Tryck dig upp igen och börja om."
+   ],
+   "tankPa": "Det är bromsningen som är träningen, så gå ner så långsamt du kan.",
+   "videoSok": "nordic hamstring curl beginner"
+  },
+  "lpress": {
+   "namn": "Benpress",
+   "betyg": 4,
+   "varfor": "Gör att du kan köra benen tungt och säkert, utan att ryggen blir trött.",
+   "steg": [
+    "Sätt dig i maskinen med fötterna mitt på plattan, axelbrett isär.",
+    "Lossa spärren och böj benen långsamt in mot bröstet, så djupt du kan.",
+    "Tryck tillbaka plattan, men lås inte knäna helt raka."
+   ],
+   "tankPa": "Rumpan och ryggen ligger kvar mot dynan hela tiden.",
+   "videoSok": "leg press proper form"
+  },
+  "calf": {
+   "namn": "Stående vadpress med paus",
+   "betyg": 4,
+   "varfor": "Pausen i botten, när vaden är som mest sträckt, är det som får vaderna att växa.",
+   "steg": [
+    "Ställ framfoten på en kant så att hälarna är utanför.",
+    "Sänk hälarna så långt ner det går och vänta 2 sekunder.",
+    "Gå upp så högt du kan på tå, som en ballerina."
+   ],
+   "tankPa": "Studsa inte. Pausen längst ner är det viktigaste.",
+   "videoSok": "standing calf raise pause stretch"
+  },
+  "plank": {
+   "namn": "Plankan",
+   "betyg": 4,
+   "varfor": "Lär magen att hålla kroppen stabil. Det hjälper i tunga lyft.",
+   "steg": [
+    "Lägg dig på underarmarna och tårna.",
+    "Gör kroppen rak som en planka, från huvudet till hälarna.",
+    "Håll den positionen."
+   ],
+   "tankPa": "Spänn rumpan och magen samtidigt. Rumpan ska varken peka upp eller hänga ner.",
+   "videoSok": "plank proper form"
+  },
+  "pullup": {
+   "namn": "Pull-ups",
+   "betyg": 5,
+   "varfor": "Din övning. Kungen av ryggövningar. Bygger bred rygg och starka armar.",
+   "steg": [
+    "Häng i stången med händerna lite bredare än axlarna.",
+    "Dra dig upp tills hakan är över stången.",
+    "Sänk dig hela vägen ner tills armarna är raka."
+   ],
+   "tankPa": "Klarar du inte alla reps kan du ta hjälp av ett gummiband eller en assisterad maskin.",
+   "videoSok": "pull up proper form"
+  },
+  "row": {
+   "namn": "Sittande kabelrodd",
+   "betyg": 4,
+   "varfor": "Din övning. Bygger tjocklek i mitten av ryggen och är lätt att öka vikten i.",
+   "steg": [
+    "Sitt med lätt böjda knän och rak rygg.",
+    "Låt armarna gå fram så att ryggen sträcks.",
+    "Dra handtaget in mot magen.",
+    "Kläm ihop skulderbladen och släpp tillbaka långsamt."
+   ],
+   "tankPa": "Kläm ihop skulderbladen när handtaget når magen.",
+   "videoSok": "seated cable row form"
+  },
+  "pulld": {
+   "namn": "Latsdrag",
+   "betyg": 4,
+   "varfor": "Din övning. Tränar samma muskler som pull-ups, men du kan välja vikten och köra fler reps.",
+   "steg": [
+    "Sitt med låren under dynan och ta ett brett grepp om stången.",
+    "Dra ner stången mot övre delen av bröstet.",
+    "Släpp upp den långsamt så att du känner sträckningen."
+   ],
+   "tankPa": "Tänk att du drar ner armbågarna i byxfickorna.",
+   "videoSok": "lat pulldown form"
+  },
+  "csrow": {
+   "namn": "Bröststödd rodd med hantlar",
+   "betyg": 5,
+   "varfor": "En favorit hos experterna. Bröstet vilar mot bänken så att du inte kan fuska, och ryggen gör allt jobb.",
+   "steg": [
+    "Ställ en bänk på cirka 30–45° och lägg dig på mage med bröstet mot dynan.",
+    "Låt en hantel i varje hand hänga rakt ner.",
+    "Dra hantlarna upp mot höfterna.",
+    "Sänk långsamt så att ryggen sträcks."
+   ],
+   "tankPa": "Bröstet ligger kvar mot bänken hela tiden.",
+   "videoSok": "chest supported dumbbell row form"
+  },
+  "face": {
+   "namn": "Face pulls",
+   "betyg": 4,
+   "varfor": "Tränar baksidan av axlarna och håller axlarna friska när du pressar mycket.",
+   "steg": [
+    "Ställ kabeln i ansiktshöjd och fäst repet.",
+    "Dra repet mot pannan och dra isär händerna.",
+    "Avsluta som om du visar musklerna med båda armarna."
+   ],
+   "tankPa": "Ta lätt vikt och gör rörelsen kontrollerat.",
+   "videoSok": "face pull form"
+  },
+  "bayes": {
+   "namn": "Kabelcurl med armen bakom kroppen",
+   "betyg": 5,
+   "varfor": "Din övning, och experternas favorit för biceps. Biceps tränas när den är som mest sträckt.",
+   "steg": [
+    "Ställ dig med ryggen mot kabeln och handtaget i lägsta läget.",
+    "Ta ett steg framåt så att armen dras bakåt bakom kroppen.",
+    "Böj armen och lyft handen mot axeln."
+   ],
+   "tankPa": "Armbågen stannar bakom kroppen hela tiden.",
+   "videoSok": "bayesian cable curl form"
+  },
+  "hrope": {
+   "namn": "Hammercurl med rep i kabel",
+   "betyg": 4,
+   "varfor": "Din övning. Bygger musklerna mellan biceps och underarm, så armen ser tjockare ut.",
+   "steg": [
+    "Fäst repet i nedersta läget och håll det med tummarna uppåt.",
+    "Böj armarna och dra repet upp mot axlarna.",
+    "Sänk långsamt."
+   ],
+   "tankPa": "Armbågarna står stilla.",
+   "videoSok": "cable rope hammer curl form"
+  },
+  "flat": {
+   "namn": "Hantelpress på plan bänk",
+   "betyg": 4,
+   "varfor": "Bygger hela bröstet och är skonsam mot axlarna. Djupare rörelse än med stång.",
+   "steg": [
+    "Ligg på en plan bänk med en hantel i varje hand vid bröstet.",
+    "Tryck upp tills hantlarna nästan möts ovanför bröstet.",
+    "Sänk dem långsamt och djupt."
+   ],
+   "tankPa": "Fötterna i golvet och skulderbladen ihopklämda.",
+   "videoSok": "flat dumbbell bench press form"
+  },
+  "spress": {
+   "namn": "Axelpress med hantlar",
+   "betyg": 4,
+   "varfor": "Bygger framsidan av axlarna och ger stark press över huvudet.",
+   "steg": [
+    "Sitt på en bänk med rak rygg och en hantel vid varje öra.",
+    "Tryck rakt upp tills armarna nästan är raka.",
+    "Sänk ner till öronhöjd igen."
+   ],
+   "tankPa": "Spänn magen så att du inte svankar med ryggen.",
+   "videoSok": "seated dumbbell shoulder press form"
+  },
+  "lat": {
+   "namn": "Sidolyft med hantlar",
+   "betyg": 4,
+   "varfor": "Bredare axlar. Experterna föreslår många reps med lätt vikt.",
+   "steg": [
+    "Stå med en lätt hantel i varje hand längs sidorna.",
+    "Lyft armarna ut åt sidorna som vingarna på ett flygplan, tills händerna är i axelhöjd.",
+    "Sänk långsamt ner igen."
+   ],
+   "tankPa": "Ta lätt vikt. Övningen är mycket tyngre än den ser ut.",
+   "videoSok": "dumbbell lateral raise form"
+  },
+  "icurl": {
+   "namn": "Lutande hantelcurl",
+   "betyg": 5,
+   "varfor": "Armarna hänger bakom kroppen, så biceps sträcks mer än i vanlig curl. Ersätter din stående curl.",
+   "steg": [
+    "Ställ en bänk på cirka 45° och luta dig bakåt med en hantel i varje hand.",
+    "Låt armarna hänga rakt ner mot golvet.",
+    "Böj armarna och lyft hantlarna mot axlarna.",
+    "Sänk långsamt hela vägen ner."
+   ],
+   "tankPa": "Låt armbågarna peka rakt ner hela tiden. Börja med lättare vikt än vanligt.",
+   "videoSok": "incline dumbbell curl form"
+  },
+  "push": {
+   "namn": "Triceps pushdown med rep",
+   "betyg": 4,
+   "varfor": "Din övning. Lätt att öka vikten i och tränar hela triceps.",
+   "steg": [
+    "Ställ dig vid kabeln och håll repet, med armbågarna tätt intill kroppen.",
+    "Tryck ner tills armarna är raka och dra isär repet längst ner.",
+    "Låt händerna gå upp till bröstet igen."
+   ],
+   "tankPa": "Armbågarna är som fastlimmade mot sidorna.",
+   "videoSok": "rope tricep pushdown form"
+  },
+  "pallof": {
+   "namn": "Pallof press",
+   "betyg": 4,
+   "varfor": "Tränar magen att stå emot vridning, vilket ger en stabil bål.",
+   "steg": [
+    "Stå med sidan mot kabeln och håll handtaget vid bröstet med båda händerna.",
+    "Tryck rakt fram tills armarna är raka.",
+    "Kabeln försöker vrida dig, men låt den inte göra det.",
+    "Håll i 2 sekunder och ta tillbaka händerna."
+   ],
+   "tankPa": "Magen jobbar genom att stå emot vridningen.",
+   "videoSok": "pallof press form"
+  },
+  "wheel": {
+   "namn": "Ab wheel",
+   "betyg": 5,
+   "varfor": "En av de bästa magövningarna enligt både forskning och coacher. Mycket tuff.",
+   "steg": [
+    "Stå på knäna med hjulet framför dig.",
+    "Rulla fram långsamt så långt du kan utan att svanka med ryggen.",
+    "Dra tillbaka hjulet med hjälp av magen."
+   ],
+   "tankPa": "Börja med korta rullningar och gå längre fram när du blir starkare.",
+   "videoSok": "ab wheel rollout beginner form"
+  }
+ }
+}
