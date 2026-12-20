@@ -10,6 +10,10 @@ create table if not exists public.app_state (
 
 alter table public.app_state enable row level security;
 
+-- Bara inloggade användare får gå via API:t (RLS nedan begränsar till egen rad).
+revoke all on public.app_state from anon;
+grant select, insert, update on public.app_state to authenticated;
+
 -- Varje användare kan bara läsa och skriva sin egen rad.
 drop policy if exists "app_state_select_own" on public.app_state;
 create policy "app_state_select_own" on public.app_state

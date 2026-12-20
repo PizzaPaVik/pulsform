@@ -716,7 +716,7 @@ const lastPhotoDate=()=>S.photos.filter(p=>p.kind!=='inspo').map(p=>p.date).sort
 const photoDue=()=>{const d=lastPhotoDate();return!!S.goal&&(!d||(pd(today())-pd(d))/864e5>=28)};
 
 /* ================= Synk (Supabase, gratisnivå) ================= */
-const SB_DEFAULT={url:'',key:''}; // Fyll i här för att slippa skriva in dem på varje enhet.
+const SB_DEFAULT={url:'https://mjitslercjgejewmcbqo.supabase.co',key:'sb_publishable_79xEkRV5d3eXieHBbo1ZIQ_jxIN1c-C'}; // Fyll i här för att slippa skriva in dem på varje enhet.
 const sbCfg=()=>{try{const c=JSON.parse(localStorage.getItem('pulsform.supa'));if(c&&c.url&&c.key)return c}catch(e){}return SB_DEFAULT.url&&SB_DEFAULT.key?SB_DEFAULT:null};
 const AUTH=()=>{try{return JSON.parse(localStorage.getItem('pulsform.auth'))}catch(e){return null}};
 function setAuth(j){
