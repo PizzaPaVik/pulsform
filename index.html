@@ -366,6 +366,39 @@ nav.drag .tip{opacity:1}
 .toast{position:fixed;left:50%;top:calc(14px + var(--st));z-index:40;transform:translateX(-50%);background:var(--ink);color:var(--onink);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:500;animation:tin .45s var(--spring) both;box-shadow:0 8px 30px var(--shadow);max-width:calc(100vw - 32px);text-align:center}
 .toast.out{animation:tout .3s ease-in both}
 
+/* Mat */
+.msrch{position:relative;display:block}
+.msrch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute);pointer-events:none}
+.msrch input{width:100%;height:50px;border-radius:99px;border:1px solid var(--line2);background:var(--card);padding:0 18px 0 46px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;outline:none;transition:border-color .2s}
+.msrch input:focus{border-color:var(--lime-t)}
+.mq-on .msug{display:none}
+.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 2px 10px}
+.mtop h2{font-size:17px;font-weight:500}
+.mcs{grid-auto-columns:min(68%,250px);margin:0 calc(-1*clamp(16px,4vw,20px));padding:2px clamp(16px,4vw,20px);scroll-padding:0 clamp(16px,4vw,20px)}
+.mc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.mc .mo{display:grid;gap:8px;align-content:start;text-align:left;width:100%;height:100%;padding:16px;border-radius:20px;transition:transform .2s var(--ease)}
+.mc .mo:active{transform:scale(.98)}
+.mc .lab{padding-right:34px}
+.mc b{font-weight:500;font-size:16px;line-height:1.25}
+.mc .mi{font-size:13px;color:var(--mute);line-height:1.4}
+.mc .hb{position:absolute;top:4px;right:4px}
+.mh{display:flex;flex-wrap:wrap;gap:4px 10px}
+.mh .ics svg{width:20px;height:20px}
+.card.list{padding-top:4px;padding-bottom:4px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .mo{text-align:left;padding:12px 0;min-height:58px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mrow b{font-weight:400;overflow-wrap:anywhere}
+.mrow span{font-size:13px;color:var(--mute);margin-top:2px}
+.hb{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--dim);transition:transform .2s var(--spring),color .2s}
+.hb:active{transform:scale(.85)}
+.hb.on{color:var(--lime-t)}
+.hb.on svg path,.btn .hf path{fill:currentColor}
+.sp .sec.ms h2{font-size:17px;font-weight:500}
+.mul,.mol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px;line-height:1.45}
+.mol li::marker{color:var(--lime-t)}
+.fd textarea{border-radius:14px;border:1px solid var(--line2);background:var(--card2);padding:12px 14px;font-size:16px;color:var(--ink);width:100%;resize:vertical;min-height:96px;line-height:1.4}
+
 /* Motion */
 @keyframes fade{from{opacity:0}}
 @keyframes up{from{transform:translateY(100%)}}
@@ -415,8 +448,8 @@ nav.drag .tip{opacity:1}
 {
 /* ================= Data ================= */
 const KEY='pulsform.v1';
-const DEF={ver:2,settings:{name:'',weight:75,height:180,age:null,days:4,water:3000,crDose:5,crTime:'09:00'},sessions:[],body:[],food:{},creatine:{},goal:null,plan:{snacks:1,carbs:2,log:[]},checkins:[],photos:[]};
-const norm=o=>{const n={...structuredClone(DEF),...(o||{}),settings:{...DEF.settings,...((o&&o.settings)||{})}};n.plan={...DEF.plan,...(n.plan||{})};if(!n.plan.log)n.plan.log=[];return n};
+const DEF={ver:2,settings:{name:'',weight:75,height:180,age:null,days:4,water:3000,crDose:5,crTime:'09:00'},sessions:[],body:[],food:{},creatine:{},goal:null,plan:{snacks:1,carbs:2,log:[]},checkins:[],photos:[],meals:{fav:[],eaten:[],own:[]}};
+const norm=o=>{const n={...structuredClone(DEF),...(o||{}),settings:{...DEF.settings,...((o&&o.settings)||{})}};n.plan={...DEF.plan,...(n.plan||{})};if(!n.plan.log)n.plan.log=[];n.meals={...DEF.meals,...(n.meals||{})};['fav','eaten','own'].forEach(k=>{if(!Array.isArray(n.meals[k]))n.meals[k]=[]});return n};
 let S;
 {
   let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -512,6 +545,8 @@ const I={
  target:sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>'),
  moonz:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M15 4h3l-3 3h3"/>'),
  bowl:sv('<path d="M3 11h18a9 7 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/>'),
+ heart:sv('<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/>'),
+ search:sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),
  clock:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')
 };
 /* Handmetoden: ikoner för portioner */
@@ -1079,8 +1114,8 @@ function countUp(){
 }
 
 /* ================= Vyer ================= */
-const VIEWS=['idag','pass','progress','kropp','mal'];
-const NAVV=['idag','pass','kropp','mal'],ORD=['idag','pass','kropp','mal','progress'];
+const VIEWS=['idag','pass','progress','kropp','mal','mat'];
+const NAVV=['idag','pass','kropp','mal'],ORD=['idag','pass','kropp','mal','progress','mat'];
 let view=(location.hash||'#idag').slice(1);if(view==='kost')view='mal';if(!VIEWS.includes(view))view='idag';
 let prevView='idag',openDay=null,openSess=null,progEx=null;
 
@@ -1128,7 +1163,7 @@ function vIdag(){
       ${node(0,'13%','24%',I.drop,'Vatten',fN(f.water/1000,1)+' L','mal')}
       <button class="node hero" style="--y:20%;--i:1" data-act="nav" data-v="progress" aria-label="Återhämtning ${rec} procent"><span class="nc">${I.pulse}</span><span class="nl">Återhämtning</span><b class="nv">${rec} %</b><span class="nd">${rec>=80?'Redo för tunga lyft':rec>=55?'Lättare pass går bra':'Vila gör dig starkare'}</span></button>
       ${node(2,'13%','64%',I.dumb,'Pass',doneW+'/'+tot,'pass')}
-      <button class="node ${crTaken(td)?'ok':crDue()?'due':''}" style="--x:87%;--y:64%;--i:3" data-act="crSheet" aria-label="Kreatin"><span class="nc">${crTaken(td)?I.check:I.pill}</span><span class="nl">Kreatin</span><b class="nv">${crTaken(td)?'Tagen':crDue()?'Dags':'Kl '+esc(st.crTime)}</b></button>
+      ${node(3,'87%','64%',I.bowl,'Mat',eatenToday().length+'/'+mealsFor(isTrainDay()),'mat')}
       ${node(4,'50%','95%',I.scale,'Vikt',lastW?f1(lastW.weight)+' kg':'–','kropp')}
     </div>
    </section>
@@ -1474,8 +1509,155 @@ function vMal(){
 }
 function afterMal(){if(S.goal)weightChart('gChart')}
 
+/* ---- Mat: måltidsförslag, sök, senaste och favoriter ---- */
+// [id, typ, namn, minuter, händer (protein kolhydrater fett grönsaker), ingredienser, steg, taggar]
+const MRAW=[
+ ['grot','f','Havregrynsgröt med banan',8,'1210','1 dl havregryn|2,5 dl mjölk|1 banan|1 msk jordnötssmör','Koka havregryn och mjölk i 3–4 minuter. Rör om ibland.|Toppa med skivad banan och jordnötssmör.',''],
+ ['aggrora','f','Äggröra på rostat bröd',10,'1211','3 ägg|2 skivor fullkornsbröd|1 tsk smör|1 tomat eller en näve spenat','Vispa äggen med en skvätt mjölk, salt och peppar.|Rör långsamt i en het panna med smöret tills äggen stelnat.|Rosta brödet och lägg äggröran ovanpå. Servera med tomat eller spenat.',''],
+ ['kvargbar','f','Kvarg med bär och müsli',3,'1200','2 dl kvarg|1 dl bär, färska eller frysta|1 dl müsli','Lägg kvargen i en skål.|Toppa med bär och müsli.',''],
+ ['overnight','f','Overnight oats',5,'1210','1 dl havregryn|1 dl kvarg|1 dl mjölk|1 msk chiafrön|1 dl bär','Rör ihop havregryn, kvarg, mjölk och chiafrön i en burk.|Ställ i kylen över natten.|Toppa med bär på morgonen.',''],
+ ['omelett','f','Omelett med skinka och ost',10,'2111','3 ägg|3 skivor skinka|1 näve riven ost|½ paprika|1 skiva bröd','Vispa äggen och häll i en het panna med lite smör.|Strö över skinka, ost och paprika när äggen börjar stelna.|Vik ihop och servera med brödet.',''],
+ ['yoghurt','f','Yoghurt med honung och valnötter',3,'1110','2 dl grekisk eller turkisk yoghurt|1 banan eller 1 dl bär|1 tsk honung|1 liten näve valnötter','Lägg yoghurten i en skål.|Toppa med frukt, honung och nötter.',''],
+ ['smorgas','f','Smörgåsar och ett glas mjölk',5,'1211','2 skivor fullkornsbröd|2 skivor ost|3 skivor kalkon eller skinka|Gurka och paprika|2 dl mjölk','Bred smörgåsarna och lägg på ost, kalkon och grönsaker.|Drick ett glas mjölk till.',''],
+ ['pannkaka','f','Bananpannkakor',15,'1200','2 ägg|1 banan|1 dl havregryn|1 dl kvarg eller keso att toppa med|Bär','Mosa eller mixa ägg, banan och havregryn till en smet.|Stek små pannkakor i lite smör, 1–2 minuter per sida.|Servera med kvarg och bär.',''],
+ ['smoothie','f','Smoothie med kvarg och bär',5,'2200','2 dl kvarg|1 banan|1 dl frysta bär|½ dl havregryn|2 dl mjölk','Mixa allt slätt.|Späd med mer mjölk om den blir för tjock.','post'],
+ ['kycklingris','m','Kyckling, ris och broccoli',25,'2211','Kycklingfilé|Ris|Broccoli|1 msk olja|Salt, peppar och valfri krydda','Koka riset enligt paketet.|Skär kycklingen i bitar och stek i olja tills den är genomstekt. Krydda.|Koka broccolin i 3–4 minuter.','post'],
+ ['bolognese','m','Pasta bolognese',30,'2211','Köttfärs|Pasta|1 burk krossade tomater|1 gul lök|1 morot|1 msk olja','Hacka löken och riv moroten. Fräs i oljan.|Lägg i köttfärsen och stek tills den fått färg.|Häll i tomaterna och låt puttra 10–15 minuter. Krydda.|Koka pastan. Det som blir över blir matlåda.','post'],
+ ['lax','m','Ugnslax med potatis',30,'2211','Laxfilé|Potatis|Broccoli eller sparris|Citron|Kesella eller gräddfil med dill','Koka potatisen.|Lägg laxen i en ugnsform, salta och pressa över citron. Ugn 200° i ca 15 minuter.|Servera med grönsaker och en klick kesella med dill.',''],
+ ['tacoskal','m','Tacoskål',20,'2211','Köttfärs eller kyckling|Tacokrydda|Ris eller tortillabröd|Bönor och majs|Sallad, tomat och gurka|Gräddfil eller salsa','Stek färsen och krydda med tacokrydda.|Koka riset eller värm tortillabröden.|Lägg upp allt i en skål med grönsakerna.','post'],
+ ['wok','m','Nudelwok med kyckling',20,'2212','Kyckling i strimlor|Äggnudlar|1 påse wokgrönsaker|Soja och sweet chili|1 msk olja','Koka nudlarna.|Stek kycklingen het i oljan. Lägg i grönsakerna och woka 3–4 minuter.|Blanda i nudlar, soja och sweet chili.',''],
+ ['kottbullar','m','Köttbullar med potatis',25,'2211','Köttbullar|Potatis eller potatismos|Lingonsylt|Gurka eller sallad','Koka potatisen.|Stek eller värm köttbullarna.|Servera med lingon och gurka.',''],
+ ['chili','m','Chili con carne med ris',35,'2211','Köttfärs|1 burk kidneybönor|1 burk krossade tomater|1 gul lök|Chili, spiskummin och paprikapulver|Ris','Fräs hackad lök och färs.|Krydda och häll i tomater och bönor. Låt puttra 15–20 minuter.|Servera med ris. Gör en stor sats till matlådor.',''],
+ ['tonfiskpasta','m','Pasta med tonfisk och tomat',15,'2201','1 burk tonfisk i vatten|Pasta|1 burk krossade tomater|½ gul lök|Basilika eller oregano','Koka pastan.|Fräs löken, häll i tomater och tonfisk och värm.|Blanda med pastan.',''],
+ ['pytt','m','Pytt i panna med ägg',20,'2211','Pytt i panna, fryst eller av rester|2 ägg|Rödbetor|Sallad','Stek pyttet tills det är varmt och fått färg.|Stek äggen.|Servera med rödbetor.',''],
+ ['wraps','m','Kycklingwraps',15,'2211','Tortillabröd|Kyckling, stekt eller färdig|Sallad, tomat och gurka|Riven ost|Dressing eller gräddfil','Värm tortillabröden.|Fyll med kyckling, grönsaker, ost och dressing.|Rulla ihop. Fungerar bra som lunchlåda.','post'],
+ ['flaskfile','m','Fläskfilé med potatisklyftor',35,'2211','Fläskfilé|Potatis|Broccoli eller haricots verts|Sås eller kesella','Skär potatisen i klyftor, ringla över olja och salta. Ugn 225° i ca 25 minuter.|Bryn fläskfilén runt om och låt den gå klart i ugnen i ca 15 minuter.|Skiva och servera med grönsaker.',''],
+ ['fisk','m','Panerad fisk med potatismos',20,'1211','Panerad fisk eller fiskpinnar|Potatismos|Ärtor|Remouladsås eller citron','Tillaga fisken i ugnen enligt paketet.|Gör potatismoset och koka ärtorna.',''],
+ ['pastasallad','m','Pastasallad med kyckling',20,'2112','Kyckling|Pasta|Sallad, tomat, gurka och paprika|Fetaost|Dressing','Koka pastan och låt den svalna.|Blanda med kyckling, grönsaker och fetaost.|Ringla över dressing. Bra som matlåda.',''],
+ ['gryta','m','Kycklinggryta med ris',30,'2211','Kyckling|Lätt crème fraiche|1 paprika|1 gul lök|Curry eller paprikapulver|Ris','Koka riset.|Stek kyckling och lök och lägg i paprikan.|Rör i crème fraiche och krydda. Låt puttra i 10 minuter.',''],
+ ['keso','s','Keso med frukt',2,'1100','2 dl keso|1 frukt eller 1 dl ananas','Lägg keson i en skål och toppa med frukten.','kvall'],
+ ['kvargbanan','s','Kvarg och banan',2,'1100','2 dl kvarg, gärna vanilj|1 banan','Ät kvargen med skivad banan.','post kvall'],
+ ['ostmacka','s','Ostmacka och ett glas mjölk',3,'1110','1–2 skivor bröd|Ost och gärna skinka|2 dl mjölk','Bred mackan.|Drick mjölken till.','post pre'],
+ ['aggknacke','s','Kokta ägg och knäckebröd',12,'1110','2–3 ägg|2 knäckebröd|Kaviar eller smör','Koka äggen i 8–10 minuter.|Skiva och lägg på knäckebröden.',''],
+ ['yoghurtmusli','s','Yoghurt med müsli',2,'1100','2 dl yoghurt eller filmjölk|1 dl müsli|Bär om du har','Häll upp och toppa med müsli och bär.','kvall'],
+ ['bananjns','s','Banan och jordnötssmör',1,'0110','1 banan|1 msk jordnötssmör','Bred eller doppa bananen i jordnötssmöret.','pre'],
+ ['chokladmjolk','s','Chokladmjölk och en banan',2,'1200','3 dl mjölk|1–2 msk chokladpulver|1 banan','Rör ner chokladpulvret i mjölken.|Ät bananen till.','post'],
+ ['kalkonwrap','s','Wrap med kalkon och ost',5,'1111','1 tortillabröd|Kalkon|Ost|Sallad och gurka','Fyll tortillan och rulla ihop.',''],
+ ['tonfiskrora','s','Tonfiskröra på knäckebröd',5,'1101','½ burk tonfisk|1 msk kesella eller lätt majonnäs|Rödlök och gurka|2 knäckebröd','Blanda tonfisk, kesella och hackad rödlök.|Bred på knäckebröden och toppa med gurka.',''],
+ ['notter','n','Nötter och torkad frukt',0,'0110','1 liten näve nötter|1 liten näve russin eller torkade aprikoser','Bra att ha i väskan.',''],
+ ['frukt','n','Frukt',0,'0100','Äpple, päron, apelsin eller banan','Lätt att ta med när du är på språng.','pre'],
+ ['hummus','n','Grönsaksstavar med hummus',5,'0011','Morot, gurka och paprika|2–3 msk hummus','Skär grönsakerna i stavar och doppa i hummusen.',''],
+ ['popcorn','n','Popcorn',5,'0110','½ dl popcornmajs|1 tsk olja|Salt','Värm olja och majs i en kastrull med lock. Skaka tills det slutar poppa.|Salta.','kvall'],
+ ['ostkex','n','Ost och kex',2,'1110','Några bitar ost|Kex eller knäckebröd|Druvor eller äpple','Skär upp och lägg på en tallrik.','kvall'],
+ ['choklad','n','Mörk choklad och mandlar',0,'0010','2–3 rutor mörk choklad|1 liten näve mandlar','','kvall'],
+ ['drickyoghurt','n','Drickyoghurt',0,'1100','2–3 dl drickyoghurt','Bra när du har bråttom.','post'],
+ ['riskakor','n','Riskakor med jordnötssmör',2,'0110','2–3 riskakor|1 msk jordnötssmör|Skivad banan','Bred och toppa med banan.','pre']];
+const MEALS=MRAW.map(([id,k,namn,min,p,ing,steg,tags])=>({id,k,namn,min,p:p.split('').map(Number),ing:ing.split('|'),steg:steg?steg.split('|'):[],tags:tags?tags.split(' '):[]}));
+const KAT={f:'Frukost',m:'Lunch och middag',s:'Mellanmål',n:'Snacks'};
+let matQ='',matKat='alla',matShuf=0;
+const ownMeals=()=>S.meals.own.map(o=>({min:0,p:null,tags:[],steg:[],ing:[],...o,own:true}));
+const allMeals=()=>[...MEALS,...ownMeals()];
+const mealById=id=>allMeals().find(m=>m.id===id);
+const isFav=id=>S.meals.fav.includes(id);
+const eatenToday=()=>S.meals.eaten.filter(e=>e.d===today());
+const fold=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function whenTxt(e){
+  if(e.d===today())return'Idag '+new Date(e.t).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
+  if(e.d===ds(addDays(new Date(),-1)))return'Igår';
+  return fdate(e.d);
+}
+function recentMeals(n){
+  const out=[],seen=new Set();
+  for(let i=S.meals.eaten.length-1;i>=0&&out.length<n;i--){const e=S.meals.eaten[i];if(seen.has(e.id))continue;seen.add(e.id);const m=mealById(e.id);if(m)out.push({m,e})}
+  return out;
+}
+function mealMoment(){
+  const now=new Date(),h=now.getHours()+now.getMinutes()/60,td=today();
+  const done=S.sessions.filter(s=>s.date===td&&s.end).sort((a,b)=>b.end-a.end)[0];
+  if(done&&Date.now()-done.end<2.5*3600e3)return{t:'Efter passet',p:'Protein och kolhydrater hjälper kroppen att återhämta sig.',f:m=>m.tags.includes('post')};
+  const tD=dayByDow(dow(now)),tS=tD&&getSess(tD.id);
+  if(tD&&!(tS&&tS.end)&&h>=12&&h<18)return{t:'Före passet',p:'Något lätt med kolhydrater ett par timmar innan.',f:m=>m.tags.includes('pre')};
+  if(h>=5&&h<10)return{t:'Till frukost',f:m=>m.k==='f'};
+  if(h>=10&&h<11.5)return{t:'Mellanmål',f:m=>m.k==='s'};
+  if(h>=11.5&&h<14)return{t:'Till lunch',f:m=>m.k==='m'};
+  if(h>=14&&h<17)return{t:'Mellanmål',f:m=>m.k==='s'||m.k==='n'};
+  if(h>=17&&h<21)return{t:'Till middag',f:m=>m.k==='m'};
+  return{t:'Kvällsmål',f:m=>m.tags.includes('kvall')||(m.own&&(m.k==='s'||m.k==='n'))};
+}
+function mealSuggest(mo){
+  let seed=0;for(const c of today()+mo.t+matShuf)seed=(seed*31+c.charCodeAt(0))|0;
+  const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const ate=new Set(eatenToday().map(e=>e.id)),pool=allMeals().filter(mo.f);
+  const fav=mix(pool.filter(m=>isFav(m.id)&&!ate.has(m.id))),rest=mix(pool.filter(m=>!isFav(m.id)&&!ate.has(m.id))),late=pool.filter(m=>ate.has(m.id));
+  // Favoriter först, men blanda in några nya så att förslagen varierar
+  const out=[...fav.slice(0,3),...rest,...fav.slice(3),...late];
+  return out.slice(0,6);
+}
+const hands=m=>m.p?`<span class="mh">${PORT().map((p,i)=>m.p[i]?`<span class="ics" style="--c:var(--${p.c})">${HAND[p.k].repeat(m.p[i])}</span>`:'').join('')}</span>`:'';
+const mMeta=m=>(KAT[m.k]||'')+(m.min?` · ${m.min} min`:'');
+const heartBtn=m=>`<button class="hb ${isFav(m.id)?'on':''}" data-act="mFav" data-id="${esc(m.id)}" aria-label="${isFav(m.id)?'Ta bort från favoriter':'Spara som favorit'}" aria-pressed="${isFav(m.id)}">${I.heart}</button>`;
+const mCard=m=>`<div class="mc"><button class="mo" data-act="meal" data-id="${esc(m.id)}"><span class="lab">${esc(mMeta(m))}</span><b>${esc(m.namn)}</b>${hands(m)}<span class="mi">${esc(m.ing.slice(0,3).join(', '))}</span></button>${heartBtn(m)}</div>`;
+const mRow=(m,sub)=>`<div class="mrow"><button class="mo" data-act="meal" data-id="${esc(m.id)}"><b>${esc(m.namn)}</b><span>${esc(sub||mMeta(m))}</span></button>${heartBtn(m)}</div>`;
+function mList(){
+  const q=fold(matQ.trim());let list=allMeals();
+  if(q){const w=q.split(/\s+/);list=list.filter(m=>{const hay=fold(m.namn+' '+m.ing.join(' ')+' '+(KAT[m.k]||''));return w.every(x=>hay.includes(x))})}
+  else if(matKat==='egna')list=list.filter(m=>m.own);
+  else if(matKat!=='alla')list=list.filter(m=>m.k===matKat);
+  if(!list.length)return q?`<div class="empty">Ingen rätt matchar "${esc(matQ.trim())}".<button class="btn g sm" data-act="mAdd">${I.plus} Lägg till som egen rätt</button></div>`
+    :`<div class="empty">Du har inga egna rätter än.<button class="btn g sm" data-act="mAdd">${I.plus} Lägg till en rätt</button></div>`;
+  return list.map(m=>mRow(m)).join('');
+}
+function vMat(){
+  const mo=mealMoment(),nm=mealsFor(isTrainDay()),ate=eatenToday().length;
+  const rec=recentMeals(5),favs=S.meals.fav.map(mealById).filter(Boolean);
+  const cats=[['alla','Alla'],...Object.entries(KAT),...(S.meals.own.length?[['egna','Egna']]:[])];
+  if(!cats.some(c=>c[0]===matKat))matKat='alla';
+  return`<header class="hdr r"><div style="display:flex;align-items:center;gap:12px"><button class="ib" data-act="back" aria-label="Tillbaka">${I.back}</button><h1 class="ttl">Mat</h1></div><button class="ib" data-act="mAdd" aria-label="Lägg till egen rätt">${I.plus}</button></header>
+  <label class="msrch r" style="--i:1">${I.search}<input id="mq" type="search" placeholder="Sök rätt eller ingrediens" autocomplete="off" enterkeyhint="search" value="${esc(matQ)}" aria-label="Sök bland rätterna"></label>
+  <div id="mbody" class="${matQ.trim()?'mq-on':''}">
+   <div class="msug">
+    <div class="mtop r" style="--i:2"><h2>${mo.t}</h2><span class="lab">${ate} av ${nm} måltider idag</span></div>
+    ${mo.p?`<p class="meta r" style="--i:2;margin:-6px 2px 12px">${mo.p}</p>`:''}
+    <div class="hs mcs r" style="--i:3">${mealSuggest(mo).map(mCard).join('')}</div>
+    <button class="btn g sm r" style="--i:4;margin-top:12px" data-act="mMore">Visa andra förslag</button>
+    ${rec.length?`<div class="sec r" style="--i:5"><h2>Senaste</h2></div><div class="card list r" style="--i:5">${rec.map(r=>mRow(r.m,whenTxt(r.e))).join('')}</div>`:''}
+    ${favs.length?`<div class="sec r" style="--i:6"><h2>Favoriter</h2></div><div class="card list r" style="--i:6">${favs.map(m=>mRow(m)).join('')}</div>`:''}
+    <div class="sec r" style="--i:7"><h2>Alla rätter</h2></div>
+    <div class="chips r" style="--i:7">${cats.map(([k,l])=>`<button class="chip ${k===matKat?'on':''}" data-act="mKat" data-v="${k}">${l}</button>`).join('')}</div>
+   </div>
+   <div class="card list r" id="mres" style="--i:8;margin-top:12px">${mList()}</div>
+  </div>`;
+}
+function mealSheet(id){
+  const m=mealById(id);if(!m)return;
+  const hist=S.meals.eaten.filter(e=>e.id===id),last=hist[hist.length-1],fav=isFav(id),ateNow=last&&last.d===today()&&Date.now()-last.t<6*3600e3;
+  const por=m.p?`<div class="por" style="margin-top:14px">${PORT().map((p,i)=>m.p[i]?`<div class="pr"><div><b>${p.lab}</b><span class="s">${m.p[i]} ${m.p[i]===1?p.u[0]:p.u[1]}</span></div>${icons(p.k,m.p[i],0,p.c)}</div>`:'').join('')}</div><p class="mini" style="margin-top:8px">Ungefär per tallrik. Ät tills du är mätt.</p>`:'';
+  openSheet(`<h2>${esc(m.namn)}</h2><p class="lab" style="margin-top:4px">${esc(mMeta(m))}${m.own?' · Egen rätt':''}</p>
+  ${por}
+  ${m.ing.length?`<div class="sec ms"><h2>Det här behöver du</h2></div><ul class="mul">${m.ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${m.steg.length?`<div class="sec ms"><h2>Så gör du</h2></div><ol class="mol">${m.steg.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+  <div class="btns" style="margin-top:20px">
+    ${ateNow?`<button class="btn g" data-act="mUndo" data-id="${esc(id)}">Ångra</button>`:`<button class="btn l" data-act="mAte" data-id="${esc(id)}">${I.check} Åt den här</button>`}
+    <button class="btn g" data-act="mFav" data-id="${esc(id)}" aria-pressed="${fav}">${fav?I.heart.replace('<svg','<svg class="hf"'):I.heart} ${fav?'Favorit':'Spara'}</button>
+  </div>
+  ${hist.length?`<p class="note">Du har ätit den ${hist.length} ${hist.length===1?'gång':'gånger'}, senast ${whenTxt(last).toLowerCase()}.</p>`:''}
+  ${m.own?`<div class="btns" style="margin-top:10px"><button class="btn g sm" data-act="mEdit" data-id="${esc(id)}">${I.edit} Ändra</button><button class="btn g sm" style="color:var(--red)" data-act="mDel" data-id="${esc(id)}">Ta bort</button></div>`:''}`);
+}
+function mealEdit(id,name=''){
+  const o=id?S.meals.own.find(x=>x.id===id):null,k=o?o.k:(matKat in KAT?matKat:'m');
+  openSheet(`<h2>${o?'Ändra rätt':'Ny rätt'}</h2>
+  <div class="fg">
+    <label class="fd w">Namn<input id="mn_name" value="${esc(o?o.namn:name)}" placeholder="Till exempel mammas lasagne" autocomplete="off"></label>
+    <div class="fd w">Typ<div class="chips wchips">${Object.entries(KAT).map(([v,l])=>`<button class="chip ${v===k?'on':''}" data-act="mKatSel" data-v="${v}">${l}</button>`).join('')}</div></div>
+    <label class="fd w">Det här behöver du<textarea id="mn_ing" rows="4" placeholder="En sak per rad">${esc(o?o.ing.join('\n'):'')}</textarea></label>
+    <label class="fd w">Så gör du, om du vill<textarea id="mn_steg" rows="3" placeholder="Ett steg per rad">${esc(o?o.steg.join('\n'):'')}</textarea></label>
+  </div>
+  <button class="btn l full" style="margin-top:16px" data-act="mSave" data-id="${o?esc(o.id):''}">Spara rätten</button>`);
+}
+
 /* ================= Render & navigering ================= */
-const VFN={idag:vIdag,pass:vPass,progress:vProgress,kropp:vKropp,mal:vMal};
+const VFN={idag:vIdag,pass:vPass,progress:vProgress,kropp:vKropp,mal:vMal,mat:vMat};
 function render(o={}){
   app.innerHTML=VFN[view]();
   app.classList.toggle('enter',!!o.anim);
@@ -1490,7 +1672,7 @@ function render(o={}){
 }
 function go(v,dir=0){
   if(v===view&&!openDay&&!openSess)return;
-  if(v==='progress'&&view!=='progress')prevView=NAVV.includes(view)?view:'idag';
+  if(!NAVV.includes(v)&&v!==view)prevView=NAVV.includes(view)?view:(prevView||'idag');
   vibe(6);view=v;openDay=null;openSess=null;history.replaceState(null,'','#'+v);
   scrollTo(0,0);render({anim:true,dir});
 }
@@ -1761,6 +1943,22 @@ document.addEventListener('click',e=>{
     case'crNotif':if(Notification.permission==='granted'){toast('Notiser är redan på');break}Notification.requestPermission().then(r=>{toast(r==='granted'?'Notiser på':'Notiser blockerade');scheduleCr();crSheet()});break;
     case'pex':progEx=b.dataset.id;b.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));vibe(5);afterProgress();break;
     case'delPhoto':if(b.dataset.confirm)delPhoto(b.dataset.id);else{b.dataset.confirm=1;b.textContent='Tryck igen för att ta bort'}break;
+    case'meal':mealSheet(b.dataset.id);break;
+    case'mFav':{const id=b.dataset.id,f=S.meals.fav,i=f.indexOf(id);if(i<0)f.push(id);else f.splice(i,1);save();vibe(8);toast(i<0?'Sparad som favorit':'Borttagen från favoriter');
+      if(b.closest('#sheet'))mealSheet(id);if(view==='mat'){const c=$('.mcs'),sl=c?c.scrollLeft:0,y=scrollY;render();const c2=$('.mcs');if(c2)c2.scrollLeft=sl;scrollTo(0,y)}break}
+    case'mAte':{const id=b.dataset.id;S.meals.eaten.push({id,d:today(),t:Date.now()});if(S.meals.eaten.length>400)S.meals.eaten=S.meals.eaten.slice(-400);save();vibe([12,40,12]);closeSheet();render();toast(`${eatenToday().length} av ${mealsFor(isTrainDay())} måltider idag`);break}
+    case'mUndo':{const e=S.meals.eaten,i=e.map(x=>x.id).lastIndexOf(b.dataset.id);if(i>=0&&e[i].d===today()){e.splice(i,1);save();render();mealSheet(b.dataset.id);toast('Ångrat')}break}
+    case'mMore':{matShuf++;vibe(5);const c=$('.mcs');if(c){c.innerHTML=mealSuggest(mealMoment()).map(mCard).join('');c.scrollLeft=0}break}
+    case'mKat':matKat=b.dataset.v;b.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));vibe(5);$('#mres').innerHTML=mList();break;
+    case'mAdd':{const q=matQ.trim();mealEdit(null,q&&q[0].toUpperCase()+q.slice(1));break}
+    case'mEdit':mealEdit(b.dataset.id);break;
+    case'mKatSel':b.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));vibe(5);break;
+    case'mSave':{const namn=$('#mn_name').value.trim();if(!namn){toast('Skriv ett namn');break}
+      const k=($('#sheet .chip.on[data-act=mKatSel]')||{dataset:{v:'m'}}).dataset.v,lines=x=>x.split(/\n/).map(t=>t.trim()).filter(Boolean);
+      const o={k,namn,ing:lines($('#mn_ing').value),steg:lines($('#mn_steg').value)},id=b.dataset.id;let saved;
+      if(id){saved=S.meals.own.find(x=>x.id===id);if(saved)Object.assign(saved,o)}else{saved={id:'u'+uid(),...o};S.meals.own.push(saved)}
+      save();matQ='';render();mealSheet(saved.id);toast('Rätten är sparad');break}
+    case'mDel':if(b.dataset.confirm){const id=b.dataset.id;S.meals.own=S.meals.own.filter(x=>x.id!==id);S.meals.fav=S.meals.fav.filter(x=>x!==id);save();closeSheet();render();toast('Rätten är borttagen')}else{b.dataset.confirm=1;b.textContent='Tryck igen för att ta bort'}break;
     case'closeBg':closeSheet();break;
     case'water':food(today()).water+=+b.dataset.n;save();vibe();render();toast('+'+b.dataset.n+' ml vatten');break;
     case'saveBody':{const r={date:$('#m_date').value||today()};let any=false;['weight','waist','chest','arm','thigh'].forEach(k=>{const v=num($('#m_'+k).value);if(v!=null){r[k]=v;any=true}});if(!any){toast('Fyll i minst ett värde');break}
@@ -1778,6 +1976,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id==='mq'){matQ=t.value;$('#mbody').classList.toggle('mq-on',!!matQ.trim());$('#mres').innerHTML=mList();return}
   if(t.dataset.f&&openDay){
     const s=ensureSess(openDay),ei=+t.dataset.e,si=+t.dataset.s,sets=s.ex[ei].sets,v=num(t.value);
     sets[si][t.dataset.f]=v;
