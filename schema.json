@@ -233,9 +233,9 @@
      "minOvning": true
     },
     {
-     "id": "pallof",
+     "id": "deadbug",
      "set": 3,
-     "reps": "10 per sida",
+     "reps": "8–10 per sida",
      "vila": "45 s",
      "sektion": "mage_bal",
      "minOvning": false
@@ -684,6 +684,19 @@
    ],
    "tankPa": "Magen jobbar genom att stå emot vridningen.",
    "videoSok": "pallof press form"
+  },
+  "deadbug": {
+   "namn": "Dead bug",
+   "betyg": 4,
+   "varfor": "Enkel övning utan utrustning som lär magen att hålla bålen stilla medan armar och ben rör sig.",
+   "steg": [
+    "Ligg på rygg med armarna rakt upp mot taket och knäna böjda rakt ovanför höfterna.",
+    "Pressa ländryggen mot golvet.",
+    "Sträck långsamt ut ena benet och motsatt arm tills de nästan nuddar golvet.",
+    "Ta tillbaka dem och byt sida."
+   ],
+   "tankPa": "Ländryggen ska ligga kvar mot golvet hela tiden.",
+   "videoSok": "dead bug exercise form"
   },
   "wheel": {
    "namn": "Ab wheel",

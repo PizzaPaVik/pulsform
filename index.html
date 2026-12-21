@@ -433,7 +433,7 @@ const save=()=>{S._ts=Date.now();saveLocal();queuePush()};
 
 /* Schema (schema.json är enda källan för passen) */
 const DOWS={'Mån':0,'Tis':1,'Ons':2,'Tor':3,'Fre':4,'Lör':5,'Sön':6};
-const NM={bench:['chest','shoulders','triceps'],incl:['chest','shoulders','triceps'],dips:['chest','triceps'],fly:['chest'],clat:['shoulders'],over:['triceps'],crunch:['abs'],side:['obliques'],hang:['abs'],goblet:['quads','glutes'],rdl:['hamstrings','glutes','lowerback'],bss:['quads','glutes'],nordic:['hamstrings'],lpress:['quads','glutes'],calf:['calves'],plank:['abs','obliques'],pullup:['lats','biceps'],row:['lats','traps','biceps'],pulld:['lats','biceps'],face:['shoulders','traps'],bayes:['biceps'],hrope:['biceps','forearms'],flat:['chest','shoulders','triceps'],csrow:['lats','traps'],spress:['shoulders','triceps'],lat:['shoulders'],icurl:['biceps'],push:['triceps'],pallof:['abs','obliques'],wheel:['abs']};
+const NM={bench:['chest','shoulders','triceps'],incl:['chest','shoulders','triceps'],dips:['chest','triceps'],fly:['chest'],clat:['shoulders'],over:['triceps'],crunch:['abs'],side:['obliques'],hang:['abs'],goblet:['quads','glutes'],rdl:['hamstrings','glutes','lowerback'],bss:['quads','glutes'],nordic:['hamstrings'],lpress:['quads','glutes'],calf:['calves'],plank:['abs','obliques'],pullup:['lats','biceps'],row:['lats','traps','biceps'],pulld:['lats','biceps'],face:['shoulders','traps'],bayes:['biceps'],hrope:['biceps','forearms'],flat:['chest','shoulders','triceps'],csrow:['lats','traps'],spress:['shoulders','triceps'],lat:['shoulders'],icurl:['biceps'],push:['triceps'],pallof:['abs','obliques'],deadbug:['abs'],wheel:['abs']};
 let SCHEMA=null,PROGRAM=[];
 try{SCHEMA=JSON.parse(localStorage.getItem('pulsform.schema'))}catch(e){}
 function setSchema(sc){
@@ -617,6 +617,7 @@ const EXF={
  hrope:{eq:['cab:178,156'],A:S2(90,{T:180,A1:5,A2:12}),B:{A2:150}},
  push:{eq:['cab:160,4'],A:S2(90,{T:173,A1:8,A2:150}),B:{A2:5}},
  pallof:{eq:['cabd:24,92'],A:S2(96,{T:180,A1:20,A2:150}),B:{A1:88,A2:90}},
+ deadbug:{A:{r:'p',o:[112,157],T:-90,A1:180,A2:180,B1:180,B2:180,L1:180,L2:90,M1:180,M2:90},B:{L1:95,L2:95,B1:-95,B2:-95}},
  wheel:{eq:['whl'],A:{r:'k',o:[70,158],L2:-90,F:-160,L1:10,T:115,A1:10,A2:10},B:{L1:-60,T:100,A1:60,A2:60}}
 };
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
