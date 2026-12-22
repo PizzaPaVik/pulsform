@@ -131,6 +131,11 @@ main{max-width:560px;margin:0 auto;padding:calc(16px + var(--st)) clamp(16px,4.5
 .act .ai{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--lime-t)}
 .act b{font-weight:500;color:var(--lime-t);font-size:16px;display:block}
 .act span{font-size:13px;color:var(--mute)}
+.act+.act{margin-top:-6px}
+.act.sub b{color:var(--ink);font-weight:400;font-size:15px}
+.wr.skip b{text-decoration:line-through;color:var(--mute)}
+.mvd{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
+.mvd .btn{padding:0 10px}
 
 /* Träning: veckovy */
 .today{display:flex;flex-direction:column;gap:18px;padding:clamp(18px,5vw,24px);background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--or) 16%,transparent),transparent 60%),var(--card);border-color:color-mix(in srgb,var(--or) 30%,transparent)}
@@ -448,8 +453,8 @@ nav.drag .tip{opacity:1}
 {
 /* ================= Data ================= */
 const KEY='pulsform.v1';
-const DEF={ver:2,settings:{name:'',weight:75,height:180,age:null,days:4,water:3000,crDose:5,crTime:'09:00'},sessions:[],body:[],food:{},creatine:{},goal:null,plan:{snacks:1,carbs:2,log:[]},checkins:[],photos:[],meals:{fav:[],eaten:[],own:[]}};
-const norm=o=>{const n={...structuredClone(DEF),...(o||{}),settings:{...DEF.settings,...((o&&o.settings)||{})}};n.plan={...DEF.plan,...(n.plan||{})};if(!n.plan.log)n.plan.log=[];n.meals={...DEF.meals,...(n.meals||{})};['fav','eaten','own'].forEach(k=>{if(!Array.isArray(n.meals[k]))n.meals[k]=[]});return n};
+const DEF={ver:2,settings:{name:'',weight:75,height:180,age:null,days:4,water:3000,crDose:5,crTime:'09:00'},sessions:[],body:[],food:{},creatine:{},goal:null,plan:{snacks:1,carbs:2,log:[]},checkins:[],photos:[],meals:{fav:[],eaten:[],own:[]},moves:{}};
+const norm=o=>{const n={...structuredClone(DEF),...(o||{}),settings:{...DEF.settings,...((o&&o.settings)||{})}};n.plan={...DEF.plan,...(n.plan||{})};if(!n.plan.log)n.plan.log=[];if(!n.moves||typeof n.moves!=='object')n.moves={};n.meals={...DEF.meals,...(n.meals||{})};['fav','eaten','own'].forEach(k=>{if(!Array.isArray(n.meals[k]))n.meals[k]=[]});return n};
 let S;
 {
   let raw=null;try{raw=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -476,7 +481,30 @@ function setSchema(sc){
 setSchema(SCHEMA);
 const exInfo=id=>(SCHEMA&&SCHEMA.ovningar&&SCHEMA.ovningar[id])||{namn:id,betyg:0,varfor:'',steg:[],tankPa:'',videoSok:id};
 const dayById=id=>PROGRAM.find(p=>p.id===id);
-const dayByDow=d=>PROGRAM.find(p=>p.dow===d);
+/* Flyttade och överhoppade pass gäller bara sin vecka: S.moves[veckostart][passId] = veckodag eller 'skip' */
+const curWS=()=>weekStart(new Date());
+const mvOf=(id,ws=curWS())=>(S.moves[ws]||{})[id];
+const effDow=(p,ws=curWS())=>{const m=mvOf(p.id,ws);return m==='skip'?null:typeof m==='number'?m:p.dow};
+const dayByDow=(d,ws=curWS())=>PROGRAM.find(p=>effDow(p,ws)===d);
+const doneInWeek=(id,ws=curWS())=>{const e=ds(addDays(pd(ws),7));return S.sessions.some(s=>s.dayId===id&&s.end&&s.date>=ws&&s.date<e)};
+const startedInWeek=(id,ws=curWS())=>{const e=ds(addDays(pd(ws),7));return S.sessions.some(s=>s.dayId===id&&s.date>=ws&&s.date<e&&(s.end||sessSets(s)>0))};
+function missedPass(){
+  const d0=dow(new Date());
+  return PROGRAM.map(p=>({p,d:effDow(p)})).filter(x=>x.d!=null&&x.d<d0&&!startedInWeek(x.p.id)).sort((a,b)=>b.d-a.d)[0]||null;
+}
+function freeDays(id){
+  const d0=dow(new Date()),out=[];
+  for(let d=d0;d<7;d++){const o=dayByDow(d);if(!o||o.id===id)out.push(d)}
+  return out;
+}
+function setMove(id,v){
+  const ws=curWS(),w=S.moves[ws]||(S.moves[ws]={}),p=dayById(id);
+  if(v==null||v===p.dow)delete w[id];else w[id]=v;
+  if(!Object.keys(w).length)delete S.moves[ws];
+  // Gamla veckor behövs inte längre
+  Object.keys(S.moves).forEach(k=>{if(k<ds(addDays(pd(ws),-56)))delete S.moves[k]});
+  save();
+}
 async function fetchSchema(){
   try{
     const r=await fetch('schema.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);
@@ -834,7 +862,7 @@ function recovery(){
   return Math.max(35,Math.min(100,Math.round(35+h/48*65)));
 }
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)}
-const nextDay=()=>{const d0=dow(new Date());return PROGRAM.find(p=>p.dow>d0)||PROGRAM[0]};
+const nextDay=()=>{const d0=dow(new Date());const up=PROGRAM.map(p=>({p,d:effDow(p)})).filter(x=>x.d!=null&&x.d>d0&&!doneInWeek(x.p.id)).sort((a,b)=>a.d-b.d)[0];return up?{...up.p,dow:up.d}:PROGRAM[0]};
 
 /* ================= Kreatin ================= */
 const crTaken=d=>(S.creatine||{})[d]>0;
@@ -883,7 +911,7 @@ const weekAvg=ws=>mean(weekVals(ws).map(b=>b.weight));
 const curWeight=()=>{const w=[...S.body].filter(b=>b.weight).sort((a,b)=>a.date<b.date?-1:1).pop();return w?w.weight:(S.goal&&S.goal.startWeight)||S.settings.weight};
 const weeksLeft=()=>Math.max(0,Math.ceil((pd(S.goal.date)-pd(today()))/WEEK));
 const rateKg=w=>[w*0.0025,w*0.005];
-const isTrainDay=(d=new Date())=>!!dayByDow(dow(d))||S.sessions.some(s=>s.date===ds(d)&&sessSets(s)>0);
+const isTrainDay=(d=new Date())=>!!dayByDow(dow(d),weekStart(d))||S.sessions.some(s=>s.date===ds(d)&&sessSets(s)>0);
 const snacksFor=train=>S.plan.snacks+(train?1:0);
 const mealsFor=train=>3+snacksFor(train);
 const PORT=()=>[
@@ -1135,17 +1163,7 @@ function vIdag(){
   const sc=weekScore(ws),prev=weekScore(ds(addDays(pd(ws),-7)));
   const pw=Math.round(f.water/st.water*100);
   const ci=S.goal?checkinInfo():null,wiToday=ci&&ci.vals.some(b=>b.date===td);
-  let ins;
-  if(inProg)ins={h:`${todayDay.name} pågår.`,p:`${sessSets(tS)} av ${totalSets(todayDay)} set klara.`,a:'Fortsätt passet',s:'Där du slutade',do:'openDay',id:todayDay.id};
-  else if(ci&&!ci.done&&!wiToday&&ci.vals.length<3&&hr<13)ins={h:'Väg dig i morse.',p:`${ci.vals.length} av 3 morgnar den här veckan. Snittet styr hur mycket du ska äta.`,a:'Logga vikten',s:'Veckoavstämning',do:'nav',id:'',v:'mal'};
-  else if(todayDay&&!doneToday)ins={h:`Idag: ${todayDay.name}.`,p:todayDay.desc+'.',a:'Öppna passet',s:`${todayDay.ex.length} övningar · ${totalSets(todayDay)} set`,do:'openDay',id:todayDay.id};
-  else if(ci&&!ci.done&&ci.vals.length>=3)ins={h:'Dags för veckoavstämning.',p:'Du har vägt dig tre morgnar. Se om du ska ändra portionerna.',a:'Stäm av',s:'Mål',do:'nav',id:'',v:'mal'};
-  else if(crDue())ins={h:'Dags för kreatin.',p:crStreak()?`${crStreak()} ${plural(crStreak(),'dag','dagar')} i rad. Fortsätt varje dag.`:'Ta det varje dag, samma tid. Det spelar ingen roll om du tränar eller vilar.',a:`Ta ${gS(st.crDose)} g`,s:'Kreatin',do:'crTake',id:''};
-  else if(photoDue()&&lastPhotoDate())ins={h:'Dags för nya bilder.',p:'Fyra veckor sedan sist. Ta samma vinklar som förra gången.',a:'Ta bilder',s:'Framifrån, sidan och bakifrån',do:'photoSet',id:'prog'};
-  else if(!S.goal&&!todayDay)ins={h:'Sätt ditt sommarmål.',p:'Se ungefär hur mycket du ska äta och följ upp vikten varje vecka.',a:'Kom igång',s:'Mål',do:'nav',id:'',v:'mal'};
-  else if(pw<60&&hr>=12)ins={h:'Drick lite mer vatten.',p:`${fN(f.water/1000,1)} av ${fN(st.water/1000,1)} liter hittills idag.`,a:'Lägg till 500 ml',s:'Vatten',do:'water',id:'500'};
-  else if(next)ins={h:`Nästa pass: ${next.name}.`,p:`På ${DL[next.dow]}. ${next.desc}.`,a:'Se passet',s:`${next.ex.length} övningar`,do:'openDay',id:next.id};
-  else ins={h:'Schemat laddas.',p:'',a:'Träning',s:'',do:'nav',id:''};
+  const now_=justNow({now,td,todayDay,tS,doneToday,inProg,next,ci,wiToday,pw,f,st,hr});
   const node=(i,x,y,icon,lab,val,v)=>`<button class="node" style="--x:${x};--y:${y};--i:${i}" data-act="nav" data-v="${v}" aria-label="${lab} ${val}"><span class="nc">${icon}</span><span class="nl">${lab}</span><b class="nv">${val}</b></button>`;
   return`<header class="hdr r"><span class="wm">PULSFORM</span><button class="ib lime" data-act="settings" aria-label="Inställningar">${st.name?esc(st.name[0].toUpperCase()):I.gear}</button></header>
   <div class="cols">
@@ -1169,12 +1187,57 @@ function vIdag(){
    </section>
    <section class="stack">
     <div class="card score r" style="--i:4">${cnt(sc,0,'num')}<i></i><div><h3>Veckoscore</h3><p>${sc>prev?`<span class="lime">+${sc-prev}</span> mot förra veckan`:sc===prev?'Samma som förra veckan':`${sc-prev} mot förra veckan`}</p></div></div>
-    <div class="card ins r" style="--i:5">
-      <div class="ins-h"><span class="ins-i">${I.spark}</span><div><p class="cap">Pulsform noterade</p><h3>${esc(ins.h)}</h3>${ins.p?`<p>${esc(ins.p)}</p>`:''}</div></div>
-      <button class="act" data-act="${ins.do}" data-id="${esc(ins.id)}" data-n="${esc(ins.id)}" data-kind="${esc(ins.id)}" data-v="${ins.v||'pass'}"><span class="ai">${I.arrow}</span><span><b>${esc(ins.a)}</b><span>${esc(ins.s)}</span></span><span class="lime">${I.chev}</span></button>
-    </div>
+    ${justNowCard(now_,5)}
    </section>
   </div>`;
+}
+
+/* ---- Flytta eller hoppa över pass ---- */
+function moveSheet(id){
+  const p=dayById(id);if(!p)return;
+  const m=mvOf(id),d0=dow(new Date()),cur=effDow(p);
+  const days=freeDays(id).filter(d=>d!==cur);
+  const origFree=!PROGRAM.some(x=>x.id!==id&&effDow(x)===p.dow);
+  const lab=d=>d===d0?'Idag':d===d0+1?'Imorgon':DLC[d];
+  openSheet(`<h2>Flytta ${esc(p.name)}</h2>
+  <p class="note" style="margin-top:6px">Gäller bara den här veckan. Gör du passet en annan dag räknas det som vanligt.</p>
+  ${days.length?`<div class="mvd">${days.map(d=>`<button class="btn ${d===d0?'l':'g'}" data-act="mvTo" data-id="${id}" data-v="${d}">${lab(d)}</button>`).join('')}</div>`:`<p class="note">Det finns inga lediga dagar kvar den här veckan.</p>`}
+  ${m!=null&&origFree?`<button class="btn g full" style="margin-top:12px" data-act="mvReset" data-id="${id}">${m==='skip'?'Ta tillbaka passet':'Tillbaka till '+DL[p.dow]}</button>`:''}
+  ${m!=='skip'?`<div class="sec ms"><h2>Hoppa över</h2></div><p class="note" style="margin-top:-4px">Passet tas bort från veckan och räknas som missat.</p>
+  <button class="btn g full" style="margin-top:12px;color:var(--red)" data-act="mvSkip" data-id="${id}">Hoppa över den här veckan</button>`:''}`);
+}
+
+/* ---- Startsidan: det viktigaste just nu ---- */
+function justNow(c){
+  const {now,todayDay,tS,doneToday,inProg,next,ci,wiToday,pw,f,st,hr}=c,h=hr+now.getMinutes()/60,d0=dow(now),L=[];
+  const add=(pr,o)=>L.push({pr,id:'',v:'',...o});
+  if(inProg)add(100,{ic:I.dumb,h:`${todayDay.name} pågår.`,p:`${sessSets(tS)} av ${totalSets(todayDay)} set klara.`,a:'Fortsätt passet',s:'Där du slutade',do:'openDay',id:todayDay.id});
+  const ms=missedPass();
+  if(ms&&!inProg){const free=!todayDay;add(h<11?86:80,{ic:I.cal,h:`Du missade ${ms.p.name} ${ms.d===d0-1?'igår':'i '+DL[ms.d]+'s'}.`,p:free?'Idag är en vilodag, så du kan köra det idag i stället.':'Flytta det till en ledig dag eller hoppa över det.',a:'Flytta passet',s:free?'Till idag eller en annan dag':'Välj en ledig dag',do:'mvSheet',id:ms.p.id})}
+  if(ci&&!ci.done&&!wiToday&&ci.vals.length<3&&h<13)add(h<11?90:60,{ic:I.scale,h:'Väg dig i morse.',p:`${ci.vals.length} av 3 morgnar den här veckan. Snittet styr hur mycket du ska äta.`,a:'Logga vikten',s:'Veckoavstämning',do:'nav',v:'mal'});
+  if(todayDay&&!doneToday&&!inProg)add(h<11?76:h<17?88:h<21?72:40,{ic:I.dumb,h:`Idag: ${todayDay.name}.`,p:todayDay.desc+'.',a:'Öppna passet',s:`${todayDay.ex.length} övningar · ${totalSets(todayDay)} set`,do:'openDay',id:todayDay.id});
+  if(ci&&!ci.done&&ci.vals.length>=3)add(66,{ic:I.target,h:'Dags för veckoavstämning.',p:'Du har vägt dig tre morgnar. Se om du ska ändra portionerna.',a:'Stäm av',s:'Mål',do:'nav',v:'mal'});
+  if(crDue())add(70,{ic:I.pill,h:'Dags för kreatin.',p:crStreak()?`${crStreak()} ${plural(crStreak(),'dag','dagar')} i rad. Fortsätt varje dag.`:'Ta det varje dag, samma tid. Det spelar ingen roll om du tränar eller vilar.',a:`Ta ${gS(st.crDose)} g`,s:'Kreatin',do:'crTake'});
+  const mo=mealMoment(),sg=mealSuggest(mo)[0];
+  if(sg){const meal=(h>=6&&h<9.5)||(h>=11.5&&h<13.5)||(h>=17&&h<19.5),post=mo.t==='Efter passet';
+    add(post?95:meal?78:44,{ic:I.bowl,h:`${mo.t}: ${sg.namn}.`,p:mo.p||`${eatenToday().length} av ${mealsFor(isTrainDay())} måltider idag.`,a:'Visa förslag',s:'Mat',do:'nav',v:'mat'})}
+  if(pw<60&&h>=12)add(h>=16?62:52,{ic:I.drop,h:'Drick lite mer vatten.',p:`${fN(f.water/1000,1)} av ${fN(st.water/1000,1)} liter hittills idag.`,a:'Lägg till 500 ml',s:'Vatten',do:'water',id:'500'});
+  if(photoDue()&&lastPhotoDate())add(50,{ic:I.cam,h:'Dags för nya bilder.',p:'Fyra veckor sedan sist. Ta samma vinklar som förra gången.',a:'Ta bilder',s:'Framifrån, sidan och bakifrån',do:'photoSet',id:'prog'});
+  if(!S.goal&&!todayDay)add(35,{ic:I.target,h:'Sätt ditt sommarmål.',p:'Se ungefär hur mycket du ska äta och följ upp vikten varje vecka.',a:'Kom igång',s:'Mål',do:'nav',v:'mal'});
+  if(h>=18){const tD=addDays(now,1),tm=dayByDow(dow(tD),weekStart(tD));if(tm)add(62,{ic:I.moon,h:`Imorgon: ${tm.name}.`,p:'Ät ordentligt och sov gott i natt.',a:'Se passet',s:`${tm.ex.length} övningar · ${totalSets(tm)} set`,do:'openDay',id:tm.id})}
+  if(!todayDay&&next&&h<18)add(40,{ic:I.dumb,h:`Nästa pass: ${next.name}.`,p:`På ${DL[next.dow]}. ${next.desc}.`,a:'Se passet',s:`${next.ex.length} övningar`,do:'openDay',id:next.id});
+  if(!L.length)add(1,{ic:I.spark,h:'Schemat laddas.',p:'',a:'Träning',s:'',do:'nav',v:'pass'});
+  const seen=new Set();
+  return L.sort((a,b)=>b.pr-a.pr).filter(x=>{const k=x.do+x.id+x.v;if(seen.has(k))return false;seen.add(k);return true}).slice(0,3);
+}
+function justNowCard(L,i){
+  const h=new Date().getHours(),part=h<5?'Natt':h<10?'Morgon':h<12?'Förmiddag':h<17?'Eftermiddag':h<22?'Kväll':'Natt';
+  const btn=(x,sub)=>`<button class="act${sub?' sub':''}" data-act="${x.do}" data-id="${esc(x.id)}" data-n="${esc(x.id)}" data-kind="${esc(x.id)}" data-v="${esc(x.v||'pass')}"><span class="ai">${sub?x.ic:I.arrow}</span><span><b>${esc(sub?x.h.replace(/\.$/,''):x.a)}</b><span>${esc(sub?x.a:x.s)}</span></span><span class="lime">${I.chev}</span></button>`;
+  const [f,...rest]=L;
+  return`<div class="card ins r" style="--i:${i}">
+      <div class="ins-h"><span class="ins-i">${f.ic}</span><div><p class="cap">Just nu · ${part}</p><h3>${esc(f.h)}</h3>${f.p?`<p>${esc(f.p)}</p>`:''}</div></div>
+      ${btn(f)}${rest.map(x=>btn(x,1)).join('')}
+    </div>`;
 }
 
 /* ---- Träning: veckovy ---- */
@@ -1198,10 +1261,12 @@ function vWeek(){
   }
   const rows=DN.map((n,i)=>{
     const p=dayByDow(i),date=ds(addDays(wsD,i));
-    if(!p)return`<div class="wr rest"><span class="wd">${n}</span><span><b>Vila</b></span><span class="wst">${i===d0?'Idag':''}</span></div>`;
+    if(!p){const sk=PROGRAM.find(x=>x.dow===i&&mvOf(x.id)==='skip'),mv=PROGRAM.find(x=>x.dow===i&&typeof mvOf(x.id)==='number');
+      if(sk)return`<button class="wr rest skip" data-act="openDay" data-id="${sk.id}"><span class="wd">${n}</span><span><b>${esc(sk.name)}</b><span class="ws">Hoppade över</span></span><span class="wst">${I.chev}</span></button>`;
+      return`<div class="wr rest"><span class="wd">${n}</span><span><b>Vila</b>${mv?`<span class="ws">${esc(mv.name)} flyttat till ${DL[mvOf(mv.id)]}</span>`:''}</span><span class="wst">${i===d0?'Idag':''}</span></div>`}
     const wEnd=ds(addDays(wsD,7)),s=S.sessions.filter(x=>x.dayId===p.id&&x.date>=ds(wsD)&&x.date<wEnd).sort((a,b)=>b.start-a.start)[0],fin=!!(s&&s.end),isT=i===d0;
     const st=fin?I.check:isT?'Idag':I.chev;
-    const sub=fin?`${fmtDur(s.end-s.start)} · ${sessSets(s)} set`:s&&sessSets(s)?`${sessSets(s)} av ${totalSets(p)} set`:p.desc;
+    const mvd=typeof mvOf(p.id)==='number',sub=fin?`${fmtDur(s.end-s.start)} · ${sessSets(s)} set`:s&&sessSets(s)?`${sessSets(s)} av ${totalSets(p)} set`:mvd?`Flyttat från ${DL[p.dow]}`:i<d0?'Missat':p.desc;
     return`<button class="wr ${fin?'done':''} ${isT&&!fin?'now':''}" data-act="openDay" data-id="${p.id}"><span class="wd">${n}</span><span><b>${esc(p.name)}</b><span class="ws">${esc(sub)}</span></span><span class="wst">${st}</span></button>`;
   }).join('');
   const hist=doneSessions().sort((a,b)=>b.start-a.start).slice(0,3);
@@ -1250,7 +1315,8 @@ function vDay(id){
   let k=0;
   return`<div class="pview">
   <div class="sbar"><div class="row"><button class="ib" data-act="closeView" aria-label="Tillbaka">${I.back}</button><b>${esc(day.name)}</b><span class="pc" id="pcount">${done}/${tot} set</span></div><div class="pbar"><i id="pbar" style="width:${tot?done/tot*100:0}%"></i></div></div>
-  <header class="phead r"><span class="tag">${DLC[day.dow]}${day.dow===dow(new Date())?' · idag':''}</span><h1>${esc(day.name)}</h1><p>${esc(day.desc)}</p></header>
+  <header class="phead r"><span class="tag">${(()=>{const ed=effDow(day),m=mvOf(day.id);return m==='skip'?'Hoppade över i veckan':DLC[ed]+(ed===dow(new Date())?' · idag':'')+(typeof m==='number'?' · flyttat':'')})()}</span><h1>${esc(day.name)}</h1><p>${esc(day.desc)}</p>
+  ${!doneInWeek(day.id)&&!(s&&sessSets(s))?`<button class="btn g sm" style="margin-top:14px" data-act="mvSheet" data-id="${day.id}">${I.cal} ${mvOf(day.id)==='skip'?'Ta tillbaka passet':'Flytta eller hoppa över'}</button>`:''}</header>
   <div class="secth r" style="--i:1"><h2>Huvuddel</h2><span class="lab">${main.length} övningar</span></div>
   <div class="stack">${main.map(x=>exCard(x.o,x.i,s,k++)).join('')}</div>
   ${core.length?`<div class="secth r"><h2>Mage och bål</h2><span class="lab">${core.length} övningar</span></div><div class="stack">${core.map(x=>exCard(x.o,x.i,s,k++)).join('')}</div>`:''}
@@ -1944,6 +2010,10 @@ document.addEventListener('click',e=>{
     case'pex':progEx=b.dataset.id;b.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));vibe(5);afterProgress();break;
     case'delPhoto':if(b.dataset.confirm)delPhoto(b.dataset.id);else{b.dataset.confirm=1;b.textContent='Tryck igen för att ta bort'}break;
     case'meal':mealSheet(b.dataset.id);break;
+    case'mvSheet':moveSheet(b.dataset.id);break;
+    case'mvTo':{const id=b.dataset.id,d=+b.dataset.v;setMove(id,d);vibe(10);closeSheet();render();toast(`${dayById(id).name} flyttat till ${d===dow(new Date())?'idag':DL[d]}`);break}
+    case'mvSkip':setMove(b.dataset.id,'skip');vibe(10);closeSheet();render();toast('Passet räknas som missat den här veckan');break;
+    case'mvReset':setMove(b.dataset.id,null);vibe(8);closeSheet();render();toast('Tillbaka enligt schemat');break;
     case'mFav':{const id=b.dataset.id,f=S.meals.fav,i=f.indexOf(id);if(i<0)f.push(id);else f.splice(i,1);save();vibe(8);toast(i<0?'Sparad som favorit':'Borttagen från favoriter');
       if(b.closest('#sheet'))mealSheet(id);if(view==='mat'){const c=$('.mcs'),sl=c?c.scrollLeft:0,y=scrollY;render();const c2=$('.mcs');if(c2)c2.scrollLeft=sl;scrollTo(0,y)}break}
     case'mAte':{const id=b.dataset.id;S.meals.eaten.push({id,d:today(),t:Date.now()});if(S.meals.eaten.length>400)S.meals.eaten=S.meals.eaten.slice(-400);save();vibe([12,40,12]);closeSheet();render();toast(`${eatenToday().length} av ${mealsFor(isTrainDay())} måltider idag`);break}

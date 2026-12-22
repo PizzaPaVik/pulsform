@@ -1,4 +1,4 @@
-const CACHE = 'pulsform-v11';
+const CACHE = 'pulsform-v12';
 const FILES = ['./', './index.html', './manifest.json', './schema.json', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
