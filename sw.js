@@ -1,5 +1,5 @@
 const CACHE = 'pulsform-v19';
-const FILES = ['./', './index.html', './manifest.json', './schema.json', './logo.svg', './logo-180.png', './logo-192.png', './logo-512.png'];
+const FILES = ['./', './index.html', './manifest.json', './schema.json', './pulsform.svg', './pulsform-180.png', './pulsform-192.png', './pulsform-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
