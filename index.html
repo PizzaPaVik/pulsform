@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pulsform</title>
 <meta name="description" content="Pulsform – träning, mat, kropp, vecka och mål i en app.">
-<meta name="theme-color" content="#0C0D0F">
+<meta name="theme-color" content="#3A3835">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -777,8 +777,7 @@ nav strong svg{width:26px;height:18px;color:var(--or);margin-right:9px;vertical-
 @keyframes skim{to{background-position:-120% 0}}
 :is(.thumbs button,.pics2 figure,.ig,.slot):has(>img[src^="data:image/gif"]){background:linear-gradient(100deg,var(--card2) 35%,var(--card3) 50%,var(--card2) 65%) 120% 0/220% 100%;animation:skim 1.3s linear infinite}
 
-/* ===== v16: Liquid Glass på dator ===== */
-@media (min-width:900px){
+/* ===== v16: Liquid Glass ===== */
 :root{
   --bg:#343A48;--card:rgba(255,255,255,.075);--card2:rgba(255,255,255,.1);--card3:rgba(255,255,255,.16);--sheet:rgba(58,65,80,.6);
   --line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.26);--mute:#CBD0DA;--dim:#AAB1BF;--soft:rgba(255,92,15,.24);
@@ -790,7 +789,7 @@ nav strong svg{width:26px;height:18px;color:var(--or);margin-right:9px;vertical-
   --frost:blur(26px) saturate(1.05) brightness(1.04);
 }
 html{background:#343A48}
-body{background:none;padding-left:264px}
+body{background:none}
 body::before,body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
 body::before{background:
   radial-gradient(44vw 40vw at 88% -6%,rgba(178,186,204,.58),transparent 68%),
@@ -800,7 +799,7 @@ body::before{background:
   linear-gradient(150deg,#4B5366,#363D4D 52%,#2B303D)}
 body::after{z-index:-1;opacity:.5;background:
   repeating-radial-gradient(120vw 90vw at 110% -30%,transparent 0 118px,rgba(255,255,255,.035) 119px 121px,transparent 122px 240px)}
-main{max-width:1180px;padding:28px 32px 48px 20px}
+@media (min-width:900px){main{max-width:1180px;padding:28px 32px 48px 20px}}
 /* Glasytan */
 .card,.h-p,.cols>section>.card.list,.wm-l .card.list,#mres.card.list,.msug .card.list,.stack>div>.card.list,.o-c,.kpis,.ib,.lv,.msrch input,nav,.rest{
   background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.055) 46%,rgba(255,255,255,.1));
@@ -816,11 +815,12 @@ main{max-width:1180px;padding:28px 32px 48px 20px}
 .lg-l::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.13),transparent 70%)}
 .lg-l.lit::after{opacity:1}
 /* Meny */
-nav{left:16px;top:16px;bottom:16px;width:232px;border-radius:30px;padding:26px 12px;gap:4px;border:0}
+@media (min-width:900px){nav{left:16px;top:16px;bottom:16px;width:232px;border-radius:30px;padding:26px 12px;gap:4px;border:0}}
 nav button{border-radius:18px;min-height:48px;color:var(--mute)}
 nav button.on,nav button:not(.on):hover{color:var(--ink)}
 nav button.on{background:none}
 nav button:not(.on):hover{background:rgba(255,255,255,.07)}
+nav button.on::after{display:none}
 nav .drop{position:absolute;left:12px;right:12px;top:0;height:48px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.12));box-shadow:var(--shine),0 8px 20px -10px rgba(0,0,0,.55);transition:transform .42s cubic-bezier(.3,1.25,.4,1),opacity .2s;pointer-events:none}
 nav button{z-index:1}
 /* Knappar */
@@ -842,26 +842,22 @@ nav button{z-index:1}
 .wdots i.td{border-color:var(--or-t)}
 .msrch svg{z-index:1}
 .sec,.mtop,.secth{margin-bottom:12px}
-.h-b .muscle{height:clamp(240px,calc(100dvh - 520px),400px)}
+@media (min-width:900px){.h-b .muscle{height:clamp(240px,calc(100dvh - 520px),400px)}}
 /* Rutor */
 .ov{background:rgba(12,12,13,.42);animation:dimin .3s backwards}
-.ov.out{animation:dimin .25s reverse both}.ov.out .sp{animation:popin .2s ease-in reverse both}
+.ov.out{animation:dimin .25s reverse both}
+@media (min-width:900px){.ov.out .sp{animation:popin .2s ease-in reverse both}}
 .ov.keep,.ov.keep .sp{animation:none}
-.sp{max-width:520px;border-radius:34px;padding:26px 28px 28px;background:linear-gradient(155deg,rgba(98,99,103,.66),rgba(48,49,52,.8));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shine),0 40px 90px -30px rgba(6,8,16,.75);animation:popin .36s var(--ease) backwards;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
-.sbar{margin:0 0 16px;top:16px;border:0;border-radius:24px;padding:10px 14px 12px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
-.toast{background:rgba(255,255,255,.9)}
-.rest{left:calc(50% + 132px)}
-}
+@media (min-width:900px){.sp{max-width:520px;border-radius:34px;padding:26px 28px 28px;animation:popin .36s var(--ease) backwards}.ov.keep .sp{animation:none}}
+.sp{background:linear-gradient(155deg,rgba(98,99,103,.66),rgba(48,49,52,.8));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:var(--shine),0 40px 90px -30px rgba(6,8,16,.75);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+@media (min-width:900px){.sbar{margin:0 0 16px;top:16px;border:0;border-radius:24px;padding:10px 14px 12px;box-shadow:var(--shine),var(--lift);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}}
+.toast{background:rgba(255,255,255,.92);color:#17181A}
 @keyframes dimin{from{background-color:transparent}}
 @keyframes popin{from{opacity:0;transform:scale(.94) translateY(12px)}}
 
 /* ===== v17: panel med glasrutor ===== */
 .lgo{width:22px;height:15px;color:var(--or)}
-.qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
-.qk button{min-height:64px;border-radius:16px;background:var(--card);display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;font-weight:600;transition:transform .15s var(--quick)}
-.qk button:active,.bt button:active:not([data-dial]){transform:scale(.96)}
-.qk svg{color:var(--or-t)}
-@media (min-width:900px){.qk{display:none}}
+.bt button:active:not([data-dial]){transform:scale(.96)}
 .bn{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .bt{grid-area:auto!important;position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;padding:16px;border-radius:20px;background:var(--card);--card:var(--card2)}
 .bt-h{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;min-height:32px;flex-wrap:wrap}
@@ -889,8 +885,7 @@ nav button{z-index:1}
 .br i{display:block;border-radius:5px 5px 2px 2px;background:var(--ink);opacity:.62;transform-origin:bottom}
 .br .n i{opacity:1}.br .z i{opacity:.2}.br .fu i{opacity:.24}
 .rd .n i{background:var(--or)}
-.enter .br i{animation:rise .45s var(--ease) backwards}
-@keyframes rise{from{transform:scaleY(0)}}
+.enter .br i{animation:grow .45s var(--ease) backwards}
 .sgs{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);background:rgba(0,0,0,.2);border-radius:99px;padding:3px}
 .sgs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));border-radius:99px;background:rgba(255,255,255,.2);transform:translateX(calc(var(--k)*100%))}
 .sgs button{position:relative;min-height:32px;padding:0 10px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
@@ -907,7 +902,7 @@ nav button{z-index:1}
 .ctr{text-align:center;font-size:13px;color:var(--mute)}
 .bt .btns{gap:8px}.bt .btns .hw-b{flex:1}
 .bt .hw-b{min-height:44px;border-radius:14px;padding:0 10px}
-@media (max-width:899px){.bt .hw-b,.bt .ib,.bt .btn.g{background:rgba(255,255,255,.1)}.eno{min-height:230px;padding-top:24px}}
+@media (max-width:899px){.eno{min-height:230px;padding-top:24px}}
 .btns3{display:flex;gap:8px}.btns3 .hw-b{flex:1}.btns3 .ib{flex:none}
 /* Check-in */
 .gls{flex:1;display:flex;justify-content:space-between;gap:8px;min-height:130px}
@@ -968,11 +963,11 @@ nav button{z-index:1}
 .bt .card.list{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0}
 .bt .row{min-height:52px;padding:4px 0}
 
-@media (min-width:900px){
 :root{--bg:#232426;--sheet:rgba(52,53,56,.7);--mute:#C3C4C8;--dim:#A6A7AB;--glass2:rgba(56,57,60,.75);--hdrbg:rgba(48,49,52,.6);--ice:rgba(255,255,255,.3);--axis:#C3C4C8;
  --shine:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 22px -6px rgba(255,255,255,.2);--lift:0 0 18px -4px rgba(255,255,255,.13),0 18px 40px -20px rgba(0,0,0,.65)}
 html{background:#232426}
-body{padding-left:0}
+body{background:none}
+@media (min-width:900px){body{padding-left:0}}
 body::before{background:
  linear-gradient(118deg,transparent 30%,rgba(255,255,255,.1) 38%,rgba(255,255,255,.02) 44%,transparent 52%),
  linear-gradient(112deg,transparent 62%,rgba(255,255,255,.075) 69%,transparent 79%),
@@ -980,17 +975,20 @@ body::before{background:
  radial-gradient(34vw 26vw at 2% -8%,rgba(255,92,15,.1),transparent 70%),
  linear-gradient(155deg,#3B3C3F,#292A2C 48%,#1B1C1D)}
 body::after{display:none}
-main{max-width:1760px;padding:20px 28px 104px}
+@media (min-width:900px){main{max-width:1760px;padding:20px 28px 104px}}
 .hdr{margin-bottom:14px}
-.dh{align-items:flex-end;gap:8px}.dh>:first-child{flex:1}
-.dh h1{font-size:28px;font-weight:700;letter-spacing:-.035em;line-height:1.2}
-.dh h1 small{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:4px}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.dh h1{font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.2;grid-area:2/1/auto/-1}
+.dh-s{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);min-height:44px}
+.dh-r{display:flex;gap:8px;align-items:center;grid-area:1/2}
+@media (min-width:900px){.dh h1{font-size:28px;grid-area:2/1}.dh-s{grid-area:1/1;min-height:0}.dh-r{grid-area:1/2/3/3}}
 .so{color:var(--mute);font-weight:500}
 .bt,.sp .bt{border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 48%,rgba(255,255,255,.09));box-shadow:var(--shine),var(--lift);--card:rgba(255,255,255,.1)}
 .bt.wh{background:linear-gradient(160deg,#fff,#DEDEE0);box-shadow:0 0 26px -4px rgba(255,255,255,.35),0 18px 40px -20px rgba(0,0,0,.65)}
 .bt .ib,.bt .btn.g{-webkit-backdrop-filter:none;backdrop-filter:none}
 .bt .row{min-height:48px}
 /* Menyn längst ner */
+@media (min-width:900px){
 nav{left:50%;right:auto;top:auto;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;gap:2px;padding:6px;border-radius:99px;z-index:12}
 nav strong{display:none}
 nav button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:99px;font-size:15px;white-space:nowrap}
@@ -1000,13 +998,16 @@ nav button.on svg{color:var(--or-t)!important}
 nav .drop{left:0;top:6px;height:44px;right:auto;border-radius:99px;transition:transform .42s cubic-bezier(.3,1.25,.4,1),width .3s var(--ease),opacity .2s}
 .rest{left:50%;bottom:92px}
 .sbar{top:12px}
+}
 /* Mat, Kropp och Mål: samma glasrutor i tre spalter */
+@media (min-width:900px){
 .cols.mz{display:block;columns:3;column-gap:14px}
 .mz>section,.mz>section.stack{display:contents}
 .mz .card,.mz>section>div:not(.card){break-inside:avoid;margin:0 0 14px}
 .mz .span,.mz>section.span{display:block;column-span:all;padding-top:14px}
 .mz>section>div:not(.card) .card{margin:0}
 .mz .sec{margin-top:4px!important}
+}
 .scs{flex:1;display:grid;grid-auto-rows:1fr;gap:2px;min-height:0;margin:0 -8px}
 .sc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:2px 8px;padding:4px 8px;border-radius:12px;text-align:left}
 .sc:hover{background:rgba(255,255,255,.09)}
@@ -1028,6 +1029,7 @@ nav .drop{left:0;top:6px;height:44px;right:auto;border-radius:99px;transition:tr
 .dnt{flex:1;position:relative;display:grid;place-items:center;min-height:0}.dnt>*{grid-area:1/1}.dnt svg{height:100%;max-height:150px;min-height:80px;width:auto}.dnt div{text-align:center}.dnt b{display:block;font-size:24px;font-weight:800;line-height:1}.dnt span{font-size:12px;color:var(--mute)}
 .dnt circle{fill:none;stroke-width:9}.dnt .tr{stroke:var(--track)}.dnt .s0{stroke:#fff}.dnt .s1{stroke:var(--or)}.dnt .s2{stroke:#8E8F94}
 .lg3{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:12px;color:var(--mute)}.lg3 span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#fff}.lg3 .s1::before{background:var(--or)}.lg3 .s2::before{background:#8E8F94}
+@media (min-width:900px){
 .bn{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .bn .bt{min-height:270px}
 .pw{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -1059,6 +1061,48 @@ main{padding-top:12px;padding-bottom:82px}nav{bottom:12px}.hdr{margin-bottom:8px
 .pw>div{padding:6px 10px;gap:2px}.pw small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .blb{width:70px;height:70px}.nt>div{gap:6px}.nt p b{font-size:18px}.nt .btn{min-height:38px}.sus>div>button:first-child{min-height:84px}.sus svg{height:34px}.gdl div{padding:8px 12px}.bt .hw-b{min-height:38px}.sld input{height:24px}
 }
+
+/* ===== v19: mobilen har samma panel som datorn ===== */
+@media (max-width:899px){
+body::before{background:
+ linear-gradient(118deg,transparent 30%,rgba(255,255,255,.08) 40%,rgba(255,255,255,.02) 46%,transparent 56%),
+ radial-gradient(90vw 60vw at 100% 103%,rgba(255,92,15,.24),transparent 70%),
+ radial-gradient(80vw 50vw at 0 -4%,rgba(255,92,15,.13),transparent 70%),
+ linear-gradient(160deg,#3B3C3F,#292A2C 48%,#1B1C1D)}
+/* Bakgrunden är jämn, så rutorna behöver ingen oskärpa (skonar batteriet) */
+.card,.h-p,.o-c,.kpis,.ib,.lv,.msrch input{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+main{padding:calc(10px + var(--st)) 14px calc(112px + var(--sb))}
+.sbar{margin:calc(-10px - var(--st)) -14px 16px;padding:calc(8px + var(--st)) 14px 10px}
+.mch{margin-inline:-14px;padding-inline:14px}
+.sp{border-radius:32px 32px 0 0}
+nav{left:12px;right:12px;bottom:calc(10px + var(--sb)*.6);max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px;border-radius:32px;background:linear-gradient(155deg,rgba(92,93,97,.62),rgba(50,51,54,.72));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+nav button{min-height:52px;gap:3px;border-radius:26px;font-size:12px;font-weight:600;color:var(--mute)}
+nav button span{position:static;width:auto;height:auto;clip-path:none;line-height:1.3;overflow:visible}
+nav button svg{width:22px;height:22px}
+nav button.on svg{color:var(--or-t)}
+nav .drop{left:0;right:auto;top:6px;height:52px;border-radius:26px}
+.rest{bottom:calc(88px + var(--sb))}
+.dh-s{white-space:nowrap}.dh-r:has(.btn) .lv,.dh-s:has(.ib)~.dh-r .lv,.dh-s .ib+span{display:none}
+.wm-l .card.list{padding:2px 18px}.lgd{white-space:nowrap}.lgd i{flex:none}
+.bn{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bn .bt{grid-area:auto/1/auto/-1!important}
+.bn-idag .bt:is([data-a=sleep],[data-a=water]),.bn-pass .bt:is([data-a=ring],[data-a=mix]){grid-area:auto!important}
+.bn-idag>*{order:3}.bn-idag [data-a=form]{order:0}.bn-idag [data-a=pass]{order:1}.bn-idag>.hint{order:1;grid-column:1/-1;margin:0}.bn-idag :is([data-a=water],[data-a=sleep]){order:2}.bn-idag [data-a=mid]{order:4}.bn-idag [data-a=trend]{order:5}
+.bn-pass>*{order:4}.bn-pass [data-a=week]{order:0}.bn-pass :is([data-a=ring],[data-a=mix]){order:1}.bn-pass [data-a=body]{order:2}.bn-pass [data-a=mus]{order:3}
+.rgw{min-height:200px}.pl2,.br{min-height:140px}.scs{grid-auto-rows:minmax(60px,auto)}
+.bdy svg{height:auto;max-height:420px}.rcs svg{height:64px}
+.ps svg{height:112px}.ps-b .btn,.ps-b .cb,.bt .hw-b{min-height:48px}
+.bt .btns .hw-b{padding:0 2px;font-size:13px}
+.hl button{min-height:44px}.sgs button{min-height:36px;padding:0 9px}.bt-h .btn.sm{min-height:44px}.bt-h .ib{width:44px;height:44px}
+.lg3{gap:2px 8px}.dnt svg{height:120px}
+.bn-idag [data-a=trend] .n-r{flex-wrap:wrap;width:100%}.bn-idag [data-a=trend] .sgs{flex:1 1 100%}
+.bn-idag .br div{font-size:11px}.bn-idag .br div:nth-child(even) span{visibility:hidden}
+.mz .card,.cols .card.list{margin:0}
+}
+.mre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.mre button{min-height:88px;border-radius:20px;background:rgba(255,255,255,.12);box-shadow:var(--shine);display:grid;justify-items:center;align-content:center;gap:8px;font-size:15px;font-weight:600;transition:transform .15s var(--quick)}
+.mre button:active{transform:scale(.96)}.mre svg{width:24px;height:24px;color:var(--or-t)}.mre .on{background:rgba(255,255,255,.26)}
+#sbMsg:empty{display:none}#sbMsg{margin-top:10px;color:var(--ink);font-size:15px;padding:12px 14px;border-radius:14px;background:rgba(255,92,15,.2)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1209,7 +1253,7 @@ const I={
  target:sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>'),
  moonz:sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M15 4h3l-3 3h3"/>'),
  bowl:sv('<path d="M3 11h18a9 7 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4"/>'),
- heart:sv('<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/>'),
+ more:sv('<circle cx=\"5\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\" fill=\"currentColor\"/>'),heart:sv('<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/>'),
  search:sv('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),
  clock:sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')
 };
@@ -1591,8 +1635,8 @@ async function sfetch(path,opt={}){
   const c=sbCfg();if(!c)throw new Error('Synk är inte inställd');
   const h={apikey:c.key,'Content-Type':'application/json',...(opt.headers||{})};
   if(opt.auth!==false){const t=await token();if(!t)throw new Error('Inte inloggad');h.Authorization='Bearer '+t}
-  const r=await fetch(c.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',headers:h,body:opt.body});
-  if(!r.ok){let m='';try{const j=await r.json();m=j.msg||j.error_description||j.message||j.error||''}catch(e){}throw new Error(m||('Fel '+r.status))}
+  const r=await fetch(c.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',headers:h,body:opt.body,signal:opt.signal});
+  if(!r.ok){let m='';try{const j=await r.json();m=j.msg||j.error_description||j.message||j.error||''}catch(e){}const er=new Error(m||('Fel '+r.status));er.status=r.status;throw er}
   if(r.status===204)return null;
   const tx=await r.text();return tx?JSON.parse(tx):null;
 }
@@ -1600,7 +1644,7 @@ async function token(){
   let a=AUTH();if(!a)return null;
   if(Date.now()/1000>a.expires_at-60){
     try{const j=await sfetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:JSON.stringify({refresh_token:a.refresh_token})});setAuth(j);a=AUTH()}
-    catch(e){if(navigator.onLine)setAuth(null);return null}
+    catch(e){if(e.status>=400&&e.status<500&&e.status!==429)setAuth(null);return null}
   }
   return a.access_token;
 }
@@ -1612,7 +1656,7 @@ async function pull(){
     if(rd&&(rd._ts||0)>(S._ts||0)){S=norm(rd);saveLocal();finalizeOld();const typing=document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName);if(!typing)render()}
     else if(!rd||(rd._ts||0)<(S._ts||0)){syncing=false;await push();uploadPending();return}
     syncState='ok';lastSync=Date.now();uploadPending();
-  }catch(e){syncState=e.message}
+  }catch(e){syncState=errTxt(e)}
   syncing=false;syncUI();
 }
 async function push(){
@@ -1620,7 +1664,7 @@ async function push(){
   try{
     await sfetch('/rest/v1/app_state?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:a.user.id,data:S,updated_at:new Date().toISOString()})});
     syncState='ok';lastSync=Date.now();
-  }catch(e){syncState=e.message}
+  }catch(e){syncState=errTxt(e)}
   syncUI();
 }
 function queuePush(){if(!AUTH()||!sbCfg())return;clearTimeout(pushT);pushT=setTimeout(push,1200)}
@@ -1630,14 +1674,26 @@ function syncText(){
   const t=lastSync?new Date(lastSync):null;
   return`Inloggad som <b>${esc(a.user.email)}</b>. ${syncState==='ok'&&t?`Synkad ${pad(t.getHours())}:${pad(t.getMinutes())}.`:syncState&&syncState!=='ok'?`<span class="or">Kunde inte synka: ${esc(syncState)}</span>`:'Synkar…'}`;
 }
-async function sbAuth(kind){
-  const email=$('#sb_email').value.trim(),pw=$('#sb_pw').value;
-  if(!email||pw.length<6){toast('Fyll i e-post och lösenord (minst 6 tecken)');return}
+/* Fel på vanlig svenska */
+function errTxt(e){
+  const m=String(e&&e.message||'');
+  if(!navigator.onLine)return'Du är offline. Allt sparas på enheten så länge.';
+  if(e&&!e.status&&(e instanceof TypeError||/fetch|load failed|network/i.test(m)))return'Kontoservern svarar inte. Allt sparas på enheten så länge.';
+  const L=[[/invalid login/i,'Fel e-post eller lösenord. Har du inget konto, tryck på Skapa konto.'],[/already (registered|exists)/i,'Det finns redan ett konto med den e-posten. Tryck på Logga in.'],[/not confirmed/i,'Öppna mejlet från Supabase och bekräfta först.'],[/rate limit|too many/i,'För många försök. Vänta en stund och prova igen.'],[/signups? not allowed|signup.*disabled/i,'Nya konton är avstängda just nu.'],[/password/i,'Lösenordet är för svagt. Använd minst 6 tecken.'],[/email.*invalid|validate email/i,'E-postadressen ser inte rätt ut.']];
+  const h=L.find(x=>x[0].test(m));return h?h[1]:m||'Något gick fel. Prova igen.';
+}
+async function sbAuth(kind,btn){
+  const E=$('#sb_email'),email=E.value.trim(),pw=$('#sb_pw').value,msg=t=>{const m=$('#sbMsg');if(m)m.textContent=t};
+  if(!email||!E.validity.valid){msg('Fyll i din e-post.');E.focus();return}
+  if(pw.length<6){msg('Lösenordet behöver minst 6 tecken.');$('#sb_pw').focus();return}
+  const B=[...document.querySelectorAll('[data-act=sbIn],[data-act=sbUp]')],old=btn.textContent;msg('');B.forEach(x=>x.disabled=true);btn.textContent=kind==='up'?'Skapar…':'Loggar in…';
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);
   try{
-    const j=await sfetch(kind==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:JSON.stringify({email,password:pw})});
-    if(j&&j.access_token){setAuth(j);toast('Inloggad');S._ts=S._ts||1;await pull();settingsSheet()}
-    else toast('Konto skapat. Bekräfta via mejlet och logga sedan in.');
-  }catch(e){toast(e.message==='Invalid login credentials'?'Fel e-post eller lösenord':e.message)}
+    const j=await sfetch(kind==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',auth:false,signal:c.signal,body:JSON.stringify({email,password:pw})});
+    if(j&&j.access_token){setAuth(j);S._ts=S._ts||1;await pull();settingsSheet();toast(kind==='up'?'Kontot är klart':'Inloggad');return}
+    msg('Kontot är skapat. Bekräfta via mejlet och logga sedan in.');
+  }catch(e){msg(e.name==='AbortError'?'Kontoservern svarar inte. Allt sparas på enheten så länge.':errTxt(e))}
+  finally{clearTimeout(to);B.forEach(x=>x.disabled=false);btn.textContent=old}
 }
 
 /* ================= Bilder (IndexedDB) ================= */
@@ -1742,7 +1798,7 @@ function countUp(){
 
 /* ================= Vyer ================= */
 const VIEWS=['idag','vecka','pass','mat','kropp','mal','progress','ovn','check','plan','kal'];
-const NAVV=['idag','vecka','pass','mat','kropp'],ORD=['idag','vecka','pass','progress','check','mat','kropp','plan','kal','mal','ovn'];
+const NAVV=['idag','pass','check','mat','kropp','plan','kal','mal'],ORD=['idag','pass','progress','check','mat','kropp','ovn','plan','kal','vecka','mal'];
 let view=(location.hash||'#idag').slice(1);if(view==='kost')view='mat';if(!VIEWS.includes(view))view='idag';
 let prevView='idag',openDay=null,openSess=null,progEx=null;
 
@@ -1815,37 +1871,6 @@ function pickPass(){
 function weekBars(){
   const ws=weekStart(new Date()),td=today(),dn=new Set(weekSessions(ws).map(s=>s.date));
   return`<div class="wkb" role="img" aria-label="${weekN(ws)} pass den här veckan">${DN.map((n,i)=>{const d=ds(addDays(pd(ws),i));return`<span class="${dn.has(d)?'f':d===td?'n':passOn(d)&&d>td?'p':''} ${d===td?'n':''}">${n[0]}<i></i></span>`}).join('')}</div>`;
-}
-function vIdag(){
-  const now=new Date(),td=today(),ws=weekStart(now),st=S.settings;
-  const day=dayByDow(dow(now)),tS=day&&getSess(day.id),done=!!(day&&doneInWeek(day.id)),inProg=!!(tS&&!tS.end&&sessSets(tS)>0),next=nextDay();
-  const f=food(td),hr=now.getHours(),wn=weekN(ws),sk=streak(),nm=nextMeal(),L=level();
-  const lastW=[...S.body].filter(b=>b.weight).sort((a,b)=>a.date<b.date?-1:1).pop();
-  const ci=S.goal?checkinInfo():null,wiToday=ci&&ci.vals.some(b=>b.date===td),pw=Math.round(f.water/st.water*100);
-  const hint=justNow({now,td,todayDay:day,tS,doneToday:done,inProg,next,ci,wiToday,pw,f,st,hr})[0];
-  const title=day?day.name:'Vila',sub=day?day.desc:next?`${next.name} på ${DL[next.dow]}`:'',left=WG-wn;
-  const s=(act,v,l)=>`<button data-act="${act}"><span>${l}</span><b>${v}</b></button>`;
-  return`<div class="cols">
-   <section class="h-p">
-    <div class="h-top r"><span>${DLC[dow(now)]} ${now.getDate()} ${MN[now.getMonth()]}</span><div class="n-r"><button class="lv" data-act="nav" data-v="mal" aria-label="Nivå ${L.n}, öppna mål">Nivå ${L.n}</button><button class="ib" data-act="settings" aria-label="Inställningar">${I.gear}</button></div></div>
-    <div class="h-b r" style="--i:1">${bodySVG(toMus(musclesOf(day||next)),{front:1,tap:'ovn',lab:'Tryck på en muskel för att se övningar'})}</div>
-    <div class="h-t r" style="--i:2"><div><h1 class="${title.length>7?'lng':''}">${esc(title)}</h1><p>${esc(sub)}</p></div><div><div class="big">${sk}</div><p>${plural(sk,'vecka','veckor')} i rad</p></div></div>
-    <div class="r" style="--i:3" id="wkb">${weekBars()}</div>
-    <div class="wkn r" style="--i:3"><span>${wn} av ${WG} pass</span><span>${left>0?`${left} kvar den här veckan`:'Veckan är klar'}</span></div>
-    <div class="r" style="--i:4">${day?chkBtn(day)+(done?'':`<button class="lnk" data-act="openDay" data-id="${day.id}">${inProg?'Fortsätt passet':'Öppna passet'}</button>`):`<button class="btn g full" data-act="pickPass">Jag tränade ändå</button>`}</div>
-    <div class="hw r" style="--i:5"><button class="hw-t" data-act="waterSheet" aria-label="Vatten ${lit(f.water)} av ${fN(st.water/1000,1)} liter. Öppna loggen"><span>Vatten</span><b><span id="hwN">${lit(f.water)}</span><small> av ${fN(st.water/1000,1)} l</small></b></button><button class="hw-b" data-act="hWater" data-n="250">+250 ml</button><button class="hw-b" data-act="hWater" data-n="500">+500 ml</button><div class="pbar"><i id="hwB" style="width:${Math.min(100,pw)}%"></i></div></div>
-    <div class="h-n r" style="--i:5">${s('waterSheet','7 dagar','Logga bakåt')}${s('sleepSheet',durT(slept(td)),'Sömn')}${s('measure',lastW?f1(lastW.weight)+' kg':'–','Vikt')}</div>
-    ${hint?`<button class="card hint r" style="--i:5" data-act="${hint.do}" data-id="${esc(hint.id)}" data-n="${esc(hint.id)}" data-kind="${esc(hint.id)}" data-v="${esc(hint.v||'pass')}">${hint.ic}<span><b>${esc(hint.h.replace(/\.$/,''))}</b><small>${esc(hint.a)}</small></span>${I.chev}</button>`:''}
-   </section>
-   <section>
-    <div class="qk r" style="--i:5"><button data-act="nav" data-v="check">${I.drop}Check-in</button><button data-act="nav" data-v="plan">${I.pulse}Plan</button><button data-act="nav" data-v="kal">${I.cal}Kalender</button></div>
-    ${nm?`<div class="sec r" style="--i:5"><h2>Nästa måltid</h2></div><div class="card list r" style="--i:5">${slotRow(nm)}</div>`:''}
-    <div class="sec r" style="--i:5"><h2>Att göra</h2><button class="pl" data-act="habEdit" aria-label="Ny vana">${I.plus}</button></div>
-    ${todoCard(td)}
-    ${S.habits.length?'':`<div class="chips wchips r" style="--i:5;margin-top:12px!important">${HSUG.map(h=>`<button class="chip" data-act="habQuick" data-t="${h}">${h}</button>`).join('')}</div>`}
-    <button class="card hint only-m r" style="--i:5" data-act="nav" data-v="mal">${I.target}<span><b>Mål och projekt</b><small>${S.project.tasks.length?`${esc(S.project.name||'Min sida')}: ${S.project.tasks.filter(t=>t.done).length} av ${S.project.tasks.length} steg`:'Årets mål, nivåer och din sida'}</small></span>${I.chev}</button>
-   </section>
-  </div>`;
 }
 /* ================= Gömd sida: övningar per muskel ================= */
 let ovnM=0;
@@ -1976,45 +2001,7 @@ function weekCard(){
 const actRow=s=>{const lv={};s.ex.forEach(e=>{if(e.sets.some(t=>t.done))(NM[e.id]||[]).forEach(m=>lv[m]=1)});const L=[];
   if(lenOf(s)>6e4)L.push(['Tid',fmtDur(lenOf(s))]);if(!isQuick(s))L.push(['Set',sessSets(s)],['Lyft vikt',kgT(sessVolume(s))]);
   return`<button class="act" data-act="viewSess" data-id="${s.id}"><div class="between"><span><b>${esc(dayById(s.dayId)?.name||'Eget pass')}</b><span class="d">${DLC[dow(pd(s.date))]} ${fdate(s.date)}</span></span>${muscleSVG(lv,52)}</div>${L.length?stat(L,'s'):''}</button>`};
-function vWeek(){
-  const now=new Date(),d0=dow(now),wsD=pd(weekStart(now));
-  const tDay=dayByDow(d0),next=nextDay();
-  if(!PROGRAM.length)return`<header class="hdr r"><h1 class="ttl">Träning</h1></header><div class="card empty">Laddar schemat…</div>`;
-  let hero;
-  if(tDay){
-    const s=getSess(tDay.id),done=s?sessSets(s):0,tot=totalSets(tDay),fin=!!(s&&s.end);
-    hero=`<article class="card today r" style="--i:1">
-      <div class="td-h"><div><span class="tag ${fin?'ok':''}">${fin?'Klart idag':'Idag, '+DL[d0]}</span><h2>${esc(tDay.name)}</h2><p class="desc">${esc(tDay.desc)}</p><p class="meta" style="margin-top:8px">${tDay.ex.length} övningar, ${tot} set</p></div><div class="td-map">${muscleSVG(musclesOf(tDay),110)}</div></div>
-      ${done?`<div><div class="between" style="margin-bottom:8px"><span class="lab">${done} av ${tot} set klara</span><span class="lab">${Math.round(done/tot*100)} %</span></div><div class="pbar"><i style="width:${done/tot*100}%"></i></div></div>`:''}
-      <div>${chkBtn(tDay)}${fin||doneInWeek(tDay.id)?'':`<button class="lnk" style="margin-bottom:-12px" data-act="openDay" data-id="${tDay.id}">${done?'Fortsätt passet':'Öppna passet'}</button>`}</div>
-    </article>`;
-  }else{
-    hero=`<article class="card today alt r" style="--i:1">
-      <div class="td-h"><div><span class="tag">${DLC[d0]}</span><h2>Vila</h2><p class="desc">Nästa pass: ${esc(next.name)}, ${DL[next.dow]}.</p></div><span class="ins-i" style="width:52px;height:52px">${I.moon}</span></div>
-      <button class="btn g full" data-act="openDay" data-id="${next.id}">Visa ${esc(next.name)}</button>
-    </article>`;
-  }
-  const rows=DN.map((n,i)=>{
-    const p=dayByDow(i),date=ds(addDays(wsD,i));
-    if(!p){const sk=PROGRAM.find(x=>x.dow===i&&mvOf(x.id)==='skip'),mv=PROGRAM.find(x=>x.dow===i&&typeof mvOf(x.id)==='number');
-      if(sk)return`<button class="wr rest skip" data-act="openDay" data-id="${sk.id}"><span class="wd">${n}</span><span><b>${esc(sk.name)}</b><span class="ws">Hoppade över</span></span><span class="wst">${I.chev}</span></button>`;
-      return''}
-    const wEnd=ds(addDays(wsD,7)),s=S.sessions.filter(x=>x.dayId===p.id&&x.date>=ds(wsD)&&x.date<wEnd).sort((a,b)=>b.start-a.start)[0],fin=!!(s&&s.end),isT=i===d0;
-    const st=fin?I.check:isT?'Idag':I.chev;
-    const mvd=typeof mvOf(p.id)==='number',sub=fin?(isQuick(s)?'Klart':`${fmtDur(s.end-s.start)}, ${sessSets(s)} set`):s&&sessSets(s)?`${sessSets(s)} av ${totalSets(p)} set`:mvd?`Flyttat från ${DL[p.dow]}`:i<d0?'Missat':p.desc;
-    return`<div class="wr ${fin?'done':''} ${isT&&!fin?'now':''}"><span class="wd">${n}</span><button class="t" data-act="openDay" data-id="${p.id}"><b>${esc(p.name)}</b><span class="ws">${esc(sub)}</span></button>${i<=d0?chk('quick',fin,'Checka av '+p.name,`data-id="${p.id}" data-d="${date}"`):`<span class="wst">${I.chev}</span>`}</div>`;
-  }).join('');
-  const hist=doneSessions().sort((a,b)=>b.start-a.start).slice(0,3);
-  return`<header class="hdr r"><h1 class="ttl">Träning</h1><button class="ib" data-act="stats" aria-label="Styrka">${I.chart}</button></header>
-  <div class="cols">
-   <section class="stack">${hero}<div class="r" style="--i:2" id="wk">${weekCard()}</div></section>
-   <section>
-    <div class="sec r" style="--i:2"><h2>Veckan</h2><span class="lab">${weekN(weekStart(now))} av ${WG} klara</span></div>
-    <div class="card list r" style="--i:3">${rows}</div>
-    ${hist.length?`<div class="sec r" style="--i:4"><h2>Senaste</h2></div><div class="card list r" style="--i:5">${hist.map(actRow).join('')}</div>`:''}
-   </section>
-  </div>`;
-}
+function vWeek(){return PROGRAM.length?dPass():`<header class="hdr r"><h1 class="ttl">Träning</h1></header><div class="card empty">Laddar schemat…</div>`}
 
 /* ---- Träning: passvy ---- */
 function exCard(o,idx,s,i){
@@ -2275,7 +2262,7 @@ function vMal(){
   let sum;
   if(!g)sum=`<div class="card r stack" style="--i:3"><h2 style="font-size:22px">Mål till sommaren</h2><p class="mute">Fyll i var du är i dag, så följer appen vikt och styrka varje vecka.</p><button class="btn full" data-act="profileSheet">Kom igång</button></div>`;
   else{const w=curWeight(),wl=weeksLeft(),[lo,hi]=rateKg(w),gd=pd(g.date);sum=`<div class="card r" style="--i:3"><div class="between"><h2 style="font-size:22px">Mål ${gd.getDate()} ${MN[gd.getMonth()]}</h2><button class="btn g sm" data-act="profileSheet">Ändra</button></div><div class="mac" style="margin-top:14px"><div><b>${wl}</b><span>Veckor kvar</span></div><div><b>${fN(w+lo*wl,0)}–${fN(w+hi*wl,0)} kg</b><span>Målvikt, nu ${f1(w)} kg</span></div></div></div>`}
-  return`<header class="hdr r"><div class="n-r"><button class="ib only-m" data-act="back" aria-label="Tillbaka">${I.back}</button><h1 class="ttl">Mål</h1></div></header>
+  return`<header class="hdr r"><h1 class="ttl">Mål</h1></header>
   <div class="cols">
    <section class="stack">
     <div class="card lvl r" style="--i:1"><div class="between"><p class="num">Nivå ${L.n}</p><span class="lab">${f0(L.xp)} poäng</span></div><div class="pbar"><i style="width:${L.pct.toFixed(1)}%"></i></div><p class="lab">${L.left} poäng till nivå ${L.n+1}. Ett pass ger 50.</p></div>
@@ -2516,12 +2503,15 @@ const HEAD={
   mal(){const L=level();return[`Nivå ${L.n}.`,`${L.left} poäng till nivå ${L.n+1}.`]}
 };
 function deskHead(){
-  const h=app.querySelector('.hdr'),f=HEAD[view];if(!isDesk.matches||openDay||openSess||!f||!h)return;
-  const t=h.querySelector('h1'),n=new Date(),L=level();t.innerHTML=`<small>${LOGO}Pulsform, ${DL[dow(n)]} ${n.getDate()} ${mName(n)}</small>${vecRad(...f())}`;
-  const p=t.nextElementSibling;if(p&&p.tagName==='P')p.remove();h.classList.add('dh');
-  h.insertAdjacentHTML('beforeend',`<div class="n-r"><button class="lv" data-act="nav" data-v="mal" aria-label="Nivå ${L.n}, öppna mål">Nivå ${L.n}</button><button class="ib" data-act="settings" aria-label="Inställningar">${I.gear}</button></div>`);
+  const h=app.querySelector('.hdr'),f=HEAD[view];if(openDay||openSess||!f||!h)return;
+  const t=h.querySelector('h1'),n=new Date(),L=level(),R=document.createElement('div'),d=document.createElement('div');
+  let w=t;while(w.parentElement!==h)w=w.parentElement;
+  R.className='dh-r';[...h.children].forEach(c=>{if(c!==w)R.append(...(c.tagName==='DIV'?[...c.children]:[c]))});
+  R.insertAdjacentHTML('beforeend',`<button class="lv" data-act="nav" data-v="mal" aria-label="Nivå ${L.n}, öppna mål">Nivå ${L.n}</button><button class="ib" data-act="settings" aria-label="Inställningar">${I.gear}</button>`);
+  d.className='dh-s';d.innerHTML=view==='vecka'?`<button class="ib" data-act="nav" data-v="kal" aria-label="Till kalendern">${I.back}</button><span>${DLC[dow(n)]} ${n.getDate()} ${MN[n.getMonth()]}</span>`:`${LOGO}<span>${isDesk.matches?`Pulsform, ${DL[dow(n)]} ${n.getDate()} ${mName(n)}`:`${DLC[dow(n)]} ${n.getDate()} ${MN[n.getMonth()]}`}</span>`;
+  t.innerHTML=vecRad(...f());h.replaceChildren(d,t,R);h.classList.add('dh');
 }
-const hdrV=(t,r='')=>`<header class="hdr r"><div class="n-r"><button class="ib only-m" data-act="back" aria-label="Tillbaka">${I.back}</button><h1 class="ttl">${t}</h1></div>${r}</header>`;
+const hdrV=(t,r='')=>`<header class="hdr r"><h1 class="ttl">${t}</h1>${r}</header>`;
 const tile=(area,title,right,body,x='',i=1)=>`<section class="bt r ${x}" data-a="${area}" style="--ga:${area};--i:${i}"><div class="bt-h"><h2>${title}</h2>${right||''}</div>${body}</section>`;
 const segs=(act,L,cur)=>`<div class="sgs" style="--n:${L.length};--k:${Math.max(0,L.findIndex(x=>x[0]===cur))}">${L.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`;
 /* Linjer som fyller rutan. Dagar utan data blir ett hopp, inte en nolla. */
@@ -2546,7 +2536,10 @@ function dIdag(){
   const N=dayNeed(isTrainDay()),[p,c]=eatSum(),w=waterOf(td),sl=slept(td),nm=nextMeal(),lw=[...S.body].filter(b=>b.weight).sort((a,b)=>a.date<b.date?-1:1),W=lw[lw.length-1],R=recAt(Date.now());
   const D=lastDays(trN),T=TR[trK],V=D.map(T[1]),ok=V.filter(x=>x!=null),lo=ok.length?Math.min(...ok):0,hi=ok.length?Math.max(...ok):1,pd0=(hi-lo)*.15||1;
   const n14=lastDays(14),sm=avg(n14.map(slept).filter(Boolean));
+  const tS=day&&getSess(day.id),ci=S.goal?checkinInfo():null,f0d=food(td);
+  const hint=justNow({now,td,todayDay:day,tS,doneToday:!!(day&&doneInWeek(day.id)),inProg:!!(tS&&!tS.end&&sessSets(tS)>0),next,ci,wiToday:ci&&ci.vals.some(b=>b.date===td),pw:Math.round(f0d.water/st.water*100),f:f0d,st,hr:now.getHours()})[0];
   return`<header class="hdr r"><h1 class="ttl">Idag</h1></header><div class="bn bn-idag">
+  ${hint?`<button class="card hint only-m r" style="--i:2" data-act="${hint.do}" data-id="${esc(hint.id)}" data-n="${esc(hint.id)}" data-kind="${esc(hint.id)}" data-v="${esc(hint.v||'pass')}">${hint.ic}<span><b>${esc(hint.h.replace(/\.$/,''))}</b><small>${esc(hint.a)}</small></span>${I.chev}</button>`:''}
   ${tile('form','Form',f==null?'':'<span class="lab">Från det du loggat</span>',`<div class="rgw" role="img" aria-label="${f==null?'Ingen form än':`Form ${f} av 100`}">${ticks(f)}<div><b>${f==null?'–':cnt(f)}</b><span>${f==null?'ingen siffra än':'av 100'}</span></div></div>${fp?`<div class="mini4">${fp.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span><i><u style="width:${x[1]}%"></u></i></div>`).join('')}</div>`:`<button class="btn full" data-act="nav" data-v="check">Gör check-in</button>`}`,'',1)}
   ${tile('pass',day?'Dagens pass':'Nästa pass',day?'':`<span class="lab">${DLC[show?show.dow:0]}</span>`,show?`<div class="ps"><div><p class="big2">${esc(show.name)}</p><p class="mute">${esc(show.desc)}</p></div>${muscleSVG(musclesOf(show),92)}</div><div class="ps-b">${day?chkBtn(day):`<button class="btn g full" data-act="pickPass">Jag tränade ändå</button>`}<button class="btn g full" data-act="openDay" data-id="${show.id}">Öppna passet</button></div>`:empt('Schemat laddas'),'',2)}
   ${tile('mid','Dagen','',`<div class="scs">
@@ -2558,7 +2551,7 @@ function dIdag(){
     ${scaleRow(['measure'],'Vikt',W?f1(W.weight):'–',W?'kg':'',W&&lw.length>1?50+clamp((W.weight-lw[0].weight)*8,-48,48):50,false,W?`Vägd ${fdate(W.date)}`:'Väg dig')}</div>`,'',2)}
   ${tile('trend',T[0],`<div class="n-r">${segs('trK',Object.keys(TR).map(k=>[k,TR[k][0]]),trK)}${segs('trN',[[7,'7 d'],[30,'30 d'],[90,'90 d']],trN)}</div>`,ok.length>1?`<p class="stt"><b>${cnt(avg(ok),T[3])}</b> ${T[2]} i snitt. ${ok.length} av ${trN} dagar är loggade.</p><div class="pl2">${lines([{v:V,fill:1}],lo-pd0,hi+pd0)}<span class="yx"><i>${fN(hi,T[3])}</i><i>${fN(lo,T[3])}</i></span></div><div class="xx"><span>${fdate(D[0])}</span><span>${fdate(D[trN>>1])}</span><span>Idag</span></div>`:empt('Kurvan syns när du har loggat två dagar.'),'',3)}
   ${tile('sleep','Sömn',sm?`<span class="lab">${durT(Math.round(sm))} i snitt</span>`:'',`<div class="br" role="img" aria-label="Sömn 14 nätter">${n14.map((d,i)=>{const v=slept(d);return`<div class="${v?'':'z'} ${d===td?'n':''}"><i style="height:${v?Math.min(100,v/6):3}%;animation-delay:${i*25}ms"></i><span>${DN[dow(pd(d))][0]}</span></div>`}).join('')}</div>${sl?'':`<button class="btn g full" data-act="nav" data-v="check">Fyll i natten</button>`}`,'',4)}
-  ${tile('todo','Att göra',`<button class="pl" data-act="habEdit" aria-label="Ny vana">${I.plus}</button>`,`<div class="scr">${nm?`<div class="card list">${slotRow(nm)}</div>`:''}${todoCard(td)}</div>`,'',5)}
+  ${tile('todo','Att göra',`<button class="pl" data-act="habEdit" aria-label="Ny vana">${I.plus}</button>`,`<div class="scr">${nm?`<div class="card list">${slotRow(nm)}</div>`:''}${todoCard(td)}${S.habits.length?'':`<div class="chips wchips" style="margin:10px 0 0;padding:2px 0">${HSUG.map(h=>`<button class="chip" data-act="habQuick" data-t="${h}">${h}</button>`).join('')}</div>`}</div>`,'',5)}
   ${tile('water','Vatten','',`<button class="wr2" data-act="waterSheet" aria-label="Vatten ${lit(w)} av ${lit(st.water)} liter. Öppna loggen">${ring(w/st.water,'var(--or)',120,9)}<span><b id="hwN">${lit(w)}</b><small>av ${fN(st.water/1000,1)} liter</small></span></button><div class="btns"><button class="hw-b" data-act="hWater" data-n="250">+250 ml</button><button class="hw-b" data-act="hWater" data-n="500">+500 ml</button></div>`,'wh',5)}
   </div>`;
 }
@@ -2576,7 +2569,7 @@ function dPass(){
   const per=D.map(d=>S.sessions.filter(s=>s.date===d).reduce((a,s)=>a+s.ex.reduce((q,e)=>q+((NM[e.id]||[]).some(m=>M2[m]===bm)?e.sets.filter(t=>t.done).length:0),0),0)),mp=Math.max(6,...per);
   const w1=per.slice(21).reduce((a,b)=>a+b,0),w0=per.slice(0,21).reduce((a,b)=>a+b,0)/3,[A,B]=loadSeries(56),hi=Math.max(4,...A,...B),has=doneSessions().length;
   const ws=pd(curWS()),d0=dow(new Date()),n=weekN(curWS());
-  const rows=DN.map((x,i)=>{const p=dayByDow(i);if(!p)return'';const d=ds(addDays(ws,i)),fin=passDone(p,d);return`<div class="row ${fin?'on':''}">${i<=d0?chk('quick',fin,'Checka av '+p.name,`data-id="${p.id}" data-d="${d}"`):`<span class="wd">${x}</span>`}<button class="t" data-act="openDay" data-id="${p.id}"><b>${esc(p.name)}</b><small>${fin?'Klart':i<d0?'Missat':i===d0?'Idag':DLC[i]}</small></button><button class="pl" data-act="mvSheet" data-id="${p.id}" aria-label="Flytta ${esc(p.name)}">${I.lr}</button></div>`}).join('');
+  const rows=DN.map((x,i)=>{const p=dayByDow(i);if(!p){const sk=PROGRAM.find(y=>y.dow===i&&mvOf(y.id)==='skip');return sk?`<div class="row"><span class="wd">${x}</span><button class="t" data-act="openDay" data-id="${sk.id}"><b>${esc(sk.name)}</b><small>Hoppade över</small></button><button class="pl" data-act="mvSheet" data-id="${sk.id}" aria-label="Flytta ${esc(sk.name)}">${I.lr}</button></div>`:''}const d=ds(addDays(ws,i)),fin=passDone(p,d);return`<div class="row ${fin?'on':''}">${i<=d0?chk('quick',fin,'Checka av '+p.name,`data-id="${p.id}" data-d="${d}"`):`<span class="wd">${x}</span>`}<button class="t" data-act="openDay" data-id="${p.id}"><b>${esc(p.name)}</b><small>${fin?'Klart':i<d0?'Missat':i===d0?'Idag':DLC[i]}</small></button><button class="pl" data-act="mvSheet" data-id="${p.id}" aria-label="Flytta ${esc(p.name)}">${I.lr}</button></div>`}).join('');
   const hist=doneSessions().sort((a,b)=>b.start-a.start).slice(0,14),G=[0,0,0];
   S.sessions.filter(s=>s.date>=D[0]).forEach(s=>s.ex.forEach(e=>{const k=e.sets.filter(t=>t.done).length,m=(NM[e.id]||[])[0];if(k&&m)G[M2[m]===3?2:M2[m]>4?1:0]+=k}));
   return`<header class="hdr r"><h1 class="ttl">Träning</h1><button class="btn g sm" data-act="stats">${I.chart} Styrka</button></header><div class="bn bn-pass">
@@ -2655,7 +2648,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.classList.contains(
   if(t.id==='enR'){const b=$('#ene .blb');b.style.setProperty('--e',t.value);$('#ene p').textContent=ENL[t.value];t.setAttribute('aria-valuetext',ENL[t.value])}
   if(t.id==='tmS'||t.id==='tmL'){tmS=+$('#tmS').value;tmL=+$('#tmL').value;$('#tmA').textContent=durT(tmS);$('#tmB').textContent=['Ingen','Lätt','Lagom','Hård'][tmL];const v=tomorrow();$('#tmV').textContent=v;$('#tom .tmo').style.setProperty('--v',v)}});
 document.addEventListener('change',e=>{if(e.target.id!=='enR')return;const td=today();S.sleep[td]={...S.sleep[td],energy:+e.target.value};save();vibe(10);deskTitle()});
-const deskTitle=()=>{const t=app.querySelector('.dh h1');if(t&&HEAD[view]){const s=t.querySelector('small');t.innerHTML=vecRad(...HEAD[view]());t.prepend(s)}};
+const deskTitle=()=>{const t=app.querySelector('.dh h1');if(t&&HEAD[view])t.innerHTML=vecRad(...HEAD[view]())};
 
 /* ---- Plan ---- */
 const goalWeeks=()=>{const g=S.goal,a=pd(weekStart(pd(g.startDate||today()))),b=weekStart(pd(g.date)),o=[];for(let d=a;ds(d)<=b&&o.length<80;d=addDays(d,7))o.push(ds(d));return o};
@@ -2691,6 +2684,8 @@ function vKal(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const d=b.dataset,td=today(),ok=()=>{save();keepScroll()};
   switch(d.act){
+    case'more':{openSheet(`<h2>Mer</h2><div class="mre">${[...NAV.filter(x=>x[3]==='d'),['vecka','Timvy',I.clock]].map(([k,l,ic])=>`<button class="${view===k?'on':''}" data-act="moreGo" data-v="${k}">${ic}${l}</button>`).join('')}<button data-act="settings">${I.gear}Inställningar</button></div>`);break}
+    case'moreGo':closeSheet();go(d.v,1);break;
     case'trK':trK=d.v;vibe(5);keepScroll();break;
     case'trN':trN=+d.v;vibe(5);keepScroll();break;
     case'bodyD2':bodyD=+d.v;vibe(5);keepScroll();break;
@@ -2712,7 +2707,7 @@ document.addEventListener('click',e=>{
 let sgK={};
 function playSegs(){app.querySelectorAll('.sgs').forEach(s=>{const id=s.firstElementChild.dataset.act,k=+s.style.getPropertyValue('--k'),o=sgK[id];if(!reduced&&o!=null&&o!==k)s.animate([{'--k':o},{'--k':k}],{duration:300,easing:EZ});sgK[id]=k})}
 
-const VFN={check:vCheck,plan:vPlan,kal:vKal,ovn:vOvn,idag:()=>isDesk.matches?dIdag():vIdag(),vecka:vVecka,pass:()=>isDesk.matches&&!openDay&&!openSess?dPass():vPass(),progress:vProgress,kropp:vKropp,mal:vMal,mat:vMat};
+const VFN={check:vCheck,plan:vPlan,kal:vKal,ovn:vOvn,idag:dIdag,vecka:vVecka,pass:vPass,progress:vProgress,kropp:vKropp,mal:vMal,mat:vMat};
 const EZ='cubic-bezier(.2,.8,.2,1)';
 let lastV='';
 const snapUI=()=>({b:[...app.querySelectorAll('.pbar i')].map(e=>e.style.width),o:new Map([...app.querySelectorAll('.o')].map(e=>[e.dataset.act+(e.dataset.id||'')+(e.dataset.d||''),e.getAttribute('aria-pressed')]))});
@@ -2748,18 +2743,18 @@ function go(v,dir=0){
   scrollTo(0,0);render({anim:true,dir});
 }
 function openDayView(id){view='pass';openDay=id;openSess=null;history.replaceState(null,'','#pass');scrollTo(0,0);render({anim:true,dir:1})}
-const NAV=[['idag','Idag',I.home],['vecka','Vecka',I.cal,'m'],['pass','Träning',I.dumb],['check','Check-in',I.drop,'d'],['mat','Mat',I.bowl],['kropp','Kropp',I.body],['plan','Plan',I.pulse,'d'],['kal','Kalender',I.cal,'d'],['mal','Mål',I.target,'d']];
+const NAV=[['idag','Idag',I.home],['pass','Träning',I.dumb],['check','Check-in',I.drop],['mat','Mat',I.bowl],['kropp','Kropp',I.body,'d'],['plan','Plan',I.pulse,'d'],['kal','Kalender',I.cal,'d'],['mal','Mål',I.target,'d'],['more','Mer',I.more,'m']];
 const navEl=$('#nav');
-navEl.innerHTML='<strong><svg viewBox="80 140 352 240" aria-hidden="true"><path d="M88 266h72l40-112 70 214 48-140 20 38h86" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulsform</strong>'+NAV.map(([k,l,ic,c])=>`<button class="${c||''}" data-act="nav" data-v="${k}">${ic}<span>${l}</span></button>`).join('');
+navEl.innerHTML='<strong><svg viewBox="80 140 352 240" aria-hidden="true"><path d="M88 266h72l40-112 70 214 48-140 20 38h86" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></svg>Pulsform</strong>'+NAV.map(([k,l,ic,c])=>`<button class="${c||''}" data-act="${k==='more'?'more':'nav'}" data-v="${k}">${ic}<span>${l}</span></button>`).join('');
 const navDragT=0;
 function syncNav(){
   requestAnimationFrame(moveDrop);
-  navEl.querySelectorAll('button').forEach(b=>{const a=b.dataset.v===(view==='progress'?'pass':view==='vecka'&&isDesk.matches?'kal':!isDesk.matches&&['check','plan','kal','mal'].includes(view)?'idag':view==='ovn'?(prevView==='ovn'?'kropp':prevView):view);b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+  let cur=view==='progress'?'pass':view==='vecka'?'kal':view==='ovn'?(prevView==='ovn'?'kropp':prevView):view;if(!isDesk.matches&&['kropp','plan','kal','mal'].includes(cur))cur='more';
+  navEl.querySelectorAll('button').forEach(b=>{const a=b.dataset.v===cur;b.classList.toggle('on',a);if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 
 /* Liquid Glass på dator: droppen i menyn, ljus som följer musen */
 const dropEl=document.createElement('span');dropEl.className='drop';dropEl.setAttribute('aria-hidden','true');
 function moveDrop(){
-  if(!isDesk.matches){dropEl.remove();return}
   if(!dropEl.isConnected)navEl.prepend(dropEl);
   const on=navEl.querySelector('button.on');dropEl.style.opacity=on?1:0;if(on){dropEl.style.width=on.offsetWidth+'px';dropEl.style.transform=`translateX(${on.offsetLeft}px)`}
 }
@@ -2934,7 +2929,7 @@ function settingsSheet(){
     <div class="fg"><label class="fd w">Project URL<input id="sb_url" inputmode="url" autocomplete="off" autocapitalize="off" placeholder="https://xxxx.supabase.co"></label><label class="fd w">Publishable/anon key<input id="sb_key" autocomplete="off" autocapitalize="off" placeholder="eyJ… eller sb_publishable_…"></label></div>
     <button class="btn g full" style="margin-top:10px" data-act="sbCfg">Spara</button>`
    :!a?`<div class="fg"><label class="fd w">E-post<input id="sb_email" type="email" autocomplete="username" autocapitalize="off"></label><label class="fd w">Lösenord<input id="sb_pw" type="password" autocomplete="current-password"></label></div>
-    <div class="btns" style="margin-top:10px"><button class="btn l" data-act="sbIn">Logga in</button><button class="btn g" data-act="sbUp">Skapa konto</button></div>
+    <div class="btns" style="margin-top:10px"><button class="btn l" data-act="sbIn">Logga in</button><button class="btn g" data-act="sbUp">Skapa konto</button></div><p id="sbMsg" role="alert"></p>
     <button class="btn g sm full" style="margin-top:8px" data-act="sbForget">Byt Supabase-projekt</button>`
    :`<p class="note" id="syncInfo">${syncText()}</p><div class="btns" style="margin-top:10px"><button class="btn g sm" data-act="sbNow">${I.cloud} Synka nu</button><button class="btn g sm" data-act="sbOut">Logga ut</button></div>`;
   openSheet(`<h2>Inställningar</h2>
@@ -3026,8 +3021,8 @@ document.addEventListener('click',e=>{
     case'saveSettings':{const st=S.settings;st.name=$('#s_name').value.trim();['height','weight','water'].forEach(k=>{const v=num($('#s_'+k).value);if(v!=null&&v>0)st[k]=v});save();closeSheet();render({anim:true});toast('Sparat');break}
     case'sbCfg':{const url=$('#sb_url').value.trim(),key=$('#sb_key').value.trim();if(!/^https:\/\/.+/.test(url)||key.length<20){toast('Kontrollera adress och nyckel');break}localStorage.setItem('pulsform.supa',JSON.stringify({url,key}));settingsSheet();break}
     case'sbForget':localStorage.removeItem('pulsform.supa');settingsSheet();break;
-    case'sbIn':sbAuth('in');break;
-    case'sbUp':sbAuth('up');break;
+    case'sbIn':sbAuth('in',b);break;
+    case'sbUp':sbAuth('up',b);break;
     case'sbNow':syncState='';syncUI();pull();break;
     case'sbOut':setAuth(null);syncState='';lastSync=0;settingsSheet();toast('Utloggad. Datan finns kvar på enheten.');break;
     case'export':{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='pulsform-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
