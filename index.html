@@ -1057,7 +1057,7 @@ main{padding-top:12px;padding-bottom:82px}nav{bottom:12px}.hdr{margin-bottom:8px
 .bn{height:calc(100dvh - 162px);min-height:500px;gap:10px}.bt{gap:6px;padding:10px 14px}.bt-h{min-height:28px}
 .ps .mute{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.big2{font-size:28px}.rgw b{font-size:40px}
 .pw>div{padding:6px 10px;gap:2px}.pw small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.blb{width:70px;height:70px}.sus>div>button:first-child{min-height:84px}.sus svg{height:34px}.gdl div{padding:8px 12px}.bt .hw-b{min-height:38px}.sld input{height:24px}
+.blb{width:70px;height:70px}.nt>div{gap:6px}.nt p b{font-size:18px}.nt .btn{min-height:38px}.sus>div>button:first-child{min-height:84px}.sus svg{height:34px}.gdl div{padding:8px 12px}.bt .hw-b{min-height:38px}.sld input{height:24px}
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -1833,7 +1833,7 @@ function vIdag(){
     <div class="r" style="--i:3" id="wkb">${weekBars()}</div>
     <div class="wkn r" style="--i:3"><span>${wn} av ${WG} pass</span><span>${left>0?`${left} kvar den här veckan`:'Veckan är klar'}</span></div>
     <div class="r" style="--i:4">${day?chkBtn(day)+(done?'':`<button class="lnk" data-act="openDay" data-id="${day.id}">${inProg?'Fortsätt passet':'Öppna passet'}</button>`):`<button class="btn g full" data-act="pickPass">Jag tränade ändå</button>`}</div>
-    <div class="hw r" style="--i:5"><button class="hw-t" data-act="waterSheet" aria-label="Vatten ${lit(f.water)} av ${fN(st.water/1000,1)} liter. Öppna loggen"><span>Vatten</span><b><span id="hwN">${lit(f.water)}</span><small> av ${fN(st.water/1000,1)} l</small></b></button><button class="hw-b" data-act="hWater" data-n="250">+2,5 dl</button><button class="hw-b" data-act="hWater" data-n="500">+5 dl</button><div class="pbar"><i id="hwB" style="width:${Math.min(100,pw)}%"></i></div></div>
+    <div class="hw r" style="--i:5"><button class="hw-t" data-act="waterSheet" aria-label="Vatten ${lit(f.water)} av ${fN(st.water/1000,1)} liter. Öppna loggen"><span>Vatten</span><b><span id="hwN">${lit(f.water)}</span><small> av ${fN(st.water/1000,1)} l</small></b></button><button class="hw-b" data-act="hWater" data-n="250">+250 ml</button><button class="hw-b" data-act="hWater" data-n="500">+500 ml</button><div class="pbar"><i id="hwB" style="width:${Math.min(100,pw)}%"></i></div></div>
     <div class="h-n r" style="--i:5">${s('waterSheet','7 dagar','Logga bakåt')}${s('sleepSheet',durT(slept(td)),'Sömn')}${s('measure',lastW?f1(lastW.weight)+' kg':'–','Vikt')}</div>
     ${hint?`<button class="card hint r" style="--i:5" data-act="${hint.do}" data-id="${esc(hint.id)}" data-n="${esc(hint.id)}" data-kind="${esc(hint.id)}" data-v="${esc(hint.v||'pass')}">${hint.ic}<span><b>${esc(hint.h.replace(/\.$/,''))}</b><small>${esc(hint.a)}</small></span>${I.chev}</button>`:''}
    </section>
@@ -1874,9 +1874,9 @@ function logSheet(from){
   const row=(id,name,on,sub)=>`<div class="row ${on?'on':''}">${chk('logPass',on,'Checka av '+name,`data-id="${esc(id)}" data-d="${logD}"`)}<button class="t" data-act="logPass" data-id="${esc(id)}" data-d="${logD}"><b>${esc(name)}</b><small>${esc(sub)}</small></button></div>`;
   openSheet(`<h2>Logga</h2>
   <div class="strip lgs" style="--k:${k}">${D7.map(d=>{const g=Math.min(1,waterOf(d)/goal),ps=S.sessions.some(s=>s.end&&s.date===d);return`<button data-act="logD" data-d="${d}" aria-pressed="${d===logD}" aria-label="${DLC[dow(pd(d))]} ${fdate(d)}, ${lit(waterOf(d))} liter${ps?', tränat':''}" class="${ps?'has':''}">${d===td?'idag':DN[dow(pd(d))].toLowerCase()}<b style="--g:${g*100}%">${pd(d).getDate()}</b><i></i></button>`}).join('')}</div>
-  <div class="between lgw"><div><span class="lab">Vatten</span><p class="num">${lit(w)}<span class="unit">av ${fN(goal/1000,1)} liter</span></p></div><button class="ib" data-act="nWater" data-n="-250" aria-label="Ta bort 2,5 deciliter" ${w?'':'disabled'}>${I.minus}</button></div>
+  <div class="between lgw"><div><span class="lab">Vatten</span><p class="num">${lit(w)}<span class="unit">av ${fN(goal/1000,1)} liter</span></p></div><button class="ib" data-act="nWater" data-n="-250" aria-label="Ta bort 250 milliliter" ${w?'':'disabled'}>${I.minus}</button></div>
   <div class="pbar"><i style="width:${Math.min(100,w/goal*100)}%"></i></div>
-  <div class="btns" style="margin-top:16px"><button class="btn" data-act="nWater" data-n="250">+2,5 dl</button><button class="btn" data-act="nWater" data-n="500">+5 dl</button></div>
+  <div class="btns" style="margin-top:16px"><button class="btn" data-act="nWater" data-n="250">+250 ml</button><button class="btn" data-act="nWater" data-n="500">+500 ml</button></div>
   <div class="lab" style="margin-top:26px">Träning</div>
   ${p?row(p.id,p.name,passDone(p,logD),passDone(p,logD)?'Klart':p.desc):''}${extra.map(s=>row(s.dayId,(dayById(s.dayId)||{name:'Ett annat pass'}).name,true,'Klart')).join('')}
   ${p||extra.length?'':`<button class="btn g full" style="margin-top:10px" data-act="logPass" data-id="x${uid()}" data-d="${logD}">${logD===td?'Jag tränade idag':'Jag tränade den dagen'}</button>`}`);
@@ -1954,7 +1954,7 @@ function justNow(c){
   if(ms&&!inProg){const free=!todayDay;add(h<11?86:80,{ic:I.cal,h:`Du missade ${ms.p.name} ${ms.d===d0-1?'igår':'i '+DL[ms.d]+'s'}.`,p:free?'Idag är en vilodag, så du kan köra det idag i stället.':'Flytta det till en ledig dag eller hoppa över det.',a:'Flytta passet',s:free?'Till idag eller en annan dag':'Välj en ledig dag',do:'mvSheet',id:ms.p.id})}
   if(ci&&!ci.done&&!wiToday&&ci.vals.length<3&&h<13)add(h<11?90:60,{ic:I.scale,h:'Väg dig i morse.',p:`${ci.vals.length} av 3 morgnar den här veckan. Snittet styr hur mycket du ska äta.`,a:'Logga vikten',s:'',do:'measure'});
   if(ci&&!ci.done&&ci.vals.length>=3)add(66,{ic:I.target,h:'Dags för veckoavstämning.',p:'Du har vägt dig tre morgnar. ',a:'Se om du ska äta mer eller mindre',s:'',do:'nav',v:'kropp'});
-  if(pw<60&&h>=12)add(h>=16?62:52,{ic:I.drop,h:'Drick lite mer vatten.',p:`${fN(f.water/1000,1)} av ${fN(st.water/1000,1)} liter hittills idag.`,a:'Lägg till 5 dl',s:'Vatten',do:'water',id:'500'});
+  if(pw<60&&h>=12)add(h>=16?62:52,{ic:I.drop,h:'Drick lite mer vatten.',p:`${fN(f.water/1000,1)} av ${fN(st.water/1000,1)} liter hittills idag.`,a:'Lägg till 500 ml',s:'Vatten',do:'water',id:'500'});
   if(photoDue()&&lastPhotoDate())add(50,{ic:I.cam,h:'Dags för nya bilder.',p:'Fyra veckor sedan sist. Ta samma vinklar som förra gången.',a:'Ta bilder',s:'Framifrån, sidan och bakifrån',do:'photoSet',id:'prog'});
   if(!S.goal&&!todayDay)add(35,{ic:I.target,h:'Sätt ditt sommarmål.',p:'Se ungefär hur mycket du ska äta och följ upp vikten varje vecka.',a:'Kom igång',s:'Mål',do:'nav',v:'mal'});
   if(h>=18){const tD=addDays(now,1),tm=dayByDow(dow(tD),weekStart(tD));if(tm)add(62,{ic:I.moon,h:`Imorgon: ${tm.name}.`,p:'Ät ordentligt och sov gott i natt.',a:'Se passet',s:`${tm.ex.length} övningar, ${totalSets(tm)} set`,do:'openDay',id:tm.id})}
@@ -2304,15 +2304,15 @@ function prSheet(){
 /* ---- Mat: måltidsförslag, sök, senaste och favoriter ---- */
 // [id, typ, namn, minuter, händer (protein kolhydrater fett grönsaker), ingredienser, steg, taggar]
 const MRAW=[
- ['grot','f','Havregrynsgröt med banan',8,'1210','1 dl havregryn|2,5 dl mjölk|1 banan|1 msk jordnötssmör','Koka havregryn och mjölk i 3–4 minuter. Rör om ibland.|Toppa med skivad banan och jordnötssmör.',''],
+ ['grot','f','Havregrynsgröt med banan',8,'1210','100 ml havregryn|250 ml mjölk|1 banan|1 msk jordnötssmör','Koka havregryn och mjölk i 3–4 minuter. Rör om ibland.|Toppa med skivad banan och jordnötssmör.',''],
  ['aggrora','f','Äggröra på rostat bröd',10,'1211','3 ägg|2 skivor fullkornsbröd|1 tsk smör|1 tomat eller en näve spenat','Vispa äggen med en skvätt mjölk, salt och peppar.|Rör långsamt i en het panna med smöret tills äggen stelnat.|Rosta brödet och lägg äggröran ovanpå. Servera med tomat eller spenat.',''],
- ['kvargbar','f','Kvarg med bär och müsli',3,'1200','2 dl kvarg|1 dl bär, färska eller frysta|1 dl müsli','Lägg kvargen i en skål.|Toppa med bär och müsli.',''],
- ['overnight','f','Overnight oats',5,'1210','1 dl havregryn|1 dl kvarg|1 dl mjölk|1 msk chiafrön|1 dl bär','Rör ihop havregryn, kvarg, mjölk och chiafrön i en burk.|Ställ i kylen över natten.|Toppa med bär på morgonen.',''],
+ ['kvargbar','f','Kvarg med bär och müsli',3,'1200','200 ml kvarg|100 ml bär, färska eller frysta|100 ml müsli','Lägg kvargen i en skål.|Toppa med bär och müsli.',''],
+ ['overnight','f','Overnight oats',5,'1210','100 ml havregryn|100 ml kvarg|100 ml mjölk|1 msk chiafrön|100 ml bär','Rör ihop havregryn, kvarg, mjölk och chiafrön i en burk.|Ställ i kylen över natten.|Toppa med bär på morgonen.',''],
  ['omelett','f','Omelett med skinka och ost',10,'2111','3 ägg|3 skivor skinka|1 näve riven ost|½ paprika|1 skiva bröd','Vispa äggen och häll i en het panna med lite smör.|Strö över skinka, ost och paprika när äggen börjar stelna.|Vik ihop och servera med brödet.',''],
- ['yoghurt','f','Yoghurt med honung och valnötter',3,'1110','2 dl grekisk eller turkisk yoghurt|1 banan eller 1 dl bär|1 tsk honung|1 liten näve valnötter','Lägg yoghurten i en skål.|Toppa med frukt, honung och nötter.',''],
- ['smorgas','f','Smörgåsar och ett glas mjölk',5,'1211','2 skivor fullkornsbröd|2 skivor ost|3 skivor kalkon eller skinka|Gurka och paprika|2 dl mjölk','Bred smörgåsarna och lägg på ost, kalkon och grönsaker.|Drick ett glas mjölk till.',''],
- ['pannkaka','f','Bananpannkakor',15,'1200','2 ägg|1 banan|1 dl havregryn|1 dl kvarg eller keso att toppa med|Bär','Mosa eller mixa ägg, banan och havregryn till en smet.|Stek små pannkakor i lite smör, 1–2 minuter per sida.|Servera med kvarg och bär.',''],
- ['smoothie','f','Smoothie med kvarg och bär',5,'2200','2 dl kvarg|1 banan|1 dl frysta bär|½ dl havregryn|2 dl mjölk','Mixa allt slätt.|Späd med mer mjölk om den blir för tjock.','post'],
+ ['yoghurt','f','Yoghurt med honung och valnötter',3,'1110','200 ml grekisk eller turkisk yoghurt|1 banan eller 100 ml bär|1 tsk honung|1 liten näve valnötter','Lägg yoghurten i en skål.|Toppa med frukt, honung och nötter.',''],
+ ['smorgas','f','Smörgåsar och ett glas mjölk',5,'1211','2 skivor fullkornsbröd|2 skivor ost|3 skivor kalkon eller skinka|Gurka och paprika|200 ml mjölk','Bred smörgåsarna och lägg på ost, kalkon och grönsaker.|Drick ett glas mjölk till.',''],
+ ['pannkaka','f','Bananpannkakor',15,'1200','2 ägg|1 banan|100 ml havregryn|100 ml kvarg eller keso att toppa med|Bär','Mosa eller mixa ägg, banan och havregryn till en smet.|Stek små pannkakor i lite smör, 1–2 minuter per sida.|Servera med kvarg och bär.',''],
+ ['smoothie','f','Smoothie med kvarg och bär',5,'2200','200 ml kvarg|1 banan|100 ml frysta bär|50 ml havregryn|200 ml mjölk','Mixa allt slätt.|Späd med mer mjölk om den blir för tjock.','post'],
  ['kycklingris','m','Kyckling, ris och broccoli',25,'2211','Kycklingfilé|Ris|Broccoli|1 msk olja|Salt, peppar och valfri krydda','Koka riset enligt paketet.|Skär kycklingen i bitar och stek i olja tills den är genomstekt. Krydda.|Koka broccolin i 3–4 minuter.','post'],
  ['bolognese','m','Pasta bolognese',30,'2211','Köttfärs|Pasta|1 burk krossade tomater|1 gul lök|1 morot|1 msk olja','Hacka löken och riv moroten. Fräs i oljan.|Lägg i köttfärsen och stek tills den fått färg.|Häll i tomaterna och låt puttra 10–15 minuter. Krydda.|Koka pastan. Det som blir över blir matlåda.','post'],
  ['lax','m','Ugnslax med potatis',30,'2211','Laxfilé|Potatis|Broccoli eller sparris|Citron|Kesella eller gräddfil med dill','Koka potatisen.|Lägg laxen i en ugnsform, salta och pressa över citron. Ugn 200° i ca 15 minuter.|Servera med grönsaker och en klick kesella med dill.',''],
@@ -2327,22 +2327,22 @@ const MRAW=[
  ['fisk','m','Panerad fisk med potatismos',20,'1211','Panerad fisk eller fiskpinnar|Potatismos|Ärtor|Remouladsås eller citron','Tillaga fisken i ugnen enligt paketet.|Gör potatismoset och koka ärtorna.',''],
  ['pastasallad','m','Pastasallad med kyckling',20,'2112','Kyckling|Pasta|Sallad, tomat, gurka och paprika|Fetaost|Dressing','Koka pastan och låt den svalna.|Blanda med kyckling, grönsaker och fetaost.|Ringla över dressing. Bra som matlåda.',''],
  ['gryta','m','Kycklinggryta med ris',30,'2211','Kyckling|Lätt crème fraiche|1 paprika|1 gul lök|Curry eller paprikapulver|Ris','Koka riset.|Stek kyckling och lök och lägg i paprikan.|Rör i crème fraiche och krydda. Låt puttra i 10 minuter.',''],
- ['keso','s','Keso med frukt',2,'1100','2 dl keso|1 frukt eller 1 dl ananas','Lägg keson i en skål och toppa med frukten.','kvall'],
- ['kvargbanan','s','Kvarg och banan',2,'1100','2 dl kvarg, gärna vanilj|1 banan','Ät kvargen med skivad banan.','post kvall'],
- ['ostmacka','s','Ostmacka och ett glas mjölk',3,'1110','1–2 skivor bröd|Ost och gärna skinka|2 dl mjölk','Bred mackan.|Drick mjölken till.','post pre'],
+ ['keso','s','Keso med frukt',2,'1100','200 ml keso|1 frukt eller 100 ml ananas','Lägg keson i en skål och toppa med frukten.','kvall'],
+ ['kvargbanan','s','Kvarg och banan',2,'1100','200 ml kvarg, gärna vanilj|1 banan','Ät kvargen med skivad banan.','post kvall'],
+ ['ostmacka','s','Ostmacka och ett glas mjölk',3,'1110','1–2 skivor bröd|Ost och gärna skinka|200 ml mjölk','Bred mackan.|Drick mjölken till.','post pre'],
  ['aggknacke','s','Kokta ägg och knäckebröd',12,'1110','2–3 ägg|2 knäckebröd|Kaviar eller smör','Koka äggen i 8–10 minuter.|Skiva och lägg på knäckebröden.',''],
- ['yoghurtmusli','s','Yoghurt med müsli',2,'1100','2 dl yoghurt eller filmjölk|1 dl müsli|Bär om du har','Häll upp och toppa med müsli och bär.','kvall'],
+ ['yoghurtmusli','s','Yoghurt med müsli',2,'1100','200 ml yoghurt eller filmjölk|100 ml müsli|Bär om du har','Häll upp och toppa med müsli och bär.','kvall'],
  ['bananjns','s','Banan och jordnötssmör',1,'0110','1 banan|1 msk jordnötssmör','Bred eller doppa bananen i jordnötssmöret.','pre'],
- ['chokladmjolk','s','Chokladmjölk och en banan',2,'1200','3 dl mjölk|1–2 msk chokladpulver|1 banan','Rör ner chokladpulvret i mjölken.|Ät bananen till.','post'],
+ ['chokladmjolk','s','Chokladmjölk och en banan',2,'1200','300 ml mjölk|1–2 msk chokladpulver|1 banan','Rör ner chokladpulvret i mjölken.|Ät bananen till.','post'],
  ['kalkonwrap','s','Wrap med kalkon och ost',5,'1111','1 tortillabröd|Kalkon|Ost|Sallad och gurka','Fyll tortillan och rulla ihop.',''],
  ['tonfiskrora','s','Tonfiskröra på knäckebröd',5,'1101','½ burk tonfisk|1 msk kesella eller lätt majonnäs|Rödlök och gurka|2 knäckebröd','Blanda tonfisk, kesella och hackad rödlök.|Bred på knäckebröden och toppa med gurka.',''],
  ['notter','n','Nötter och torkad frukt',0,'0110','1 liten näve nötter|1 liten näve russin eller torkade aprikoser','Bra att ha i väskan.',''],
  ['frukt','n','Frukt',0,'0100','Äpple, päron, apelsin eller banan','Lätt att ta med när du är på språng.','pre'],
  ['hummus','n','Grönsaksstavar med hummus',5,'0011','Morot, gurka och paprika|2–3 msk hummus','Skär grönsakerna i stavar och doppa i hummusen.',''],
- ['popcorn','n','Popcorn',5,'0110','½ dl popcornmajs|1 tsk olja|Salt','Värm olja och majs i en kastrull med lock. Skaka tills det slutar poppa.|Salta.','kvall'],
+ ['popcorn','n','Popcorn',5,'0110','50 ml popcornmajs|1 tsk olja|Salt','Värm olja och majs i en kastrull med lock. Skaka tills det slutar poppa.|Salta.','kvall'],
  ['ostkex','n','Ost och kex',2,'1110','Några bitar ost|Kex eller knäckebröd|Druvor eller äpple','Skär upp och lägg på en tallrik.','kvall'],
  ['choklad','n','Mörk choklad och mandlar',0,'0010','2–3 rutor mörk choklad|1 liten näve mandlar','','kvall'],
- ['drickyoghurt','n','Drickyoghurt',0,'1100','2–3 dl drickyoghurt','Bra när du har bråttom.','post'],
+ ['drickyoghurt','n','Drickyoghurt',0,'1100','200–300 ml drickyoghurt','Bra när du har bråttom.','post'],
  ['riskakor','n','Riskakor med jordnötssmör',2,'0110','2–3 riskakor|1 msk jordnötssmör|Skivad banan','Bred och toppa med banan.','pre']];
 const MEALS=MRAW.map(([id,k,namn,min,p,ing,steg,tags])=>({id,k,namn,min,p:p.split('').map(Number),ing:ing.split('|'),steg:steg?steg.split('|'):[],tags:tags?tags.split(' '):[]}));
 const KAT={f:'Frukost',m:'Lunch och middag',s:'Mellanmål',n:'Snacks'};
@@ -2559,7 +2559,7 @@ function dIdag(){
   ${tile('trend',T[0],`<div class="n-r">${segs('trK',Object.keys(TR).map(k=>[k,TR[k][0]]),trK)}${segs('trN',[[7,'7 d'],[30,'30 d'],[90,'90 d']],trN)}</div>`,ok.length>1?`<p class="stt"><b>${cnt(avg(ok),T[3])}</b> ${T[2]} i snitt. ${ok.length} av ${trN} dagar är loggade.</p><div class="pl2">${lines([{v:V,fill:1}],lo-pd0,hi+pd0)}<span class="yx"><i>${fN(hi,T[3])}</i><i>${fN(lo,T[3])}</i></span></div><div class="xx"><span>${fdate(D[0])}</span><span>${fdate(D[trN>>1])}</span><span>Idag</span></div>`:empt('Kurvan syns när du har loggat två dagar.'),'',3)}
   ${tile('sleep','Sömn',sm?`<span class="lab">${durT(Math.round(sm))} i snitt</span>`:'',`<div class="br" role="img" aria-label="Sömn 14 nätter">${n14.map((d,i)=>{const v=slept(d);return`<div class="${v?'':'z'} ${d===td?'n':''}"><i style="height:${v?Math.min(100,v/6):3}%;animation-delay:${i*25}ms"></i><span>${DN[dow(pd(d))][0]}</span></div>`}).join('')}</div>${sl?'':`<button class="btn g full" data-act="nav" data-v="check">Fyll i natten</button>`}`,'',4)}
   ${tile('todo','Att göra',`<button class="pl" data-act="habEdit" aria-label="Ny vana">${I.plus}</button>`,`<div class="scr">${nm?`<div class="card list">${slotRow(nm)}</div>`:''}${todoCard(td)}</div>`,'',5)}
-  ${tile('water','Vatten','',`<button class="wr2" data-act="waterSheet" aria-label="Vatten ${lit(w)} av ${lit(st.water)} liter. Öppna loggen">${ring(w/st.water,'var(--or)',120,9)}<span><b id="hwN">${lit(w)}</b><small>av ${fN(st.water/1000,1)} liter</small></span></button><div class="btns"><button class="hw-b" data-act="hWater" data-n="250">+2,5 dl</button><button class="hw-b" data-act="hWater" data-n="500">+5 dl</button></div>`,'wh',5)}
+  ${tile('water','Vatten','',`<button class="wr2" data-act="waterSheet" aria-label="Vatten ${lit(w)} av ${lit(st.water)} liter. Öppna loggen">${ring(w/st.water,'var(--or)',120,9)}<span><b id="hwN">${lit(w)}</b><small>av ${fN(st.water/1000,1)} liter</small></span></button><div class="btns"><button class="hw-b" data-act="hWater" data-n="250">+250 ml</button><button class="hw-b" data-act="hWater" data-n="500">+500 ml</button></div>`,'wh',5)}
   </div>`;
 }
 
@@ -2596,7 +2596,7 @@ const ENL=['','Slut','Trött','Okej','Bra','Toppen'];
 const protOK=()=>eatSum()[0]>=dayNeed(isTrainDay()).p;
 const dayGoals=()=>[waterOf(today())>=S.settings.water,slept(today())>=420,protOK()];
 /* Koffein: halveras på ungefär fem timmar och tar 45 minuter att nå toppen */
-const CAF=[['Kaffe',95],['Energi&shy;dryck',160],['Te',45]];
+const CAF=[['Kaffe',95],['Energi',160],['Te',45]];
 const cafAt=m=>{const td=today(),y=ds(addDays(new Date(),-1)),one=(l,o)=>(l||[]).reduce((a,x)=>{const h=(m+o-x.t)/60;return h<=0?a:a+x.mg*Math.min(1,h/.75)*Math.pow(.5,Math.max(0,h-.75)/5)},0);return one(S.caf[td],0)+one(S.caf[y],1440)};
 let ciBed=null,tmS=null,tmL=null;
 const bedGoal=()=>{const s=S.sleep[today()];return s&&s.bed?hm(s.bed):hm('22:30')};
@@ -2629,7 +2629,7 @@ const lvY=p=>(1-clamp(p,0,1));
 function vCheck(){
   const td=today(),w=waterOf(td),g=S.settings.water,N=dayNeed(isTrainDay()),[p]=eatSum(),en=(S.sleep[td]||{}).energy,SU=[{id:'cr',name:'Kreatin',sub:gS(S.settings.crDose)+' g'},...S.supp],x=S.meals.eaten.some(e=>e.x&&e.d===td);
   return hdrV('Check-in')+`<div class="bn bn-check">
-  ${tile('wat','Vatten','',`<div class="gls"><div><p class="big2"><span id="hwN">${lit(w)}</span><i>l</i></p><p class="mute">av ${fN(g/1000,1)} liter</p></div><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="cg"><path d="M22 14h76l-9 118a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z"/></clipPath></defs><g clip-path="url(#cg)"><g class="lvl2" data-lv="w" data-p="${w/g}" style="transform:translateY(${(lvY(w/g)*118).toFixed(1)}px)"><path class="wv" d="M-60 20q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0v140H-60z"/></g></g><path class="ol" d="M20 12h80l-9.500 121a9 9 0 0 1-9 8H38.500a9 9 0 0 1-9-8z"/><path class="gl" d="M31 26l6 86"/></svg></div><div class="btns3"><button class="ib" data-act="ciWater" data-n="-250" aria-label="Ta bort 2,5 deciliter" ${w?'':'disabled'}>${I.minus}</button><button class="hw-b" data-act="ciWater" data-n="250">+2,5 dl</button><button class="hw-b" data-act="ciWater" data-n="500">+5 dl</button></div>`,'',1)}
+  ${tile('wat','Vatten','',`<div class="gls"><div><p class="big2"><span id="hwN">${lit(w)}</span><i>l</i></p><p class="mute">av ${fN(g/1000,1)} liter</p></div><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="cg"><path d="M22 14h76l-9 118a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z"/></clipPath></defs><g clip-path="url(#cg)"><g class="lvl2" data-lv="w" data-p="${w/g}" style="transform:translateY(${(lvY(w/g)*118).toFixed(1)}px)"><path class="wv" d="M-60 20q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0v140H-60z"/></g></g><path class="ol" d="M20 12h80l-9.500 121a9 9 0 0 1-9 8H38.500a9 9 0 0 1-9-8z"/><path class="gl" d="M31 26l6 86"/></svg></div><div class="btns3"><button class="ib" data-act="ciWater" data-n="-250" aria-label="Ta bort 250 milliliter" ${w?'':'disabled'}>${I.minus}</button><button class="hw-b" data-act="ciWater" data-n="250">+250 ml</button><button class="hw-b" data-act="ciWater" data-n="500">+500 ml</button></div>`,'',1)}
   ${tile('nig','Natten','<span class="lab">Dra i ändarna</span>',`<div id="nig">${nightBody()}</div>`,'',2)}
   ${tile('ene','Energi','',`<div id="ene">${enBody(en)}</div>`,'',3)}
   ${tile('sup','Tillskott',`<button class="pl" data-act="suppNew" aria-label="Lägg till tillskott">${I.plus}</button>`,`<div class="sus">${SU.map((s,i)=>`<div class="${suppOn(s.id)?'on':''}"><button data-act="supp" data-id="${s.id}" aria-pressed="${suppOn(s.id)}"><svg viewBox="0 0 100 84" aria-hidden="true">${capsule(i)}</svg><b>${esc(s.name)}</b><small>${suppOn(s.id)?'Tagen':esc(s.sub||'Inte tagen')}</small><i>${I.check}</i></button>${s.id==='cr'?'':`<button class="sx" data-act="suppDel" data-id="${s.id}" aria-label="Ta bort ${esc(s.name)}">${I.x}</button>`}</div>`).join('')}</div>`,'wh',4)}
@@ -2702,7 +2702,7 @@ document.addEventListener('click',e=>{
     case'suppDel':if(b.dataset.confirm){S.supp=S.supp.filter(x=>x.id!==d.id);ok()}else{b.dataset.confirm=1;b.classList.add('sure');toast('Tryck igen för att ta bort')}break;
     case'prot':S.meals.eaten.push({id:null,slot:null,d:td,t:Date.now(),p:+d.n,c:0,x:1});vibe(12);ok();break;
     case'protUndo':{const E=S.meals.eaten;for(let i=E.length-1;i>=0;i--)if(E[i].x&&E[i].d===td){E.splice(i,1);break}ok();break}
-    case'caf':{const c=CAF[+d.v];(S.caf[td]||(S.caf[td]=[])).push({t:nowMin(),mg:c[1]});Object.keys(S.caf).forEach(k=>{if(k<ds(addDays(new Date(),-90)))delete S.caf[k]});vibe(10);ok();toast(`${c[0].replace('&shy;','')}, ungefär ${c[1]} mg`);break}
+    case'caf':{const c=CAF[+d.v];(S.caf[td]||(S.caf[td]=[])).push({t:nowMin(),mg:c[1]});Object.keys(S.caf).forEach(k=>{if(k<ds(addDays(new Date(),-90)))delete S.caf[k]});vibe(10);ok();toast(`${c[0].replace('Energi','Energidryck')}, ungefär ${c[1]} mg`);break}
     case'cafUndo':(S.caf[td]||[]).pop();ok();break;
     case'calD':calD=d.d;vibe(5);keepScroll();break;
     case'calM':calM=new Date(calM.getFullYear(),calM.getMonth()+ +d.n,1);calD=ds(calM).slice(0,7)===td.slice(0,7)?td:ds(calM);keepScroll();break;
