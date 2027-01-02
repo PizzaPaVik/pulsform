@@ -1,4 +1,4 @@
-const CACHE = 'pulsform-v20';
+const CACHE = 'pulsform-v21';
 const FILES = ['./', './index.html', './manifest.json', './schema.json', './pulsform.svg', './pulsform-180.png', './pulsform-192.png', './pulsform-512.png',
   ...['kropp', 'kropp-s', 'mane', 'mat', 'sjo', 'sjo-m', 'glas-full', 'glas-tom', ...[0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap(i => ['m' + i, 'm' + i + '-s'])].map(n => './bilder/' + n + '.webp')];
 
