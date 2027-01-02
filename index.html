@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Pulsform</title>
 <meta name="description" content="Pulsform – träning, mat, kropp, vecka och mål i en app.">
-<meta name="theme-color" content="#3A3835">
+<meta name="theme-color" content="#141A24">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -405,11 +405,8 @@ main{max-width:600px;padding:calc(20px + var(--st)) 20px calc(112px + var(--sb))
 .fin{background:var(--soft)}
 .tipbox{border:0;border-radius:14px;background:var(--card2)}
 .muscle{display:block;height:auto}
-.muscle path.sil{fill:var(--fig1)}
-.muscle .mu{fill:var(--fig0)}
 button.mub{display:contents}
 .muscle [data-act]{cursor:pointer}
-.muscle .pick{stroke:var(--ink);stroke-width:1.4}
 
 /* Idag */
 .n-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -666,10 +663,8 @@ b,.wr b,.li b,.mrow b,.row b,.hint b{font-weight:700}
 .fd input,.fd select,.fd textarea,.srow input,.ck,.en button{border-radius:14px}
 .ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.66)}
 .sp{border-radius:32px 32px 0 0;padding-inline:22px}
-.muscle path.sil{fill:var(--fig1)}
 .bad i{background:var(--card2);color:var(--mute)}
 .today{gap:20px}
-.pick{stroke:var(--ink)}
 
 /* Meny: bara ikoner på mobilen */
 nav{border-top:0;background:linear-gradient(to top,var(--bg) 62%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none;padding:22px 10px calc(8px + var(--sb))}
@@ -1105,6 +1100,102 @@ nav .drop{left:0;right:auto;top:6px;height:52px;border-radius:26px}
 .mre button:active{transform:scale(.96)}.mre svg{width:24px;height:24px;color:var(--or-t)}.mre .on{background:rgba(255,255,255,.26)}
 #sbMsg:empty{display:none}#sbMsg{margin-top:10px;color:var(--ink);font-size:15px;padding:12px 14px;border-radius:14px;background:rgba(255,92,15,.2)}
 
+
+/* ===== v20: sjön, riktiga muskler, glas som fylls ===== */
+@property --lv{syntax:'<number>';inherits:true;initial-value:0}
+:root{--bg:#141A24;--sheet:rgba(34,43,58,.8);--mute:#C2CAD6;--dim:#9CA7B6;--axis:#C2CAD6;--hdrbg:rgba(20,27,38,.72);--glass2:rgba(38,48,64,.85);
+ --tile:linear-gradient(155deg,rgba(150,176,214,.2),rgba(110,136,176,.09) 48%,rgba(150,176,214,.14))}
+html{background:#141A24}
+body::before{background:linear-gradient(rgba(14,20,30,.34),rgba(14,20,30,.1) 38%,rgba(14,20,30,.42)),url(bilder/sjo.webp) center/cover;filter:brightness(1.5) saturate(1.12)}
+body::after{display:block;opacity:1;z-index:-1;inset:44% -30% auto;height:26vh;background:radial-gradient(50% 50% at 30% 50%,rgba(190,206,230,.16),transparent 72%),radial-gradient(40% 44% at 74% 55%,rgba(190,206,230,.13),transparent 72%);animation:mist 26s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.bt,.sp .bt,.card,.h-p,.o-c,.kpis{background:var(--tile)}
+#app .card.list{background:var(--tile)}
+.sp{background:linear-gradient(155deg,rgba(66,82,108,.78),rgba(26,34,48,.9))}
+.toast{color:#141A24}
+@media (min-width:900px){.bt,.mz .card{-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}}
+/* Kroppen */
+.muscle image{pointer-events:none}
+.muscle .hit{fill:transparent;cursor:pointer;outline:none}
+.muscle .pick{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linejoin:round;pointer-events:none}
+@media (hover:hover){.muscle .hit:hover{fill:rgba(255,255,255,.14)}}
+.dot{pointer-events:none}.dot circle{fill:#fff}.dot circle:first-child{fill-opacity:.3;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.5);opacity:1}70%,to{transform:scale(1.7);opacity:0}}
+@keyframes ignite{from{opacity:0;filter:brightness(2.8)}45%{opacity:1;filter:brightness(1.9)}}
+.enter .mu-i{animation:ignite .9s var(--ease) backwards;animation-delay:calc(160ms + var(--d))}
+.mu-i.ign{animation:ignite 1.3s var(--ease) backwards;animation-delay:calc(var(--d)*.6)}
+.spk{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+.kr{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.kr-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 6px 0}
+.kr-h h2{font-size:15px;font-weight:700}.kr-h .lab{font-size:13px;text-align:right}
+.kr-b{position:relative;flex:1;min-height:0;display:grid;place-items:center}
+.kr-b .muscle{position:relative;width:100%;height:clamp(330px,52dvh,460px)}
+.rip{fill:none;stroke:rgba(214,228,250,.42);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:rip 4.8s ease-out infinite}.rip.b{animation-delay:-2.4s}
+@keyframes rip{from{transform:scale(.45);opacity:.9}to{transform:scale(1.12);opacity:0}}
+.kr-f{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr);gap:8px;margin-top:10px}
+.kr-f button{min-height:54px;padding:7px 12px;border-radius:18px;text-align:left;background:var(--tile);box-shadow:var(--shine);transition:transform .15s var(--quick)}
+.kr-f button:active{transform:scale(.96)}
+.kr-f b{display:block;font-size:15px;letter-spacing:-.02em;white-space:nowrap}.kr-f span{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
+.kr-m{position:relative;padding-right:28px!important}.kr-m svg{position:absolute;right:9px;top:50%;width:15px;height:15px;margin-top:-7px;color:var(--mute)}
+/* Neonringen */
+.neon{overflow:visible}.neon circle{fill:none}
+.neon .tr{stroke:rgba(200,218,246,.17);stroke-width:12}
+.neon .a{stroke:var(--or);stroke-width:12;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(255,92,15,.75))}
+.neon .b{stroke:#FFD0A8;stroke-width:3;stroke-linecap:round}
+.rgw .neon{width:100%;height:100%;max-height:230px;min-height:0}
+/* Glas, skål och måne */
+.obj{flex:1;min-height:0;display:grid;place-items:center;position:relative;width:100%;transition:transform .2s var(--quick)}
+.ov2{display:flex;align-items:baseline;justify-content:center;gap:5px;white-space:nowrap}
+.ov2 b{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.ov2 span{font-size:13px;color:var(--mute)}.ov2 b span{font-size:inherit;color:inherit}
+.glas{--gh:150px;transition:transform .2s var(--quick),--lv 1s var(--ease)}
+.gls2{position:relative;display:block;height:var(--gh);aspect-ratio:280/627}
+.gls2 img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vat{position:absolute;inset:0;--y:calc(var(--gh)*(.873 - .788*var(--lv)));filter:saturate(1.55);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3q10-5 20 0t20 0V6H0z'/%3E%3C/svg%3E") 0 var(--y)/40px 6px repeat-x,linear-gradient(#000,#000) 0 calc(var(--y) + 5.5px)/100% 100% no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3q10-5 20 0t20 0V6H0z'/%3E%3C/svg%3E") 0 var(--y)/40px 6px repeat-x,linear-gradient(#000,#000) 0 calc(var(--y) + 5.5px)/100% 100% no-repeat}
+.bub{position:absolute;left:16%;right:16%;bottom:14%;height:60%;overflow:hidden;opacity:0}
+.up .bub{opacity:1}
+.bub i{position:absolute;bottom:0;left:calc(var(--x)*1%);width:4px;height:4px;border-radius:50%;border:1px solid rgba(255,255,255,.85);opacity:0;--x:22}
+.bub i:nth-child(2){--x:48;animation-delay:.12s!important}.bub i:nth-child(3){--x:68;animation-delay:.26s!important}.bub i:nth-child(4){--x:36;animation-delay:.38s!important}.bub i:nth-child(5){--x:82;animation-delay:.5s!important}
+.up .bub i{animation:bub 1.1s ease-in both}
+@keyframes bub{from{transform:none;opacity:0}25%{opacity:1}to{transform:translateY(calc(var(--gh)*-.36));opacity:0}}
+.bowl{transition:transform .2s var(--quick),--lv .9s var(--ease)}
+.bowl img{grid-area:1/1;width:auto;height:auto;max-width:100%;max-height:min(100%,150px);filter:drop-shadow(0 12px 14px rgba(0,0,0,.35))}
+.bowl .off{filter:grayscale(1) brightness(.62);opacity:.75}
+.bowl .on{filter:none;clip-path:inset(calc((1 - var(--lv))*100%) 0 0 0)}
+.kh span{display:inline-block;white-space:nowrap}
+.glas.ci{display:grid;place-items:center;--gh:clamp(130px,21dvh,190px);margin-right:10%}
+.sus>div>button:first-child{background:rgba(255,255,255,.08)}.sus .on>button:first-child{background:rgba(255,92,15,.22)}
+.moon>*{grid-area:1/1}.moon .neon{height:100%;max-height:150px;min-height:0;width:auto}
+.moon{min-height:110px}.moon img{width:auto;height:58%;max-height:88px;filter:drop-shadow(0 0 16px rgba(206,222,255,.32))}
+.moon .a{stroke:#A9C4FF;filter:drop-shadow(0 0 6px rgba(150,185,255,.7))}.moon .b{stroke:#fff}
+@media (max-width:899px){
+:root{--tile:linear-gradient(155deg,rgba(66,84,114,.72),rgba(28,38,56,.74) 48%,rgba(46,61,86,.74))}
+body::before{background:linear-gradient(rgba(14,20,30,.3),rgba(14,20,30,.16) 45%,rgba(14,20,30,.5)),url(bilder/sjo-m.webp) center/cover}
+nav{background:linear-gradient(155deg,rgba(74,92,120,.66),rgba(30,39,54,.8))}
+.bn-idag .kr{grid-column:1/-1;order:0}
+.bn-idag .bt:is([data-a=form],[data-a=water],[data-a=prot],[data-a=sleep]){grid-area:auto!important;order:2}
+.bn-idag .bt[data-a=pass],.bn-idag>.hint{order:1}
+.bn-idag [data-a=form] .rgw{min-height:130px}.bn-idag .rgw b{font-size:38px}.bn-idag [data-a=form] .lab{display:none}
+.bn-idag .mini4{grid-template-columns:1fr 1fr;gap:10px 12px}
+.bn-idag [data-a=form] .btn.full{font-size:15px;min-height:48px}
+.bn-idag [data-a=sleep] .bt-h .lab{display:none}
+.moon,.bowl{min-height:130px}
+.bn-idag .hw-b{min-width:0}
+}
+@media (min-width:1180px){
+.bn-idag{grid-template:"form water kr sleep todo" 1.08fr "pass prot kr trend trend" 1fr/1.12fr .86fr 1.75fr .86fr 1.2fr}
+.bn-idag .kr{grid-area:kr}
+.bn-idag .ps{position:relative}.bn-idag .ps>div{position:relative;z-index:1}.bn-idag .ps .big2{font-size:clamp(24px,2vw,32px)}
+.bn-idag .ps .muscle{position:absolute;right:0;bottom:0;height:calc(100% - 78px);max-height:none}
+.bn-idag .ps-b{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.bn-idag .ps-b .btn,.bn-idag .ps-b .cb{font-size:13px;padding:0 8px 0 12px;white-space:nowrap}.bn-idag .ps-b .btn{padding:0 8px}.bn-idag .ps-b .cb b{font-size:13px}
+.kr-b .muscle{height:100%;position:absolute;inset:0}
+.glas{--gh:clamp(90px,calc(50dvh - 290px),230px)}
+.moon img{max-height:104px}.moon .neon{max-height:180px}
+.bowl img{max-height:170px}
+}
+@media (min-width:900px) and (max-width:1179px){.bn-idag .kr{grid-column:1/-1}.kr-b .muscle{height:520px}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1262,14 +1353,13 @@ const I={
 /* ================= Kroppen: silhuett och muskler ================= */
 const MUS=['Bröst','Axlar','Armar','Mage','Rygg','Rumpa','Framsida lår','Baksida lår','Vader'];
 const M2={chest:0,shoulders:1,triceps:2,biceps:2,forearms:2,abs:3,obliques:3,lats:4,traps:4,lowerback:4,glutes:5,quads:6,hamstrings:7,calves:8};
-const SIL='M50 3.500C56.500 3.500 60 8.500 59.500 15C59 21 57 24.500 55.500 27C55.500 32 57 35 61 36.800C67 39.200 74 39.500 78 44.500C81.500 49 81 57 82.500 64C84.500 73 87.500 82 89.500 91C91.500 100 93.500 107 95 113C97 118 97.500 123 95.500 127C93.500 130 90.500 128 89.500 123.500C88.500 118 87 113.500 85 108.500C81 99 77.500 88 75.500 77C74.500 72 73.500 67 72.500 63C72 73 69.500 83 68 92C67.200 99 69 106 71 114C74 127 73 143 69.500 156C68 162 69.500 169 69.500 177C69.300 190 65 203 64 216C63.800 222 66.500 227 67.500 231C68 234.500 60 235.500 57 233C55.500 230 57 224 56.500 217C56 204 53.800 191 54 178C54 170 55 164 54.300 157C53 145 51.500 134 50 123';
-const FR=[[0,'M51 45.500C57 42 65 42 69 45.500C72 51 70.500 58 67 61C62 64.500 55 63.500 51 60.500Z'],[1,'M70.500 43C76 42.500 79.500 47 80 54C80.300 58 80 61 78.500 63C74.500 59 72 52 70.500 43Z'],[2,'M73.800 60C78 63.500 81.500 69 83 76C83.800 80 83.500 84 82 86C78.500 83 76 76 74.800 70C74 66 73.500 63 73.800 60Z'],[2,'M79 88C82 87 85.500 88 86.800 92C89 99 91 105 92.200 111C91 112.500 89.500 112 88.500 110C84.500 103 80.500 96 79 88Z'],[3,'M51 65C54.500 64.500 58 66 59 67.500L58.500 74C56 75.500 53 75.500 51 75Z'],[3,'M51 77C53.500 77.500 56.500 77.300 58.500 76.500L58.200 85C56 86.300 53 86.300 51 86Z'],[3,'M51 88C53.500 88.300 56 88.200 58.200 87.300L57.800 96C55.500 97 53 97 51 96.500Z'],[3,'M51 98.500C53.500 99 56 98.800 57.800 98.200C57.500 107 54.500 114 51 118.500Z'],[3,'M61 66.500C64.500 65.500 68 64 70 62C70 72 67.500 81 66 90C65.300 96 66 101 67.500 107C64 107 60.800 102 60.300 96C60.200 86 60.200 76 61 66.500Z'],[6,'M59.500 116C61 113 63 111 65 110.500C62 122 61.500 136 63 152C60 153 57.500 150 57 145C55.500 135 56.500 124 59.500 116Z'],[6,'M67.200 111C70.500 118 72 130 70.300 142C69.300 149 67.500 153 65 153.500C63 139 63.500 124 67.200 111Z'],[7,'M52 124.500C53.500 122.500 55 120 56.800 117.500C54.500 127 54 138 55.600 149C53.500 142 52.500 133 52 124.500Z'],[8,'M65.500 163C68.500 170 68.500 180 65.800 191C64.500 196 63.300 200 62.500 203C61.500 190 62.500 175 65.500 163Z'],[8,'M56 167C59 174 60.300 187 59.300 202C56.800 192 55 179 56 167Z']];
-const BK=[[4,'M51 29.500L54.500 30C55.500 35 60 38 68 40.500C65 49 58 57 51 68Z'],[1,'M70 42.500C76 42 79.500 46.500 80 53.500C80.300 58 80 61 78.500 63C73 59 68.500 53 66.500 48C67.500 45.500 68.500 44 70 42.500Z'],[2,'M73.500 60.500C78 63.500 81.500 69 83 76C83.800 80 83.500 84 82 86.500C78 83 75.500 76 74.500 70Z'],[2,'M79 88.500C82 87.500 85.500 88 86.800 92C89 99 91 105 92.200 111C91 112.500 89.500 112 88.500 110C84.500 103 80.500 96 79 88.500Z'],[4,'M65 50.500C68 54.500 70.500 58 71 62C70.500 72 68 81 65 87C60 92 55 95 51 97V72C55 64 60 57 65 50.500Z'],[4,'M51 99C56 97 61 93.500 65.500 89.500C65 96 65.500 101 67 106C61 104.500 55 107 51 112Z'],[5,'M51.300 114.500C56 108 64 107 69 111C72.500 118 72.500 126 69.500 131C63 136 56 135 52 130Z'],[7,'M54 135.500C57 137.300 59.500 137.500 61.500 137C62.500 146 62.300 154 60.500 162C57 161 55.800 156 55.300 150Z'],[7,'M63.500 136.700C66.500 136 69.500 134.500 71.200 132.500C71.500 143 70 153 67 161.500C64.800 162 63.500 160 63.500 157C64 150 64 143 63.500 136.700Z'],[8,'M56 167C58.500 163.500 61 164 61.300 168C62 178 61.500 188 59.800 197C56.500 190 54.800 178 56 167Z'],[8,'M63 168C64 163.500 67 163 68 167C69.300 176 68 186 64.500 197C62.700 188 62.300 178 63 168Z']];
+/* Muskelformer i kroppsbilden (bilder/kropp.webp, 800 x 960). Samma ordning som MUS. */
+const KF=["M102 232L107 220L117 205L128 192L134 183L151 179L176 178L189 182L197 193L198 216L197 238L190 252L176 261L156 269L138 271L124 265L114 252ZM298 232L293 220L283 205L272 192L266 183L249 179L224 178L211 182L203 193L202 216L203 238L210 252L224 261L244 269L262 271L276 265L286 252Z", "M114 171L128 175L131 181L121 193L108 206L98 222L88 235L80 246L72 258L66 265L60 258L57 238L59 216L67 196L79 182L94 174ZM286 171L272 175L269 181L279 193L292 206L302 222L312 235L320 246L328 258L334 265L340 258L343 238L341 216L333 196L321 182L306 174ZM508 169L528 174L543 182L540 187L523 199L508 210L496 222L478 228L466 235L458 246L455 228L459 210L468 191L485 176ZM692 169L672 174L657 182L660 187L677 199L692 210L704 222L722 228L734 235L742 246L745 228L741 210L732 191L715 176Z", "M86 245L96 244L100 256L99 288L92 313L81 333L67 342L60 330L55 308L57 283L65 263L76 252ZM314 245L304 244L300 256L301 288L308 313L319 333L333 342L340 330L345 308L343 283L335 263L324 252ZM56 252L62 266L59 278L53 293L46 313L43 300L45 278L50 263ZM344 252L338 266L341 278L347 293L354 313L357 300L355 278L350 263ZM51 321L59 335L64 351L72 345L84 336L85 353L81 378L74 396L60 420L49 440L45 458L20 456L19 428L19 398L21 373L26 346L36 328ZM349 321L341 335L336 351L328 345L316 336L315 353L319 378L326 396L340 420L351 440L355 458L380 456L381 428L381 398L379 373L374 346L364 328ZM496 223L499 248L502 273L498 293L485 310L473 319L472 293L467 278L456 280L449 293L445 313L443 293L446 268L456 250L468 237L483 229ZM704 223L701 248L698 273L702 293L715 310L727 319L728 293L733 278L744 280L751 293L755 313L757 293L754 268L744 250L732 237L717 229ZM466 350L479 338L484 348L483 373L476 398L461 423L452 443L450 464L423 464L422 428L423 388L428 358L435 343L443 333L447 356ZM734 350L721 338L716 348L717 373L724 398L739 423L748 443L750 464L777 464L778 428L777 388L772 358L765 343L757 333L753 356Z", "M198 266L198 404L165 404L158 380L154 358L150 333L151 313L155 293L146 278L161 270L179 264ZM202 266L202 404L235 404L242 380L246 358L250 333L249 313L245 293L254 278L239 270L221 264ZM128 273L144 279L150 291L151 306L149 323L150 338L155 360L158 383L162 402L140 400L124 390L119 376L123 348L121 323L116 306L118 288L119 272ZM272 273L256 279L250 291L249 306L251 323L250 338L245 360L242 383L238 402L260 400L276 390L281 376L277 348L279 323L284 306L282 288L281 272Z", "M166 136L167 168L151 174L121 170L131 158L151 148ZM234 136L233 168L249 174L279 170L269 158L249 148ZM599 100L599 306L593 306L583 285L573 266L563 243L557 223L554 195L548 183L528 172L512 168L528 154L548 143L563 133L573 120L583 103ZM601 100L601 306L607 306L617 285L627 266L637 243L643 223L646 195L652 183L672 172L688 168L672 154L652 143L637 133L627 120L617 103ZM542 187L552 191L555 203L556 228L562 244L548 252L528 256L511 251L502 238L499 220L513 209L528 198ZM658 187L648 191L645 203L644 228L638 244L652 252L672 256L689 251L698 238L701 220L687 209L672 198ZM563 247L573 268L584 288L580 313L571 336L563 354L566 373L571 390L555 383L543 360L528 338L520 320L509 298L504 288L504 251L518 257L538 257L548 254ZM637 247L627 268L616 288L620 313L629 336L637 354L634 373L629 390L645 383L657 360L672 338L680 320L691 298L696 288L696 251L682 257L662 257L652 254ZM587 293L599 310L599 390L573 390L566 368L563 354L573 333L582 313ZM613 293L601 310L601 390L627 390L634 368L637 354L627 333L618 313Z", "M599 422L599 493L578 508L548 510L521 498L509 473L513 443L528 422L558 414ZM601 422L601 493L622 508L652 510L679 498L691 473L687 443L672 422L642 414Z", "M90 554L107 557L114 580L122 612L114 624L107 633L102 628L94 603L89 578ZM310 554L293 557L286 580L278 612L286 624L293 633L298 628L306 603L311 578ZM109 554L157 561L164 583L166 608L160 633L153 652L144 657L134 651L126 633L123 613L117 586ZM291 554L243 561L236 583L234 608L240 633L247 652L256 657L266 651L274 633L277 613L283 586ZM104 468L128 450L168 466L182 508L176 562L92 554L96 508ZM296 468L272 450L232 466L218 508L224 562L308 554L304 508Z", "M510 556L588 563L578 598L568 628L555 668L550 686L544 673L538 643L532 628L523 643L512 668L503 680L505 638L504 598ZM690 556L612 563L622 598L632 628L645 668L650 686L656 673L662 643L668 628L677 643L688 668L697 680L695 638L696 598Z", "M153 688L158 713L161 743L156 768L147 787L138 773L133 753L136 728L144 708ZM247 688L242 713L239 743L244 768L253 787L262 773L267 753L264 728L256 708ZM98 690L102 708L106 733L104 763L100 788L94 778L87 753L86 730L90 708ZM302 690L298 708L294 733L296 763L300 788L306 778L313 753L314 730L310 708ZM503 688L513 673L528 666L543 674L550 693L557 728L556 758L548 788L539 798L530 791L521 773L511 785L499 786L489 773L485 743L487 718L495 700ZM697 688L687 673L672 666L657 674L650 693L643 728L644 758L652 788L661 798L670 791L679 773L689 785L701 786L711 773L715 743L713 718L705 700Z"];
 const toMus=lv=>{const o=MUS.map(()=>0);Object.keys(lv).forEach(k=>{if(k in M2)o[M2[k]]=Math.max(o[M2[k]],lv[k])});return o};
+const DOT=[[162,222],[107,210],[98,300],[190,330],[538,310],[560,450],[146,610],[510,620],[497,740]];
 function bodySVG(v,o={}){
-  const op=x=>x<=0?'':` style="fill:var(--or);fill-opacity:${(.3+.7*Math.min(1,x)).toFixed(2)}"`;
-  const one=(M,x)=>`<g transform="translate(${x} 0)">${[0,1].map(s=>`<g${s?' transform="translate(100 0) scale(-1 1)"':''}><path class="sil" d="${SIL}"/>${M.map(([m,p])=>`<path class="mu${o.pick===m?' pick':''}" d="${p}"${op(v[m])}${o.tap?` data-act="${o.tap}" data-v="${m}"`:''}/>`).join('')}</g>`).join('')}</g>`;
-  return`<svg class="muscle" viewBox="${o.front?'0 0 100 238':'0 0 212 238'}"${o.w?` width="${o.w}"`:''} role="img" aria-label="${esc(o.lab||'Muskler fram och bak')}">${one(FR,o.front?0:2)}${o.front?'':one(BK,110)}</svg>`;
+  const x=o.tap||o.front||(o.w||0)>=200?'':'-s',im=(n,c='')=>`<image href="bilder/${n}${x}.webp" width="800" height="960"${c}/>`,p=o.pick;
+  return`<svg class="muscle" viewBox="${o.front?'0 0 400 960':'0 0 800 960'}"${o.w?` width="${o.w}"`:''} role="img" aria-label="${esc(o.lab||'Muskler fram och bak')}">${o.dot&&view==='idag'?[200,600].map(x=>`<g transform="translate(${x} 938)"><ellipse class="rip" rx="215" ry="26"/><ellipse class="rip b" rx="215" ry="26"/></g>`).join(''):''}${im('kropp')}${v.map((q,i)=>q>0?im('m'+i,` class="mu-i" data-m="${i}" data-q="${q.toFixed(3)}" style="opacity:${(.38+.62*Math.min(1,q)).toFixed(2)};--d:${i*70}ms"`):'').join('')}${p!=null?`<path class="pick" d="${KF[p]}"/>`:''}${o.tap?KF.map((d,i)=>`<path class="hit" data-act="${o.tap}" data-v="${i}" d="${d}"/>`).join(''):''}${o.dot?`<g class="dot" transform="translate(${DOT[p]})"><circle r="22"/><circle r="9"/></g>`:''}</svg>`;
 }
 const muscleSVG=(lv,w=200)=>bodySVG(toMus(lv),{w});
 const {exFig,MSV,EXF_HAS}=(()=>{
@@ -1864,7 +1954,7 @@ function quickToggle(id,d=today()){
   restEnd=0;restLoop();save();vibe([20,50,20]);const n=streak();
   toast(n>before?`${WG} pass den här veckan. ${n} ${plural(n,'vecka','veckor')} i rad!`:'Passet är klart');return true;
 }
-const chkBtn=(p,d=today())=>{const s=sessOfWeek(p.id,d);return`<button class="cb ${s?'on':''}" data-act="quick" data-id="${p.id}" data-d="${d}" aria-pressed="${!!s}"><span><b>${s?esc(p.name)+' är klart':'Checka av passet'}</b>${s?`<small>${isQuick(s)?'Tryck för att ångra':'Visa passet'}</small>`:''}</span><i>${I.check}</i></button>`};
+const chkBtn=(p,d=today())=>{const s=sessOfWeek(p.id,d);return`<button class="cb ${s?'on':''}" data-act="quick" data-id="${p.id}" data-d="${d}" aria-pressed="${!!s}"><span><b>${s?'Klart':'Checka av'}</b>${s?`<small>${isQuick(s)?'Tryck för att ångra':'Visa passet'}</small>`:''}</span><i>${I.check}</i></button>`};
 function pickPass(){
   const ws=weekStart(new Date()),L=PROGRAM.filter(p=>!doneInWeek(p.id));
   openSheet(`<h2>Vilket pass gjorde du?</h2><div class="list" style="margin-top:8px">${L.map(p=>`<button class="li" data-act="quick" data-id="${p.id}" data-d="${today()}"><span><b>${esc(p.name)}</b><span>${esc(p.desc)}</span></span>${I.check.replace('<svg','<svg style="width:22px;color:var(--or-t)"')}</button>`).join('')}<button class="li" data-act="quick" data-id="x${uid()}" data-d="${today()}"><span><b>Ett annat pass</b><span>Räknas också till veckan</span></span>${I.check.replace('<svg','<svg style="width:22px;color:var(--or-t)"')}</button></div>`);
@@ -2077,6 +2167,7 @@ function tickSet(ei,si){
   if(all&&!s.end){s.end=Date.now();s.autoEnd=true;restEnd=0;toast('Passet är klart. Bra jobbat!');vibe([20,60,20])}
   else if(!all&&s.end&&s.autoEnd){s.end=null;s.autoEnd=false}
   save();updateRow(ei,si);updateProg();
+  if(t.done)sparks(document.querySelector(`.ck[data-e="${ei}"][data-s="${si}"]`),all?70:22);
 }
 
 let restEnd=0,restTotal=90,restT=null;
@@ -2528,32 +2619,53 @@ const empt=(t,b='')=>`<div class="emp"><p>${t}</p>${b}</div>`;
 /* ---- Idag på dator ---- */
 let trK='form',trN=30;
 const TR={form:['Form',formOf,'av 100',0],vatten:['Vatten',d=>waterOf(d)?waterOf(d)/1000:null,'liter',1],somn:['Sömn',d=>slept(d)?slept(d)/60:null,'timmar',1],vikt:['Vikt',d=>{const b=S.body.find(x=>x.date===d&&x.weight);return b?b.weight:null},'kg',1]};
-function ticks(p){
-  const N=90;return`<svg class="tk" viewBox="0 0 200 200" aria-hidden="true">${[...Array(N)].map((_,i)=>{const on=p!=null&&i/N<p/100,a=i/N*360;return`<path class="${on?'on':''} ${on&&i/N>=p/100-.06?'or':''}" style="--d:${i*5}ms" d="M100 ${on?8:12}V24" transform="rotate(${a} 100 100)"/>`}).join('')}</svg>`;
+const neon=p=>{const C=(2*Math.PI*84).toFixed(1),off=(C*(1-clamp(p||0,0,100)/100)).toFixed(1),c=k=>`<circle class="rg ${k}" style="--c:${C}" cx="100" cy="100" r="84" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 100 100)"/>`;return`<svg class="neon" viewBox="0 0 200 200" aria-hidden="true"><circle class="tr" cx="100" cy="100" r="84"/>${p?c('a')+c('b'):''}</svg>`};
+/* Bilder som fylls: glaset med vatten och skålen med protein */
+const GLAS='<span class="gls2"><img src="bilder/glas-tom.webp" alt="" width="280" height="627"><span class="vat"><img src="bilder/glas-full.webp" alt="" width="280" height="627"></span><span class="bub"><i></i><i></i><i></i><i></i><i></i></span></span>';
+const FILL={};
+const fill=(id,p)=>`data-fill="${id}" data-to="${clamp(p,0,1).toFixed(3)}" style="--lv:${(FILL[id]??0).toFixed(3)}"`;
+function playFill(){
+  app.querySelectorAll('[data-fill]').forEach(e=>{const id=e.dataset.fill,to=+e.dataset.to,up=to>(FILL[id]??0)+.001;FILL[id]=to;
+    if(reduced){e.style.setProperty('--lv',to);return}
+    e.getBoundingClientRect();e.style.setProperty('--lv',to);if(up)e.classList.add('up')});
 }
-const scaleRow=(act,l,v,u,p,ok,note)=>`<button class="sc" data-act="${act[0]}" ${act[1]||''}><span><b>${l}</b><small>${ok?I.check:''}${note}</small></span><em>${v}<i>${u}</i></em><span class="sl"><i style="left:${clamp(p,0,100)}%"></i></span></button>`;
+/* Muskler som precis fått fler set flammar upp */
+const LITQ={};
+function playMus(){
+  const seen={};
+  app.querySelectorAll('.mu-i').forEach(e=>{const sv=e.closest('svg'),k=view+(view==='idag'||view==='pass'?'':bodyD)+(sv.querySelector('.hit')?'h':'s')+e.dataset.m,q=+e.dataset.q;if(k in seen)return;seen[k]=q;
+    if(LITQ.v===view&&!app.classList.contains('enter')&&q>(LITQ[k]||0)+.01)e.classList.add('ign')});
+  Object.keys(LITQ).forEach(k=>delete LITQ[k]);Object.assign(LITQ,seen,{v:view});
+}
+/* Gnistor när ett set eller ett pass blir klart */
+function sparks(el,n=26){
+  if(reduced||!el)return;const r=el.getBoundingClientRect(),c=document.createElement('canvas'),d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;
+  c.className='spk';c.width=W*d;c.height=H*d;document.body.appendChild(c);const g=c.getContext('2d');g.scale(d,d);
+  const P=Array.from({length:n},()=>{const a=-Math.PI/2+(Math.random()-.5)*2.6,v=90+Math.random()*(n>40?420:240);return{x:r.left+r.width*(.3+.4*Math.random()),y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.45+Math.random()*.55,w:1+Math.random()*1.8}});
+  let t0=performance.now(),last=t0;g.lineCap='round';g.globalCompositeOperation='lighter';
+  const f=t=>{const dt=Math.min(.04,(t-last)/1000),T=(t-t0)/1000;last=t;g.clearRect(0,0,W,H);let on=0;
+    P.forEach(p=>{const k=1-T/p.l;if(k<=0)return;on=1;p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.strokeStyle=`rgba(255,${Math.round(90+140*k)},${Math.round(20+110*k*k)},${k})`;g.lineWidth=p.w;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);g.stroke()});
+    if(on)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f);
+}
 function dIdag(){
   const td=today(),now=new Date(),day=dayByDow(dow(now)),next=nextDay(),show=day||next,fp=formParts(td),f=fp?wavg(fp):null,st=S.settings;
-  const N=dayNeed(isTrainDay()),[p,c]=eatSum(),w=waterOf(td),sl=slept(td),nm=nextMeal(),lw=[...S.body].filter(b=>b.weight).sort((a,b)=>a.date<b.date?-1:1),W=lw[lw.length-1],R=recAt(Date.now());
+  const N=dayNeed(isTrainDay()),[p,c]=eatSum(),w=waterOf(td),sl=slept(td),nm=nextMeal(),lw=[...S.body].filter(b=>b.weight).sort((a,b)=>a.date<b.date?-1:1),W=lw[lw.length-1],R=recAt(Date.now()),ML=musLoad(7);
   const D=lastDays(trN),T=TR[trK],V=D.map(T[1]),ok=V.filter(x=>x!=null),lo=ok.length?Math.min(...ok):0,hi=ok.length?Math.max(...ok):1,pd0=(hi-lo)*.15||1;
   const n14=lastDays(14),sm=avg(n14.map(slept).filter(Boolean));
   const tS=day&&getSess(day.id),ci=S.goal?checkinInfo():null,f0d=food(td);
   const hint=justNow({now,td,todayDay:day,tS,doneToday:!!(day&&doneInWeek(day.id)),inProg:!!(tS&&!tS.end&&sessSets(tS)>0),next,ci,wiToday:ci&&ci.vals.some(b=>b.date===td),pw:Math.round(f0d.water/st.water*100),f:f0d,st,hr:now.getHours()})[0];
   return`<header class="hdr r"><h1 class="ttl">Idag</h1></header><div class="bn bn-idag">
   ${hint?`<button class="card hint only-m r" style="--i:2" data-act="${hint.do}" data-id="${esc(hint.id)}" data-n="${esc(hint.id)}" data-kind="${esc(hint.id)}" data-v="${esc(hint.v||'pass')}">${hint.ic}<span><b>${esc(hint.h.replace(/\.$/,''))}</b><small>${esc(hint.a)}</small></span>${I.chev}</button>`:''}
-  ${tile('form','Form',f==null?'':'<span class="lab">Från det du loggat</span>',`<div class="rgw" role="img" aria-label="${f==null?'Ingen form än':`Form ${f} av 100`}">${ticks(f)}<div><b>${f==null?'–':cnt(f)}</b><span>${f==null?'ingen siffra än':'av 100'}</span></div></div>${fp?`<div class="mini4">${fp.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span><i><u style="width:${x[1]}%"></u></i></div>`).join('')}</div>`:`<button class="btn full" data-act="nav" data-v="check">Gör check-in</button>`}`,'',1)}
-  ${tile('pass',day?'Dagens pass':'Nästa pass',day?'':`<span class="lab">${DLC[show?show.dow:0]}</span>`,show?`<div class="ps"><div><p class="big2">${esc(show.name)}</p><p class="mute">${esc(show.desc)}</p></div>${muscleSVG(musclesOf(show),92)}</div><div class="ps-b">${day?chkBtn(day):`<button class="btn g full" data-act="pickPass">Jag tränade ändå</button>`}<button class="btn g full" data-act="openDay" data-id="${show.id}">Öppna passet</button></div>`:empt('Schemat laddas'),'',2)}
-  ${tile('mid','Dagen','',`<div class="scs">
-    ${scaleRow(['nav','data-v="check"'],'Sömn',sl?durT(sl):'–','',sl/600*100,sl>=420,sl?sl>=420?'Bra natt':'Under 7 timmar':'Inte ifylld')}
-    ${scaleRow(['waterSheet'],'Vatten',lit(w),'l',w/st.water*100,w>=st.water,w>=st.water?'Målet nått':`${lit(st.water-w)} l kvar`)}
-    ${scaleRow(['nav','data-v="mat"'],'Protein',p,'g',p/N.p*100,p>=N.p,p>=N.p?'Målet nått':`${N.p-p} g kvar`)}
-    ${scaleRow(['nav','data-v="mat"'],'Kolhydrater',c,'g',c/N.c*100,c>=N.c,c>=N.c?'Målet nått':`${N.c-c} g kvar`)}
-    ${scaleRow(['nav','data-v="pass"'],'Återhämtning',R,'%',R,R>=80,R>=80?'Utvilad':'Trötta muskler')}
-    ${scaleRow(['measure'],'Vikt',W?f1(W.weight):'–',W?'kg':'',W&&lw.length>1?50+clamp((W.weight-lw[0].weight)*8,-48,48):50,false,W?`Vägd ${fdate(W.date)}`:'Väg dig')}</div>`,'',2)}
+  ${tile('form','Form',f==null?'':'<span class="lab">Från det du loggat</span>',`<div class="rgw" role="img" aria-label="${f==null?'Ingen form än':`Form ${f} av 100`}">${neon(f)}<div><b>${f==null?'–':cnt(f)}</b><span>${f==null?'ingen siffra än':'av 100'}</span></div></div>${fp?`<div class="mini4">${fp.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span><i><u style="width:${x[1]}%"></u></i></div>`).join('')}</div>`:`<button class="btn full" data-act="nav" data-v="check">Gör check-in</button>`}`,'',1)}
+  ${tile('pass',day?'Dagens pass':'Nästa pass',day?'':`<span class="lab">${DLC[show?show.dow:0]}</span>`,show?`<div class="ps"><div><p class="big2">${esc(show.name)}</p><p class="mute">${esc(show.desc)}</p></div>${muscleSVG(musclesOf(show),92)}</div><div class="ps-b">${day?chkBtn(day):`<button class="btn g full" data-act="pickPass">Jag tränade ändå</button>`}<button class="btn g full" data-act="openDay" data-id="${show.id}">Öppna</button></div>`:empt('Schemat laddas'),'',2)}
+  <section class="kr r" data-a="kr" style="--ga:kr;--i:0"><div class="kr-h"><h2>Din vecka</h2><span class="lab">${ML.some(x=>x.n)?'Musklerna lyser av det du tränat':'Musklerna tänds när du tränar'}</span></div>
+   <div class="kr-b">${bodySVG(ML.map(x=>x.n/Math.max(8,...ML.map(y=>y.n))),{tap:'mus',pick:bodyM,dot:1,lab:'Muskler du tränat de senaste sju dagarna'})}</div>
+   <div class="kr-f"><button class="kr-m" data-act="ovn" data-v="${bodyM}"><b>${MUS[bodyM]}</b><span>${ML[bodyM].n} set på 7 dagar</span>${I.chev}</button><button class="kr-s" data-act="nav" data-v="pass"><span>Återhämtat</span><b>${R} %</b></button><button class="kr-s" data-act="measure"><span>Vikt</span><b>${W?f1(W.weight)+' kg':'Väg dig'}</b></button></div></section>
   ${tile('trend',T[0],`<div class="n-r">${segs('trK',Object.keys(TR).map(k=>[k,TR[k][0]]),trK)}${segs('trN',[[7,'7 d'],[30,'30 d'],[90,'90 d']],trN)}</div>`,ok.length>1?`<p class="stt"><b>${cnt(avg(ok),T[3])}</b> ${T[2]} i snitt. ${ok.length} av ${trN} dagar är loggade.</p><div class="pl2">${lines([{v:V,fill:1}],lo-pd0,hi+pd0)}<span class="yx"><i>${fN(hi,T[3])}</i><i>${fN(lo,T[3])}</i></span></div><div class="xx"><span>${fdate(D[0])}</span><span>${fdate(D[trN>>1])}</span><span>Idag</span></div>`:empt('Kurvan syns när du har loggat två dagar.'),'',3)}
-  ${tile('sleep','Sömn',sm?`<span class="lab">${durT(Math.round(sm))} i snitt</span>`:'',`<div class="br" role="img" aria-label="Sömn 14 nätter">${n14.map((d,i)=>{const v=slept(d);return`<div class="${v?'':'z'} ${d===td?'n':''}"><i style="height:${v?Math.min(100,v/6):3}%;animation-delay:${i*25}ms"></i><span>${DN[dow(pd(d))][0]}</span></div>`}).join('')}</div>${sl?'':`<button class="btn g full" data-act="nav" data-v="check">Fyll i natten</button>`}`,'',4)}
+  ${tile('sleep','Sömn',sm?`<span class="lab">${durT(Math.round(sm))} i snitt</span>`:'',`<button class="obj moon" data-act="nav" data-v="check" aria-label="Sömn: ${sl?durT(sl):'inte ifylld'}. Öppna check-in">${neon(sl/480*100)}<img src="bilder/mane.webp" alt="" width="320" height="320"></button><p class="ov2"><b>${sl?durT(sl):'–'}</b><span>${sl?sl>=420?'Bra natt':'Under 7 timmar':'Inte ifylld'}</span></p><div class="btns"><button class="hw-b" data-act="nav" data-v="check">${sl?'Ändra':'Fyll i natten'}</button></div>`,'',3)}
+  ${tile('prot','Protein','',`<button class="obj bowl" data-act="nav" data-v="mat" ${fill('prot',p/N.p)} aria-label="Protein ${p} av ${N.p} gram. Öppna maten"><img class="off" src="bilder/mat.webp" alt="" width="520" height="413"><img class="on" src="bilder/mat.webp" alt="" width="520" height="413"></button><p class="ov2"><b>${cnt(p)}</b><span>av ${N.p} g</span></p><p class="ctr kh"><span>Kolhydrater</span> <span>${c} av ${N.c} g</span></p>`,'',3)}
   ${tile('todo','Att göra',`<button class="pl" data-act="habEdit" aria-label="Ny vana">${I.plus}</button>`,`<div class="scr">${nm?`<div class="card list">${slotRow(nm)}</div>`:''}${todoCard(td)}${S.habits.length?'':`<div class="chips wchips" style="margin:10px 0 0;padding:2px 0">${HSUG.map(h=>`<button class="chip" data-act="habQuick" data-t="${h}">${h}</button>`).join('')}</div>`}</div>`,'',5)}
-  ${tile('water','Vatten','',`<button class="wr2" data-act="waterSheet" aria-label="Vatten ${lit(w)} av ${lit(st.water)} liter. Öppna loggen">${ring(w/st.water,'var(--or)',120,9)}<span><b id="hwN">${lit(w)}</b><small>av ${fN(st.water/1000,1)} liter</small></span></button><div class="btns"><button class="hw-b" data-act="hWater" data-n="250">+250 ml</button><button class="hw-b" data-act="hWater" data-n="500">+500 ml</button></div>`,'wh',5)}
+  ${tile('water','Vatten','',`<button class="obj glas" data-act="waterSheet" ${fill('water',w/st.water)} aria-label="Vatten ${lit(w)} av ${lit(st.water)} liter. Öppna loggen">${GLAS}</button><p class="ov2"><b id="hwN">${lit(w)}</b><span>av ${fN(st.water/1000,1)} l</span></p><div class="btns"><button class="hw-b" data-act="hWater" data-n="250">+250 ml</button><button class="hw-b" data-act="hWater" data-n="500">+500 ml</button></div>`,'',2)}
   </div>`;
 }
 
@@ -2574,12 +2686,12 @@ function dPass(){
   const hist=doneSessions().sort((a,b)=>b.start-a.start).slice(0,14),G=[0,0,0];
   S.sessions.filter(s=>s.date>=D[0]).forEach(s=>s.ex.forEach(e=>{const k=e.sets.filter(t=>t.done).length,m=(NM[e.id]||[])[0];if(k&&m)G[M2[m]===3?2:M2[m]>4?1:0]+=k}));
   return`<header class="hdr r"><h1 class="ttl">Träning</h1><button class="btn g sm" data-act="stats">${I.chart} Styrka</button></header><div class="bn bn-pass">
-  ${tile('body','Muskler',segs('bodyD2',[[7,'7 dagar'],[28,'28 dagar']],bodyD),`<div class="bdy">${bodySVG(L.map(x=>x.n/mx),{w:420,tap:'mus',pick:bm})}</div><div class="between"><span class="lab">Mindre</span><i class="grd"></i><span class="lab">Mer</span></div>`,'',1)}
+  ${tile('body','Muskler',segs('bodyD2',[[7,'7 dagar'],[28,'28 dagar']],bodyD),`<div class="bdy">${bodySVG(L.map(x=>x.n/mx),{w:420,tap:'mus',pick:bm,dot:1})}</div><div class="between"><span class="lab">Mindre</span><i class="grd"></i><span class="lab">Mer</span></div>`,'',1)}
   ${tile('rec','Återhämtning','<span class="lab">Just nu</span>',`<div class="rcs">${MUS.map((m,i)=>`<button data-act="mus" data-v="${i}" aria-pressed="${i===bm}" aria-label="${m}, ${R[i]} procent">${ring(R[i]/100,R[i]<60?'var(--or)':'var(--ink)',64,5)}<b>${R[i]}</b><span>${m.replace('Framsida','Fram').replace('Baksida','Bak')}</span></button>`).join('')}</div>`,'',2)}
   ${tile('mus',MUS[bm],`<button class="btn g sm" data-act="ovn" data-v="${bm}">Övningar</button>`,`<p class="stt">${w0?`<b>${fN(w1/w0,1)} ×</b> din vanliga vecka`:`<b>${w1}</b> set på sju dagar`}</p><div class="br" role="img" aria-label="Set per dag i fyra veckor">${per.map((v,i)=>`<div class="${v?'':'z'} ${i>20?'n':''}"><i style="height:${v?v/mp*100:3}%;animation-delay:${i*14}ms"></i></div>`).join('')}</div><div class="xx"><span>${fdate(D[0])}</span><span>${fdate(D[14])}</span><span>Idag</span></div>`,'',3)}
   ${tile('load','Belastning','<span class="lgd"><i></i>Grund<i class="o"></i>Trötthet</span>',has?`<p class="stt">${B[55]>A[55]*1.5&&B[55]>1.5?'Du tränar mer än du är van vid.':B[55]<A[55]*.6?'Lugnare än vanligt just nu.':'Du ligger på din vanliga nivå.'}</p><div class="pl2">${lines([{v:A,fill:1},{v:B,c:'o'}],0,hi*1.1)}<span class="yx"><i>${fN(hi,0)} set</i><i>0</i></span></div><div class="xx"><span>${fdate(lastDays(56)[0])}</span><span>${fdate(D[0])}</span><span>Idag</span></div>`:empt('Kurvan börjar när du har gjort ditt första pass.'),'',3)}
   ${tile('week','Veckan',`<span class="lab">${n} av ${WG} klara</span>`,`<div class="scr list2">${rows}</div>`,'',4)}
-  ${tile('ring','Veckomålet','',`<div class="wr2">${ring(n/WG,'var(--or)',120,9)}<span><b>${n}</b><small>av ${WG} pass</small></span></div><p class="ctr">${streak()} ${plural(streak(),'vecka','veckor')} i rad</p>`,'wh',4)}
+  ${tile('ring','Veckomålet','',`<div class="wr2">${neon(n/WG*100)}<span><b>${n}</b><small>av ${WG} pass</small></span></div><p class="ctr">${streak()} ${plural(streak(),'vecka','veckor')} i rad</p>`,'',4)}
   ${tile('hist','Senaste passen','',hist.length?`<div class="scr hl">${hist.map(s=>`<button data-act="viewSess" data-id="${s.id}"><i></i><b>${esc(dayById(s.dayId)?.name||'Eget pass')}</b><span>${sessSets(s)} set</span><span>${fdate(s.date)}</span></button>`).join('')}</div>`:empt('Inga pass än.'),'',5)}
   ${tile('mix','Fördelning','<span class="lab">28 dagar</span>',donut([['Överkropp',G[0]],['Ben',G[1]],['Mage',G[2]]],G[0]+G[1]+G[2],'set'),'',5)}
   </div>`;
@@ -2623,10 +2735,10 @@ const lvY=p=>(1-clamp(p,0,1));
 function vCheck(){
   const td=today(),w=waterOf(td),g=S.settings.water,N=dayNeed(isTrainDay()),[p]=eatSum(),en=(S.sleep[td]||{}).energy,SU=[{id:'cr',name:'Kreatin',sub:gS(S.settings.crDose)+' g'},...S.supp],x=S.meals.eaten.some(e=>e.x&&e.d===td);
   return hdrV('Check-in')+`<div class="bn bn-check">
-  ${tile('wat','Vatten','',`<div class="gls"><div><p class="big2"><span id="hwN">${lit(w)}</span><i>l</i></p><p class="mute">av ${fN(g/1000,1)} liter</p></div><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="cg"><path d="M22 14h76l-9 118a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z"/></clipPath></defs><g clip-path="url(#cg)"><g class="lvl2" data-lv="w" data-p="${w/g}" style="transform:translateY(${(lvY(w/g)*118).toFixed(1)}px)"><path class="wv" d="M-60 20q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0v140H-60z"/></g></g><path class="ol" d="M20 12h80l-9.500 121a9 9 0 0 1-9 8H38.500a9 9 0 0 1-9-8z"/><path class="gl" d="M31 26l6 86"/></svg></div><div class="btns3"><button class="ib" data-act="ciWater" data-n="-250" aria-label="Ta bort 250 milliliter" ${w?'':'disabled'}>${I.minus}</button><button class="hw-b" data-act="ciWater" data-n="250">+250 ml</button><button class="hw-b" data-act="ciWater" data-n="500">+500 ml</button></div>`,'',1)}
+  ${tile('wat','Vatten','',`<div class="gls"><div><p class="big2"><span id="hwN">${lit(w)}</span><i>l</i></p><p class="mute">av ${fN(g/1000,1)} liter</p></div><span class="glas ci" ${fill('water',w/g)}>${GLAS}</span></div><div class="btns3"><button class="ib" data-act="ciWater" data-n="-250" aria-label="Ta bort 250 milliliter" ${w?'':'disabled'}>${I.minus}</button><button class="hw-b" data-act="ciWater" data-n="250">+250 ml</button><button class="hw-b" data-act="ciWater" data-n="500">+500 ml</button></div>`,'',1)}
   ${tile('nig','Natten','<span class="lab">Dra i ändarna</span>',`<div id="nig">${nightBody()}</div>`,'',2)}
   ${tile('ene','Energi','',`<div id="ene">${enBody(en)}</div>`,'',3)}
-  ${tile('sup','Tillskott',`<button class="pl" data-act="suppNew" aria-label="Lägg till tillskott">${I.plus}</button>`,`<div class="sus">${SU.map((s,i)=>`<div class="${suppOn(s.id)?'on':''}"><button data-act="supp" data-id="${s.id}" aria-pressed="${suppOn(s.id)}"><svg viewBox="0 0 100 84" aria-hidden="true">${capsule(i)}</svg><b>${esc(s.name)}</b><small>${suppOn(s.id)?'Tagen':esc(s.sub||'Inte tagen')}</small><i>${I.check}</i></button>${s.id==='cr'?'':`<button class="sx" data-act="suppDel" data-id="${s.id}" aria-label="Ta bort ${esc(s.name)}">${I.x}</button>`}</div>`).join('')}</div>`,'wh',4)}
+  ${tile('sup','Tillskott',`<button class="pl" data-act="suppNew" aria-label="Lägg till tillskott">${I.plus}</button>`,`<div class="sus">${SU.map((s,i)=>`<div class="${suppOn(s.id)?'on':''}"><button data-act="supp" data-id="${s.id}" aria-pressed="${suppOn(s.id)}"><svg viewBox="0 0 100 84" aria-hidden="true">${capsule(i)}</svg><b>${esc(s.name)}</b><small>${suppOn(s.id)?'Tagen':esc(s.sub||'Inte tagen')}</small><i>${I.check}</i></button>${s.id==='cr'?'':`<button class="sx" data-act="suppDel" data-id="${s.id}" aria-label="Ta bort ${esc(s.name)}">${I.x}</button>`}</div>`).join('')}</div>`,'',4)}
   ${tile('pro','Protein',protOK()?'<span class="lab">Klart</span>':'',`<div class="gls"><div><p class="big2">${cnt(p)}<i>g</i></p><p class="mute">av ${N.p} g</p></div><svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="cp"><path d="M28 44h64l-6 90a8 8 0 0 1-8 7H42a8 8 0 0 1-8-7z"/></clipPath></defs><g clip-path="url(#cp)"><g class="lvl2 or" data-lv="p" data-p="${p/N.p}" style="transform:translateY(${(lvY(p/N.p)*92).toFixed(1)}px)"><path class="wv" d="M-60 48q15-5 30 0t30 0 30 0 30 0 30 0 30 0 30 0v130H-60z"/></g></g><path class="ol" d="M26 42h68l-6.500 93a9 9 0 0 1-9 8h-37a9 9 0 0 1-9-8z"/><rect x="22" y="26" width="76" height="17" rx="5" class="lid"/><path class="lid" d="M38 26v-9a5 5 0 0 1 5-5h16v14z"/><path class="gr2" d="M74 70h14M76 90h11M74 110h11"/></svg></div><div class="btns3"><button class="ib" data-act="protUndo" aria-label="Ta bort senaste proteinet" ${x?'':'disabled'}>${I.minus}</button>${[10,20,30].map(n=>`<button class="hw-b" data-act="prot" data-n="${n}">+${n}</button>`).join('')}</div>`,'',5)}
   ${tile('caf','Koffein','',cafBody(),'',5)}
   ${tile('tom','Imorgon','',`<div id="tom">${tomBody()}</div>`,'',6)}
@@ -2678,7 +2790,7 @@ function vKal(){
   const cell=d=>{const P=dayPass(d),q=passOn(d),E=evs(d),done=P.length>0;return`<button class="${done?'dn':q&&d>=td&&!passDone(q,d)?'pl3':''} ${d===td?'now':''}" data-act="calD" data-d="${d}" aria-pressed="${d===calD}" aria-label="${DLC[dow(pd(d))]} ${fdate(d)}${done?', tränat':q&&d>=td?', planerat '+esc(q.name):''}"><span>${pd(d).getDate()}${done?I.check:''}</span>${done?P.slice(0,2).map(x=>`<b>${esc(dayById(x.dayId)?.name||'Eget pass')}</b>`).join(''):q&&d>=td&&!passDone(q,d)?`<b>${esc(q.name)}</b>`:''}${E.slice(0,2).map(e=>`<small>${esc(e.title)}</small>`).join('')}</button>`};
   return hdrV('Kalender',`<button class="btn g sm" data-act="nav" data-v="vecka">${I.clock} Timvy</button>`)+`<div class="bn bn-kal">
   ${tile('mon',`${mName(calM)[0].toUpperCase()+mName(calM).slice(1)} ${calM.getFullYear()}`,`<div class="n-r"><button class="ib" data-act="calM" data-n="-1" aria-label="Förra månaden">${I.back}</button><button class="ib" data-act="calM" data-n="1" aria-label="Nästa månad">${I.chev}</button></div>`,`<div class="cw">${DN.map(n=>`<span>${n}</span>`).join('')}</div><div class="cg" style="--w:${wks}">${'<i></i>'.repeat(off)}${D.map(cell).join('')}</div>`,'',1)}
-  ${tile('pct','Månaden','',`<div class="wr2">${ring(tot?s.done/tot:0,'var(--or)',120,9)}<span><b>${tot?Math.round(s.done/tot*100):0} %</b><small>${s.done} av ${tot} pass</small></span></div>`,'wh',2)}
+  ${tile('pct','Månaden','',`<div class="wr2">${neon(tot?s.done/tot*100:0)}<span><b>${tot?Math.round(s.done/tot*100):0} %</b><small>${s.done} av ${tot} pass</small></span></div>`,'',2)}
   ${tile('day',`${DLC[dow(pd(calD))]} ${fdate(calD)}`,'',`<div class="scr list2">${p?`<div class="row ${fin?'on':''}">${calD<=td?chk('quick',fin,'Checka av '+p.name,`data-id="${p.id}" data-d="${calD}"`):`<span class="ins-i">${I.dumb}</span>`}<button class="t" data-act="openDay" data-id="${p.id}"><b>${esc(p.name)}</b><small>${fin?'Klart':esc(p.desc)}</small></button></div>`:''}${dp.filter(x=>!p||x.dayId!==p.id).map(x=>`<div class="row on"><span class="ins-i">${I.check}</span><button class="t" data-act="viewSess" data-id="${x.id}" data-pass="1"><b>${esc(dayById(x.dayId)?.name||'Eget pass')}</b><small>${sessSets(x)?sessSets(x)+' set':'Klart'}</small></button></div>`).join('')}${evs(calD).map(e=>evRow(e,calD)).join('')}${quickRow(calD)}</div>${calD<=td?`<div class="mini4 m3"><div><b>${w?lit(w)+' l':'–'}</b><span>Vatten</span></div><div><b>${sl?durT(sl):'–'}</b><span>Sömn</span></div><div><b>${crTaken(calD)?'Ja':'–'}</b><span>Kreatin</span></div></div>`:''}`,'',3)}
   </div>`;
 }
@@ -2729,7 +2841,7 @@ function render(o={}){
   if(p)playUI(p);
   if(o.dir&&!reduced)app.animate([{transform:`translateX(${o.dir*28}px)`,opacity:0},{transform:'none',opacity:1}],{duration:280,easing:EZ});
   const t=app.querySelector('h1');topEl.innerHTML=t?LOGO+`<span>${esc(t.textContent)}</span>`:'';syncTop();
-  deskHead();syncNav();playSegs();
+  deskHead();syncNav();playSegs();playMus();playFill();
   if(['kropp','mal'].includes(view)){const c=app.querySelector('.cols');if(c)c.classList.add('mz')}
   if(view==='check')afterCheck();
   if(view==='progress')afterProgress();
@@ -3071,7 +3183,7 @@ document.addEventListener('click',e=>{
     case'evRep':b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));break;
     case'evSave':{const t=$('#e_t').value.trim();if(!t){toast('Skriv vad det är');break}const o={title:t,date:$('#e_d').value||td,time:$('#e_h').value,len:num($('#e_l').value)||60,rep:[...document.querySelectorAll('#sheet .chip.on[data-act=evRep]')].map(x=>+x.dataset.v)},x=S.events.find(v=>v.id===d.id);if(x)Object.assign(x,o);else S.events.push({id:uniq(),done:{},...o});ok(1);break}
     case'evDel':if(twice(b)){S.events=S.events.filter(v=>v.id!==d.id);ok(1)}break;
-    case'quick':{const sh=$('#sheet .ov'),y=scrollY,r=quickToggle(d.id,d.d);if(r===undefined)break;if(sh)closeSheet();render();scrollTo(0,y);if(r&&!reduced){const i=app.querySelector('.cb.on i');if(i)i.animate([{transform:'scale(.7)'},{transform:'scale(1.16)',offset:.5},{transform:'none'}],{duration:380,easing:'ease-out'});app.querySelectorAll('.wkb .f i').forEach((x,k)=>x.animate([{transform:'scaleX(.2)'},{transform:'none'}],{duration:320,delay:k*50,easing:EZ,fill:'backwards'}))}break}
+    case'quick':{const sh=$('#sheet .ov'),y=scrollY,r=quickToggle(d.id,d.d);if(r===undefined)break;if(sh)closeSheet();render();scrollTo(0,y);if(r&&!reduced){sparks(app.querySelector('.cb.on i')||app.querySelector('.kr-b'),70);const i=app.querySelector('.cb.on i');if(i)i.animate([{transform:'scale(.7)'},{transform:'scale(1.16)',offset:.5},{transform:'none'}],{duration:380,easing:'ease-out'});app.querySelectorAll('.wkb .f i').forEach((x,k)=>x.animate([{transform:'scaleX(.2)'},{transform:'none'}],{duration:320,delay:k*50,easing:EZ,fill:'backwards'}))}break}
     case'pickPass':pickPass();break;
     case'ovn':ovnM=+d.v;vibe(5);if(view==='ovn'){const c=app.querySelector('.mch').scrollLeft;keepScroll();app.querySelector('.mch').scrollLeft=c;const o=app.querySelector('.mch .on');o.scrollIntoView({block:'nearest',inline:'center'})}else go('ovn',1);break;
     case'ovnEx':ovnSheet(d.id);break;
